@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>TechZone Pro — Vendor Store | MarketNest</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --navy:#0F1629;--navy-2:#1A2340;--navy-3:#243058;
+  --blue:#3B6EF8;--blue-light:#5B8BFF;--blue-dim:#1E3A8A;
+  --amber:#F5A623;--off-white:#F8F9FF;
+  --gray-100:#F1F3FA;--gray-200:#E2E6F3;--gray-400:#9BA3BE;--gray-600:#5C6480;--gray-800:#2D3454;
+  --green:#22C55E;--red:#EF4444;
+  --radius-sm:6px;--radius-md:10px;--radius-lg:16px;--radius-xl:24px;
+  --shadow-sm:0 1px 4px rgba(15,22,41,.08);
+  --shadow-md:0 4px 16px rgba(15,22,41,.12);
+  --shadow-lg:0 12px 40px rgba(15,22,41,.16);
+  --shadow-blue:0 8px 24px rgba(59,110,248,.35);
+}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--off-white);color:var(--navy);line-height:1.6}
+a{text-decoration:none;color:inherit}
+img{max-width:100%;display:block}
+ul{list-style:none}
+button{cursor:pointer;font-family:'Inter',sans-serif}
+input,select{font-family:'Inter',sans-serif}
+
+/* NAVBAR */
+.navbar{background:var(--navy);position:sticky;top:0;z-index:1000;box-shadow:0 2px 20px rgba(0,0,0,.35)}
+.nav-top{display:flex;align-items:center;gap:16px;padding:14px 48px;max-width:1400px;margin:0 auto}
+.nav-logo{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.logo-icon{width:38px;height:38px;background:var(--blue);border-radius:var(--radius-sm);display:flex;align-items:center;justify-content:center}
+.logo-text{font-size:21px;font-weight:800;color:#fff;letter-spacing:-.5px}
+.logo-text span{color:var(--amber)}
+.nav-search{flex:1;max-width:520px;margin:0 20px;display:flex;background:var(--navy-2);border-radius:var(--radius-md);border:1.5px solid var(--navy-3);overflow:hidden}
+.nav-search input{flex:1;padding:10px 16px;background:transparent;border:none;outline:none;color:#fff;font-size:14px}
+.nav-search input::placeholder{color:var(--gray-400)}
+.nav-search button{background:var(--blue);border:none;padding:0 18px;color:#fff;font-size:15px}
+.nav-actions{display:flex;align-items:center;gap:8px;margin-left:auto}
+.nav-icon-btn{display:flex;align-items:center;gap:6px;padding:8px 14px;background:transparent;border:1.5px solid var(--navy-3);border-radius:var(--radius-md);color:var(--gray-400);font-size:13px;font-weight:500;transition:all .2s;cursor:pointer}
+.nav-icon-btn:hover{border-color:var(--blue);color:#fff}
+.cart-btn{position:relative}
+.cart-badge{position:absolute;top:-7px;right:-7px;background:var(--amber);color:var(--navy);font-size:10px;font-weight:700;width:19px;height:19px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.nav-cats{border-top:1px solid var(--navy-2)}
+.nav-cats-inner{max-width:1400px;margin:0 auto;padding:0 48px;display:flex;align-items:center;gap:2px;overflow-x:auto}
+.nav-cats-inner::-webkit-scrollbar{display:none}
+.nav-cats-inner a{padding:10px 14px;color:var(--gray-400);font-size:13px;font-weight:500;transition:color .2s;white-space:nowrap}
+.nav-cats-inner a:hover{color:#fff}
+
+/* BREADCRUMB */
+.breadcrumb{max-width:1400px;margin:0 auto;padding:16px 48px;display:flex;align-items:center;gap:8px;font-size:13px;color:var(--gray-400)}
+.breadcrumb a{transition:color .2s}.breadcrumb a:hover{color:var(--blue)}
+.breadcrumb .sep{color:var(--gray-200)}
+.breadcrumb .cur{color:var(--navy);font-weight:600}
+
+/* ── VENDOR HERO BANNER ── */
+.vendor-banner{background:var(--navy);position:relative;overflow:hidden}
+.vendor-banner::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 60% 100% at 80% 50%,rgba(59,110,248,.2) 0%,transparent 70%),radial-gradient(ellipse 30% 60% at 10% 80%,rgba(245,166,35,.08) 0%,transparent 60%)}
+.banner-cover{width:100%;height:220px;object-fit:cover;opacity:.25;position:absolute;inset:0}
+.vendor-banner-inner{max-width:1400px;margin:0 auto;padding:36px 48px 0;position:relative;z-index:1}
+.vendor-header-row{display:flex;align-items:flex-end;gap:24px}
+.vendor-logo-big{width:96px;height:96px;border-radius:var(--radius-lg);background:var(--blue);display:flex;align-items:center;justify-content:center;font-size:32px;font-weight:900;color:#fff;border:4px solid var(--navy);flex-shrink:0;box-shadow:var(--shadow-lg)}
+.vendor-header-info{flex:1;padding-bottom:6px}
+.vendor-name-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.vendor-store-name{font-size:28px;font-weight:900;color:#fff;letter-spacing:-.5px}
+.verified-badge{display:inline-flex;align-items:center;gap:5px;background:rgba(34,197,94,.15);border:1px solid rgba(34,197,94,.3);color:#4ade80;font-size:12px;font-weight:700;padding:4px 12px;border-radius:20px}
+.top-seller-badge{display:inline-flex;align-items:center;gap:5px;background:rgba(245,166,35,.15);border:1px solid rgba(245,166,35,.3);color:var(--amber);font-size:12px;font-weight:700;padding:4px 12px;border-radius:20px}
+.vendor-tagline{font-size:15px;color:var(--gray-400);margin-bottom:10px}
+.vendor-meta-pills{display:flex;gap:10px;flex-wrap:wrap}
+.vpill{display:inline-flex;align-items:center;gap:5px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);color:var(--gray-400);font-size:12px;font-weight:500;padding:4px 12px;border-radius:20px}
+.vendor-header-actions{display:flex;gap:10px;padding-bottom:8px;flex-shrink:0}
+.btn-follow{background:var(--blue);color:#fff;border:none;padding:11px 22px;border-radius:var(--radius-md);font-size:14px;font-weight:700;transition:all .2s;display:flex;align-items:center;gap:6px}
+.btn-follow:hover{background:var(--blue-light);transform:translateY(-1px)}
+.btn-follow.following{background:var(--navy-2);border:1.5px solid var(--blue);color:var(--blue-light)}
+.btn-msg{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.25);padding:11px 18px;border-radius:var(--radius-md);font-size:14px;font-weight:600;transition:all .2s}
+.btn-msg:hover{border-color:var(--blue);background:rgba(59,110,248,.1)}
+
+/* VENDOR STATS BAR */
+.vendor-stats-bar{background:var(--navy-2);border-top:1px solid var(--navy-3)}
+.stats-bar-inner{max-width:1400px;margin:0 auto;padding:0 48px;display:flex;align-items:stretch}
+.vstat-item{flex:1;padding:18px 24px;border-right:1px solid var(--navy-3);text-align:center;transition:background .2s}
+.vstat-item:last-child{border-right:none}
+.vstat-item:hover{background:rgba(59,110,248,.06)}
+.vstat-val{font-size:22px;font-weight:800;color:#fff}
+.vstat-label{font-size:11px;color:var(--gray-400);text-transform:uppercase;letter-spacing:.8px;margin-top:3px}
+.vstat-item .stars{color:var(--amber);font-size:14px;letter-spacing:1px}
+
+/* VENDOR NAV TABS */
+.vendor-tabs{background:#fff;border-bottom:1.5px solid var(--gray-200);position:sticky;top:68px;z-index:100}
+.vendor-tabs-inner{max-width:1400px;margin:0 auto;padding:0 48px;display:flex;align-items:center;gap:0}
+.vtab{padding:14px 22px;font-size:14px;font-weight:600;color:var(--gray-400);border:none;background:transparent;border-bottom:3px solid transparent;margin-bottom:-1.5px;cursor:pointer;transition:all .2s;white-space:nowrap}
+.vtab.active,.vtab:hover{color:var(--blue);border-bottom-color:var(--blue)}
+.vtab-count{display:inline-flex;align-items:center;justify-content:center;background:var(--gray-200);color:var(--gray-600);font-size:11px;font-weight:700;min-width:20px;height:20px;border-radius:10px;padding:0 5px;margin-left:5px}
+.vtab.active .vtab-count{background:rgba(59,110,248,.15);color:var(--blue)}
+
+/* MAIN LAYOUT */
+.vendor-layout{max-width:1400px;margin:0 auto;padding:32px 48px 80px;display:grid;grid-template-columns:240px 1fr;gap:28px;align-items:start}
+
+/* SIDEBAR */
+.sidebar{display:flex;flex-direction:column;gap:16px;position:sticky;top:130px}
+.sidebar-card{background:#fff;border:1.5px solid var(--gray-200);border-radius:var(--radius-lg);overflow:hidden}
+.sidebar-card-header{padding:16px 18px;border-bottom:1px solid var(--gray-200);font-size:14px;font-weight:700;color:var(--navy)}
+.sidebar-card-body{padding:14px 18px}
+.filter-group{margin-bottom:16px}
+.filter-group:last-child{margin-bottom:0}
+.filter-label{font-size:12px;font-weight:700;color:var(--gray-400);text-transform:uppercase;letter-spacing:1px;margin-bottom:10px}
+.filter-option{display:flex;align-items:center;gap:8px;padding:6px 0;cursor:pointer;font-size:13px;color:var(--gray-800);transition:color .2s}
+.filter-option:hover{color:var(--blue)}
+.filter-check{width:16px;height:16px;border:2px solid var(--gray-200);border-radius:4px;display:flex;align-items:center;justify-content:center;transition:all .2s;flex-shrink:0}
+.filter-option.active .filter-check{background:var(--blue);border-color:var(--blue);color:#fff;font-size:10px}
+.filter-count{margin-left:auto;font-size:11px;color:var(--gray-400);background:var(--gray-100);padding:1px 7px;border-radius:10px}
+.price-range{display:flex;flex-direction:column;gap:8px}
+.price-row{display:flex;gap:8px}
+.price-input{flex:1;padding:8px 10px;border:1.5px solid var(--gray-200);border-radius:var(--radius-md);font-size:13px;color:var(--navy);outline:none;transition:border-color .2s}
+.price-input:focus{border-color:var(--blue)}
+.apply-filter{width:100%;background:var(--blue);color:#fff;border:none;padding:9px;border-radius:var(--radius-md);font-size:13px;font-weight:600;transition:all .2s}
+.apply-filter:hover{background:var(--blue-light)}
+.rating-filter{display:flex;flex-direction:column;gap:4px}
+.rf-row{display:flex;align-items:center;gap:6px;padding:5px 0;cursor:pointer;font-size:12px;color:var(--gray-600);transition:color .2s}
+.rf-row:hover{color:var(--navy)}
+.rf-stars{color:var(--amber);letter-spacing:1px;font-size:13px}
+.rf-bar{flex:1;height:6px;background:var(--gray-200);border-radius:3px;overflow:hidden}
+.rf-fill{height:100%;background:var(--amber);border-radius:3px}
+.rf-count{min-width:26px;text-align:right}
+
+/* ABOUT CARD */
+.about-text{font-size:13px;color:var(--gray-600);line-height:1.7;margin-bottom:14px}
+.about-row{display:flex;align-items:flex-start;gap:8px;font-size:13px;color:var(--gray-600);margin-bottom:8px}
+.about-icon{font-size:15px;flex-shrink:0;margin-top:1px}
+
+/* MAIN CONTENT */
+.main-content{}
+.toolbar{display:flex;align-items:center;gap:12px;margin-bottom:22px;flex-wrap:wrap}
+.results-info{font-size:14px;color:var(--gray-600);font-weight:500;flex:1}
+.results-info strong{color:var(--navy)}
+.sort-select{padding:9px 14px;border:1.5px solid var(--gray-200);border-radius:var(--radius-md);font-size:14px;color:var(--navy);background:#fff;outline:none;cursor:pointer;transition:border-color .2s}
+.sort-select:focus{border-color:var(--blue)}
+.view-toggle{display:flex;border:1.5px solid var(--gray-200);border-radius:var(--radius-md);overflow:hidden}
+.view-btn{padding:8px 12px;background:#fff;border:none;font-size:16px;cursor:pointer;transition:all .2s;color:var(--gray-400)}
+.view-btn.active,.view-btn:hover{background:var(--blue);color:#fff}
+.search-vendor{padding:9px 14px;border:1.5px solid var(--gray-200);border-radius:var(--radius-md);font-size:14px;color:var(--navy);background:#fff;outline:none;width:220px;transition:border-color .2s}
+.search-vendor:focus{border-color:var(--blue)}
+.search-vendor::placeholder{color:var(--gray-400)}
+
+/* PRODUCT GRID */
+.products-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:18px}
+.products-grid.list-view{grid-template-columns:1fr}
+.pcard{background:#fff;border-radius:var(--radius-lg);overflow:hidden;border:1.5px solid var(--gray-200);transition:all .25s;display:flex;flex-direction:column}
+.pcard:hover{transform:translateY(-5px);box-shadow:var(--shadow-lg);border-color:var(--blue)}
+.pcard-img{position:relative;aspect-ratio:1;overflow:hidden;background:var(--gray-100)}
+.pcard-img img{width:100%;height:100%;object-fit:cover;transition:transform .35s}
+.pcard:hover .pcard-img img{transform:scale(1.05)}
+.pbadge{position:absolute;top:10px;left:10px;font-size:10px;font-weight:700;padding:3px 9px;border-radius:20px;text-transform:uppercase}
+.pbadge-amber{background:var(--amber);color:var(--navy)}
+.pbadge-red{background:var(--red);color:#fff}
+.pbadge-green{background:var(--green);color:#fff}
+.pbadge-blue{background:var(--blue);color:#fff}
+.pwish{position:absolute;top:10px;right:10px;background:#fff;border:none;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow-sm);font-size:14px;cursor:pointer;transition:transform .2s;color:var(--gray-400)}
+.pwish:hover{transform:scale(1.15);color:var(--red)}
+.quick-add{position:absolute;bottom:0;left:0;right:0;background:var(--blue);color:#fff;border:none;padding:10px;font-size:13px;font-weight:600;transform:translateY(100%);transition:transform .25s;cursor:pointer}
+.pcard:hover .quick-add{transform:translateY(0)}
+.pinfo{padding:13px 14px 15px;flex:1;display:flex;flex-direction:column}
+.ptitle{font-size:14px;font-weight:600;color:var(--navy);line-height:1.4;margin-bottom:7px}
+.ptitle a{color:inherit;transition:color .2s}
+.ptitle a:hover{color:var(--blue)}
+.prating{display:flex;align-items:center;gap:4px;margin-bottom:9px}
+.stars{color:var(--amber);font-size:12px}
+.rcount{font-size:11px;color:var(--gray-400)}
+.pprice{display:flex;align-items:baseline;gap:7px;margin-top:auto}
+.pprice-cur{font-size:17px;font-weight:800;color:var(--navy)}
+.pprice-old{font-size:13px;color:var(--gray-400);text-decoration:line-through}
+.pprice-disc{font-size:11px;color:var(--green);font-weight:600}
+
+/* LIST VIEW CARD */
+.products-grid.list-view .pcard{flex-direction:row;height:120px}
+.products-grid.list-view .pcard-img{aspect-ratio:unset;width:120px;flex-shrink:0}
+.products-grid.list-view .quick-add{display:none}
+.products-grid.list-view .pinfo{padding:14px 16px;justify-content:center}
+.products-grid.list-view .pcard:hover{transform:translateY(-2px)}
+.list-add-btn{margin-top:8px;background:var(--blue);color:#fff;border:none;padding:7px 16px;border-radius:var(--radius-md);font-size:12px;font-weight:600;cursor:pointer;transition:background .2s;align-self:flex-start}
+.list-add-btn:hover{background:var(--blue-light)}
+
+/* PAGINATION */
+.pagination{display:flex;align-items:center;justify-content:center;gap:6px;padding:36px 0 8px}
+.page-btn{width:36px;height:36px;border-radius:var(--radius-sm);border:1.5px solid var(--gray-200);background:#fff;color:var(--gray-600);font-size:14px;font-weight:500;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .2s}
+.page-btn:hover,.page-btn.active{border-color:var(--blue);background:var(--blue);color:#fff}
+.page-btn.wide{width:auto;padding:0 14px;font-size:13px}
+
+/* REVIEWS TAB */
+.reviews-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.review-card{background:#fff;border:1.5px solid var(--gray-200);border-radius:var(--radius-lg);padding:20px}
+.reviewer-row{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.reviewer-ava{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:13px;font-weight:700;flex-shrink:0}
+.reviewer-name{font-size:13px;font-weight:700;color:var(--navy)}
+.reviewer-date{font-size:11px;color:var(--gray-400);margin-top:1px}
+.review-stars{color:var(--amber);font-size:13px;letter-spacing:1px;margin-bottom:6px}
+.review-product{font-size:11px;color:var(--blue);font-weight:600;margin-bottom:6px}
+.review-body{font-size:13px;color:var(--gray-600);line-height:1.65}
+.verified-purchase{display:inline-flex;align-items:center;gap:3px;background:rgba(34,197,94,.1);color:#15803D;font-size:10px;font-weight:600;padding:2px 7px;border-radius:20px;margin-left:6px}
+
+/* ABOUT TAB */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.about-block{background:#fff;border:1.5px solid var(--gray-200);border-radius:var(--radius-lg);padding:24px}
+.about-block h3{font-size:17px;font-weight:700;color:var(--navy);margin-bottom:14px;display:flex;align-items:center;gap:8px}
+.about-block p{font-size:14px;color:var(--gray-600);line-height:1.75}
+.policy-item{display:flex;align-items:flex-start;gap:10px;padding:10px 0;border-bottom:1px solid var(--gray-100);font-size:13px;color:var(--gray-600)}
+.policy-item:last-child{border-bottom:none}
+.policy-icon{font-size:18px;flex-shrink:0;margin-top:1px}
+
+/* TOAST */
+.toast{position:fixed;bottom:24px;right:24px;z-index:9999;background:var(--navy);color:#fff;padding:14px 20px;border-radius:var(--radius-md);font-size:14px;font-weight:500;box-shadow:var(--shadow-lg);display:flex;align-items:center;gap:10px;transform:translateY(80px);opacity:0;transition:all .3s;border:1px solid var(--navy-3)}
+.toast.show{transform:translateY(0);opacity:1}
+.toast-icon{width:22px;height:22px;background:var(--green);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+
+/* FOOTER */
+.footer{background:var(--navy);color:var(--gray-400);margin-top:40px}
+.footer-main{max-width:1400px;margin:0 auto;padding:50px 48px 32px;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px}
+.footer-logo{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.footer-desc{font-size:14px;line-height:1.75;max-width:280px}
+.footer-col h4{color:#fff;font-size:14px;font-weight:600;margin-bottom:14px}
+.footer-col li{margin-bottom:9px}
+.footer-col a{font-size:14px;transition:color .2s}
+.footer-col a:hover{color:var(--blue-light)}
+.footer-bot{border-top:1px solid var(--navy-2);padding:18px 48px;max-width:1400px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;font-size:13px}
+
+@media(max-width:960px){
+  .nav-top{padding:12px 20px}
+  .nav-search{display:none}
+  .breadcrumb,.vendor-tabs-inner,.stats-bar-inner{padding-left:20px;padding-right:20px}
+  .vendor-banner-inner{padding:28px 20px 0}
+  .vendor-layout{grid-template-columns:1fr;padding:20px 20px 60px}
+  .sidebar{position:static}
+  .reviews-grid,.about-grid{grid-template-columns:1fr}
+  .vendor-header-row{flex-direction:column;align-items:flex-start;gap:16px}
+  .footer-main{grid-template-columns:1fr 1fr;gap:28px;padding:40px 20px}
+  .footer-bot{padding:14px 20px;flex-direction:column;gap:8px;text-align:center}
+}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="nav-top">
+    <a href="index.html" class="nav-logo">
+      <div class="logo-icon">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="white" stroke-width="2.5"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      </div>
+      <span class="logo-text">Market<span>Nest</span></span>
+    </a>
+    <div class="nav-search">
+      <input type="text" placeholder="Search in TechZone Pro store…"/>
+      <button>🔍</button>
+    </div>
+    <div class="nav-actions">
+      <a href="seller-dashboard.html" class="nav-icon-btn">🏪 Sell</a>
+      <a href="login.html" class="nav-icon-btn">👤 Sign In</a>
+      <a href="cart.html" class="nav-icon-btn cart-btn">
+        🛒 Cart
+        <span class="cart-badge" id="cart-badge" style="display:none">0</span>
+      </a>
+    </div>
+  </div>
+  <div class="nav-cats">
+    <div class="nav-cats-inner">
+      <a href="index.html">🏠 Home</a>
+      <a href="shop.html">🛍️ All Products</a>
+      <a href="shop.html">📱 Electronics</a>
+      <a href="shop.html">⌚ Watches</a>
+      <a href="shop.html">🎧 Audio</a>
+      <a href="shop.html">📷 Cameras</a>
+    </div>
+  </div>
+</nav>
+
+<!-- BREADCRUMB -->
+<div class="breadcrumb">
+  <a href="index.html">Home</a><span class="sep">›</span>
+  <a href="shop.html">Vendors</a><span class="sep">›</span>
+  <span class="cur">TechZone Pro</span>
+</div>
+
+<!-- VENDOR HERO BANNER -->
+<div class="vendor-banner">
+  <img class="banner-cover" src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=1400&q=80" alt="Banner"/>
+  <div class="vendor-banner-inner">
+    <div class="vendor-header-row">
+      <div class="vendor-logo-big">TZ</div>
+      <div class="vendor-header-info">
+        <div class="vendor-name-row">
+          <span class="vendor-store-name">TechZone Pro</span>
+          <span class="verified-badge">✓ Verified Seller</span>
+          <span class="top-seller-badge">🏆 Top Seller</span>
+        </div>
+        <div class="vendor-tagline">Premium electronics, gadgets & tech accessories — since 2019</div>
+        <div class="vendor-meta-pills">
+          <span class="vpill">📍 San Francisco, CA</span>
+          <span class="vpill">🕐 Usually ships in 24h</span>
+          <span class="vpill">💬 98% Response rate</span>
+          <span class="vpill">👥 18,400 followers</span>
+        </div>
+      </div>
+      <div class="vendor-header-actions">
+        <button class="btn-follow" id="follow-btn" onclick="toggleFollow()">+ Follow Store</button>
+        <button class="btn-msg" onclick="toast('Message feature coming soon!')">💬 Message</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- STATS BAR -->
+<div class="vendor-stats-bar">
+  <div class="stats-bar-inner">
+    <div class="vstat-item">
+      <div class="vstat-val">2,450</div>
+      <div class="vstat-label">Products</div>
+    </div>
+    <div class="vstat-item">
+      <div class="vstat-val">18,200+</div>
+      <div class="vstat-label">Total Sales</div>
+    </div>
+    <div class="vstat-item">
+      <div class="vstat-val stars">★★★★★</div>
+      <div class="vstat-val" style="font-size:16px;color:#fff">4.9</div>
+      <div class="vstat-label">Avg Rating</div>
+    </div>
+    <div class="vstat-item">
+      <div class="vstat-val">98%</div>
+      <div class="vstat-label">Positive Feedback</div>
+    </div>
+    <div class="vstat-item">
+      <div class="vstat-val">5 yrs</div>
+      <div class="vstat-label">On MarketNest</div>
+    </div>
+    <div class="vstat-item">
+      <div class="vstat-val">&lt; 24h</div>
+      <div class="vstat-label">Avg Ship Time</div>
+    </div>
+  </div>
+</div>
+
+<!-- VENDOR TABS -->
+<div class="vendor-tabs">
+  <div class="vendor-tabs-inner">
+    <button class="vtab active" onclick="switchTab('products',this)">Products <span class="vtab-count">2,450</span></button>
+    <button class="vtab" onclick="switchTab('reviews',this)">Reviews <span class="vtab-count">1,842</span></button>
+    <button class="vtab" onclick="switchTab('about',this)">About Store</button>
+  </div>
+</div>
+
+<!-- MAIN LAYOUT -->
+<div class="vendor-layout">
+
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+
+    <!-- Search in store -->
+    <div class="sidebar-card">
+      <div class="sidebar-card-body" style="padding:14px">
+        <input class="search-vendor" style="width:100%" type="text" placeholder="🔍 Search this store…" oninput="filterProducts(this.value)"/>
+      </div>
+    </div>
+
+    <!-- Categories -->
+    <div class="sidebar-card">
+      <div class="sidebar-card-header">Categories</div>
+      <div class="sidebar-card-body">
+        <div class="filter-option active" onclick="toggleFilter(this)">
+          <div class="filter-check">✓</div>All Products<span class="filter-count">2,450</span>
+        </div>
+        <div class="filter-option" onclick="toggleFilter(this)">
+          <div class="filter-check"></div>Smart Watches<span class="filter-count">180</span>
+        </div>
+        <div class="filter-option" onclick="toggleFilter(this)">
+          <div class="filter-check"></div>Headphones<span class="filter-count">240</span>
+        </div>
+        <div class="filter-option" onclick="toggleFilter(this)">
+          <div class="filter-check"></div>Cameras<span class="filter-count">320</span>
+        </div>
+        <div class="filter-option" onclick="toggleFilter(this)">
+          <div class="filter-check"></div>Smartphones<span class="filter-count">410</span>
+        </div>
+        <div class="filter-option" onclick="toggleFilter(this)">
+          <div class="filter-check"></div>Accessories<span class="filter-count">890</span>
+        </div>
+        <div class="filter-option" onclick="toggleFilter(this)">
+          <div class="filter-check"></div>Laptops & PCs<span class="filter-count">210</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Price Range -->
+    <div class="sidebar-card">
+      <div class="sidebar-card-header">Price Range</div>
+      <div class="sidebar-card-body">
+        <div class="price-range">
+          <div class="price-row">
+            <input class="price-input" type="number" placeholder="Min $" value="0"/>
+            <input class="price-input" type="number" placeholder="Max $" value="500"/>
+          </div>
+          <button class="apply-filter">Apply</button>
+        </div>
+        <div style="margin-top:14px">
+          <div class="filter-option" onclick="toggleFilter(this)"><div class="filter-check"></div>Under $50</div>
+          <div class="filter-option" onclick="toggleFilter(this)"><div class="filter-check"></div>$50 – $150</div>
+          <div class="filter-option active" onclick="toggleFilter(this)"><div class="filter-check">✓</div>$150 – $300</div>
+          <div class="filter-option" onclick="toggleFilter(this)"><div class="filter-check"></div>$300 – $500</div>
+          <div class="filter-option" onclick="toggleFilter(this)"><div class="filter-check"></div>Over $500</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Rating Filter -->
+    <div class="sidebar-card">
+      <div class="sidebar-card-header">Customer Rating</div>
+      <div class="sidebar-card-body">
+        <div class="rating-filter">
+          <div class="rf-row"><span class="rf-stars">★★★★★</span><div class="rf-bar"><div class="rf-fill" style="width:82%"></div></div><span class="rf-count">82%</span></div>
+          <div class="rf-row"><span class="rf-stars">★★★★☆</span><div class="rf-bar"><div class="rf-fill" style="width:12%"></div></div><span class="rf-count">12%</span></div>
+          <div class="rf-row"><span class="rf-stars">★★★☆☆</span><div class="rf-bar"><div class="rf-fill" style="width:4%"></div></div><span class="rf-count">4%</span></div>
+          <div class="rf-row"><span class="rf-stars">★★☆☆☆</span><div class="rf-bar"><div class="rf-fill" style="width:1%"></div></div><span class="rf-count">1%</span></div>
+          <div class="rf-row"><span class="rf-stars">★☆☆☆☆</span><div class="rf-bar"><div class="rf-fill" style="width:1%"></div></div><span class="rf-count">1%</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- About mini -->
+    <div class="sidebar-card">
+      <div class="sidebar-card-header">About This Seller</div>
+      <div class="sidebar-card-body">
+        <p class="about-text">TechZone Pro is a premium electronics retailer specializing in high-quality gadgets and tech accessories. All products are genuine with manufacturer warranty.</p>
+        <div class="about-row"><span class="about-icon">📅</span>Member since January 2019</div>
+        <div class="about-row"><span class="about-icon">📍</span>Ships from San Francisco, CA</div>
+        <div class="about-row"><span class="about-icon">🚚</span>Ships to 40+ countries</div>
+        <div class="about-row"><span class="about-icon">💬</span>Replies within 2 hours</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <div class="main-content">
+
+    <!-- PRODUCTS TAB -->
+    <div id="tab-products">
+      <div class="toolbar">
+        <span class="results-info">Showing <strong>2,450</strong> products</span>
+        <select class="sort-select" onchange="toast('Sorting updated')">
+          <option>Best Selling</option>
+          <option>Newest First</option>
+          <option>Price: Low to High</option>
+          <option>Price: High to Low</option>
+          <option>Top Rated</option>
+        </select>
+        <div class="view-toggle">
+          <button class="view-btn active" id="grid-btn" onclick="setView('grid')" title="Grid view">⊞</button>
+          <button class="view-btn" id="list-btn" onclick="setView('list')" title="List view">☰</button>
+        </div>
+      </div>
+
+      <div class="products-grid" id="products-grid">
+
+        <div class="pcard">
+          <div class="pcard-img">
+            <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400&q=80" alt="Watch" loading="lazy"/>
+            <span class="pbadge pbadge-amber">Best Seller</span>
+            <button class="pwish" onclick="toast('Saved to wishlist ♥')">♡</button>
+            <button class="quick-add" onclick="addCart('p1','Premium Minimalist Watch',299)">+ Quick Add</button>
+          </div>
+          <div class="pinfo">
+            <div class="ptitle"><a href="product.html">Premium Minimalist Watch</a></div>
+            <div class="prating"><span class="stars">★★★★★</span><span class="rcount">(248)</span></div>
+            <div class="pprice"><span class="pprice-cur">$299.00</span><span class="pprice-old">$399.00</span><span class="pprice-disc">-25%</span></div>
+            <button class="list-add-btn" onclick="addCart('p1','Premium Minimalist Watch',299)">+ Add to Cart</button>
+          </div>
+        </div>
+
+        <div class="pcard">
+          <div class="pcard-img">
+            <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400&q=80" alt="Headphones" loading="lazy"/>
+            <span class="pbadge pbadge-green">New</span>
+            <button class="pwish" onclick="toast('Saved to wishlist ♥')">♡</button>
+            <button class="quick-add" onclick="addCart('p2','Pro Noise-Cancel Headphones',189)">+ Quick Add</button>
+          </div>
+          <div class="pinfo">
+            <div class="ptitle"><a href="product.html">Pro Noise-Cancel Headphones</a></div>
+            <div class="prating"><span class="stars">★★★★★</span><span class="rcount">(184)</span></div>
+            <div class="pprice"><span class="pprice-cur">$189.00</span></div>
+            <button class="list-add-btn" onclick="addCart('p2','Pro Noise-Cancel Headphones',189)">+ Add to Cart</button>
+          </div>
+        </div>
+
+        <div class="pcard">
+          <div class="pcard-img">
+            <img src="https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?w=400&q=80" alt="Camera" loading="lazy"/>
+            <span class="pbadge pbadge-red">Sale</span>
+            <button class="pwish" onclick="toast('Saved to wishlist ♥')">♡</button>
+            <button class="quick-add" onclick="addCart('p6','Instant Camera Retro',109)">+ Quick Add</button>
+          </div>
+          <div class="pinfo">
+            <div class="ptitle"><a href="product.html">Instant Camera Retro Edition</a></div>
+            <div class="prating"><span class="stars">★★★★☆</span><span class="rcount">(143)</span></div>
+            <div class="pprice"><span class="pprice-cur">$109.00</span><span class="pprice-old">$139.00</span><span class="pprice-disc">-22%</span></div>
+            <button class="list-add-btn" onclick="addCart('p6','Instant Camera Retro',109)">+ Add to Cart</button>
+          </div>
+        </div>
+
+        <div class="pcard">
+          <div class="pcard-img">
+            <img src="https://images.unsplash.com/photo-1612817159949-195b6eb9e31a?w=400&q=80" alt="Watch 2" loading="lazy"/>
+            <button class="pwish" onclick="toast('Saved to wishlist ♥')">♡</button>
+            <button class="quick-add" onclick="addCart('r1','Chronograph Sport Watch',349)">+ Quick Add</button>
+          </div>
+          <div class="pinfo">
+            <div class="ptitle"><a href="product.html">Chronograph Sport Watch</a></div>
+            <div class="prating"><span class="stars">★★★★★</span><span class="rcount">(92)</span></div>
+            <div class="pprice"><span class="pprice-cur">$349.00</span></div>
+            <button class="list-add-btn" onclick="addCart('r1','Chronograph Sport Watch',349)">+ Add to Cart</button>
+          </div>
+        </div>
+
+        <div class="pcard">
+          <div class="pcard-img">
+            <img src="https://images.unsplash.com/photo-1547996160-81dfa63595aa?w=400&q=80" alt="Watch 3" loading="lazy"/>
+            <span class="pbadge pbadge-blue">Popular</span>
+            <button class="pwish" onclick="toast('Saved to wishlist ♥')">♡</button>
+            <button class="quick-add" onclick="addCart('r2','Classic Leather Watch',199)">+ Quick Add</button>
+          </div>
+          <div class="pinfo">
+            <div class="ptitle"><a href="product.html">Classic Leather Strap Watch</a></div>
+            <div class="prating"><span class="stars">★★★★☆</span><span class="rcount">(64)</span></div>
+            <div class="pprice"><span class="pprice-cur">$199.00</span><span class="pprice-old">$259.00</span><span class="pprice-disc">-23%</span></div>
+            <button class="list-add-btn" onclick="addCart('r2','Classic Leather Watch',199)">+ Add to Cart</button>
+          </div>
+        </div>
+
+        <div class="pcard">
+          <div class="pcard-img">
+            <img src="https://images.unsplash.com/photo-1508685096489-7aacd43bd3b1?w=400&q=80" alt="Watch 4" loading="lazy"/>
+            <span class="pbadge pbadge-green">New</span>
+            <button class="pwish" onclick="toast('Saved to wishlist ♥')">♡</button>
+            <button class="quick-add" onclick="addCart('r3','Smart Fitness Watch',249)">+ Quick Add</button>
+          </div>
+          <div class="pinfo">
+            <div class="ptitle"><a href="product.html">Smart Fitness Watch Pro</a></div>
+            <div class="prating"><span class="stars">★★★★★</span><span class="rcount">(178)</span></div>
+            <div class="pprice"><span class="pprice-cur">$249.00</span></div>
+            <button class="list-add-btn" onclick="addCart('r3','Smart Fitness Watch',249)">+ Add to Cart</button>
+          </div>
+        </div>
+
+        <div class="pcard">
+          <div class="pcard-img">
+            <img src="https://images.unsplash.com/photo-1434493789847-2f02dc6ca35d?w=400&q=80" alt="Watch 5" loading="lazy"/>
+            <span class="pbadge pbadge-amber">Top Rated</span>
+            <button class="pwish" onclick="toast('Saved to wishlist ♥')">♡</button>
+            <button class="quick-add" onclick="addCart('r4','Ultra Slim Dress Watch',179)">+ Quick Add</button>
+          </div>
+          <div class="pinfo">
+            <div class="ptitle"><a href="product.html">Ultra Slim Dress Watch</a></div>
+            <div class="prating"><span class="stars">★★★★★</span><span class="rcount">(211)</span></div>
+            <div class="pprice"><span class="pprice-cur">$179.00</span><span class="pprice-old">$219.00</span><span class="pprice-disc">-18%</span></div>
+            <button class="list-add-btn" onclick="addCart('r4','Ultra Slim Dress Watch',179)">+ Add to Cart</button>
+          </div>
+        </div>
+
+        <div class="pcard">
+          <div class="pcard-img">
+            <img src="https://images.unsplash.com/photo-1585386959984-a4155224a1ad?w=400&q=80" alt="Tech acc" loading="lazy"/>
+            <button class="pwish" onclick="toast('Saved to wishlist ♥')">♡</button>
+            <button class="quick-add" onclick="addCart('t1','Wireless Charging Pad',49)">+ Quick Add</button>
+          </div>
+          <div class="pinfo">
+            <div class="ptitle"><a href="product.html">Wireless Fast Charging Pad</a></div>
+            <div class="prating"><span class="stars">★★★★★</span><span class="rcount">(390)</span></div>
+            <div class="pprice"><span class="pprice-cur">$49.00</span><span class="pprice-old">$69.00</span><span class="pprice-disc">-29%</span></div>
+            <button class="list-add-btn" onclick="addCart('t1','Wireless Charging Pad',49)">+ Add to Cart</button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- PAGINATION -->
+      <div class="pagination">
+        <button class="page-btn wide">← Prev</button>
+        <button class="page-btn active">1</button>
+        <button class="page-btn" onclick="this.parentNode.querySelectorAll('.page-btn').forEach(b=>b.classList.remove('active'));this.classList.add('active')">2</button>
+        <button class="page-btn" onclick="this.parentNode.querySelectorAll('.page-btn').forEach(b=>b.classList.remove('active'));this.classList.add('active')">3</button>
+        <button class="page-btn">…</button>
+        <button class="page-btn" onclick="this.parentNode.querySelectorAll('.page-btn').forEach(b=>b.classList.remove('active'));this.classList.add('active')">24</button>
+        <button class="page-btn wide">Next →</button>
+      </div>
+    </div>
+
+    <!-- REVIEWS TAB -->
+    <div id="tab-reviews" style="display:none">
+      <div style="background:#fff;border:1.5px solid var(--gray-200);border-radius:var(--radius-xl);padding:28px;margin-bottom:24px;display:grid;grid-template-columns:180px 1fr;gap:32px;align-items:center">
+        <div style="text-align:center">
+          <div style="font-size:64px;font-weight:900;color:var(--navy);line-height:1">4.9</div>
+          <div style="color:var(--amber);font-size:22px;letter-spacing:3px;margin:6px 0">★★★★★</div>
+          <div style="font-size:13px;color:var(--gray-400)">1,842 reviews</div>
+        </div>
+        <div>
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;font-size:13px"><span style="width:28px;color:var(--gray-600);font-weight:600">5★</span><div style="flex:1;height:8px;background:var(--gray-200);border-radius:4px;overflow:hidden"><div style="width:84%;height:100%;background:var(--amber);border-radius:4px"></div></div><span style="min-width:36px;color:var(--gray-400)">84%</span></div>
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;font-size:13px"><span style="width:28px;color:var(--gray-600);font-weight:600">4★</span><div style="flex:1;height:8px;background:var(--gray-200);border-radius:4px;overflow:hidden"><div style="width:10%;height:100%;background:var(--amber);border-radius:4px"></div></div><span style="min-width:36px;color:var(--gray-400)">10%</span></div>
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;font-size:13px"><span style="width:28px;color:var(--gray-600);font-weight:600">3★</span><div style="flex:1;height:8px;background:var(--gray-200);border-radius:4px;overflow:hidden"><div style="width:4%;height:100%;background:var(--amber);border-radius:4px"></div></div><span style="min-width:36px;color:var(--gray-400)">4%</span></div>
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;font-size:13px"><span style="width:28px;color:var(--gray-600);font-weight:600">2★</span><div style="flex:1;height:8px;background:var(--gray-200);border-radius:4px;overflow:hidden"><div style="width:1%;height:100%;background:var(--amber);border-radius:4px"></div></div><span style="min-width:36px;color:var(--gray-400)">1%</span></div>
+          <div style="display:flex;align-items:center;gap:10px;font-size:13px"><span style="width:28px;color:var(--gray-600);font-weight:600">1★</span><div style="flex:1;height:8px;background:var(--gray-200);border-radius:4px;overflow:hidden"><div style="width:1%;height:100%;background:var(--amber);border-radius:4px"></div></div><span style="min-width:36px;color:var(--gray-400)">1%</span></div>
+        </div>
+      </div>
+      <div class="reviews-grid">
+        <div class="review-card">
+          <div class="reviewer-row">
+            <div class="reviewer-ava" style="background:#3B6EF8">JM</div>
+            <div><div class="reviewer-name">James Mitchell <span class="verified-purchase">✓ Verified</span></div><div class="reviewer-date">June 12, 2025</div></div>
+          </div>
+          <div class="review-stars">★★★★★</div>
+          <div class="review-product">Re: Premium Minimalist Watch</div>
+          <div class="review-body">Absolutely stunning — build quality is exceptional. Fast shipping and beautiful packaging. Will definitely order again from TechZone Pro!</div>
+        </div>
+        <div class="review-card">
+          <div class="reviewer-row">
+            <div class="reviewer-ava" style="background:#F5A623">SK</div>
+            <div><div class="reviewer-name">Sarah K. <span class="verified-purchase">✓ Verified</span></div><div class="reviewer-date">June 3, 2025</div></div>
+          </div>
+          <div class="review-stars">★★★★★</div>
+          <div class="review-product">Re: Pro Noise-Cancel Headphones</div>
+          <div class="review-body">Amazing sound quality. The noise cancellation is on another level. Seller shipped same day and communicated throughout. 10/10 store.</div>
+        </div>
+        <div class="review-card">
+          <div class="reviewer-row">
+            <div class="reviewer-ava" style="background:#22C55E">RP</div>
+            <div><div class="reviewer-name">Raj Patel <span class="verified-purchase">✓ Verified</span></div><div class="reviewer-date">May 28, 2025</div></div>
+          </div>
+          <div class="review-stars">★★★★☆</div>
+          <div class="review-product">Re: Smart Fitness Watch Pro</div>
+          <div class="review-body">Great product overall. Seller was responsive and resolved my shipping question within an hour. Product is exactly as described. Would recommend.</div>
+        </div>
+        <div class="review-card">
+          <div class="reviewer-row">
+            <div class="reviewer-ava" style="background:#EF4444">AL</div>
+            <div><div class="reviewer-name">Amy Lin <span class="verified-purchase">✓ Verified</span></div><div class="reviewer-date">May 19, 2025</div></div>
+          </div>
+          <div class="review-stars">★★★★★</div>
+          <div class="review-product">Re: Wireless Fast Charging Pad</div>
+          <div class="review-body">Works perfectly with my iPhone and AirPods. Compact and well built. Arrived 2 days early. Excellent seller — fast and reliable!</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ABOUT TAB -->
+    <div id="tab-about" style="display:none">
+      <div class="about-grid">
+        <div class="about-block">
+          <h3>🏪 About TechZone Pro</h3>
+          <p>TechZone Pro is a San Francisco-based electronics retailer founded in 2019. We specialize in premium gadgets, smart devices, and tech accessories sourced directly from top manufacturers worldwide. Every product is quality-tested before dispatch and comes with a full manufacturer warranty. Our mission is to bring cutting-edge technology to everyday people at fair prices.</p>
+        </div>
+        <div class="about-block">
+          <h3>📋 Store Policies</h3>
+          <div class="policy-item"><span class="policy-icon">🚚</span><div><strong>Shipping:</strong> All orders ship within 24 hours. Free standard shipping on every order. Express available at checkout.</div></div>
+          <div class="policy-item"><span class="policy-icon">↩️</span><div><strong>Returns:</strong> 30-day hassle-free returns. Items must be unused and in original packaging.</div></div>
+          <div class="policy-item"><span class="policy-icon">🛡️</span><div><strong>Warranty:</strong> All products include manufacturer warranty. Extended warranty available.</div></div>
+          <div class="policy-item"><span class="policy-icon">💬</span><div><strong>Support:</strong> We respond to all messages within 2 hours during business hours.</div></div>
+        </div>
+        <div class="about-block">
+          <h3>📊 Store Highlights</h3>
+          <div class="policy-item"><span class="policy-icon">🏆</span><div>Top Seller badge — earned for consistent 5-star service since 2021</div></div>
+          <div class="policy-item"><span class="policy-icon">✅</span><div>Verified Seller — identity and business verified by MarketNest</div></div>
+          <div class="policy-item"><span class="policy-icon">⚡</span><div>Lightning Shipper — 99% of orders dispatched within 24 hours</div></div>
+          <div class="policy-item"><span class="policy-icon">💯</span><div>98% positive feedback from 1,842 verified buyers</div></div>
+        </div>
+        <div class="about-block">
+          <h3>📍 Contact & Location</h3>
+          <div class="policy-item"><span class="policy-icon">📍</span><div>Based in San Francisco, CA, USA</div></div>
+          <div class="policy-item"><span class="policy-icon">🌍</span><div>Ships to 40+ countries worldwide</div></div>
+          <div class="policy-item"><span class="policy-icon">💬</span><div>Response time: usually within 2 hours</div></div>
+          <div class="policy-item"><span class="policy-icon">📅</span><div>Member since January 2019 · 5 years on MarketNest</div></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-main">
+    <div>
+      <div class="footer-logo">
+        <div class="logo-icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="white" stroke-width="2.5"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div>
+        <span class="logo-text">Market<span>Nest</span></span>
+      </div>
+      <p class="footer-desc">The most trusted multi-vendor marketplace. Shop from 500+ verified sellers with buyer protection on every order.</p>
+    </div>
+    <div class="footer-col"><h4>Shop</h4><ul><li><a href="shop.html">All Products</a></li><li><a href="shop.html">Daily Deals</a></li><li><a href="shop.html">New Arrivals</a></li><li><a href="index.html">Home</a></li></ul></div>
+    <div class="footer-col"><h4>Sell</h4><ul><li><a href="seller-dashboard.html">Dashboard</a></li><li><a href="login.html">Start Selling</a></li><li><a href="#">Seller Fees</a></li><li><a href="#">Support</a></li></ul></div>
+    <div class="footer-col"><h4>Help</h4><ul><li><a href="#">Track Order</a></li><li><a href="#">Returns</a></li><li><a href="#">Buyer Protection</a></li><li><a href="#">Contact Us</a></li></ul></div>
+  </div>
+  <div class="footer-bot">
+    <span>© 2025 MarketNest. All rights reserved.</span>
+    <span>Privacy Policy · Terms of Service</span>
+  </div>
+</footer>
+
+<!-- TOAST -->
+<div class="toast" id="toast-el">
+  <div class="toast-icon"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" width="12" height="12"><polyline points="20 6 9 17 4 12"/></svg></div>
+  <span id="toast-msg">Done!</span>
+</div>
+
+<script>
+let cart = JSON.parse(localStorage.getItem('mn_cart')||'[]');
+let following = false;
+
+function updateBadge(){
+  const t=cart.reduce((s,i)=>s+i.qty,0);
+  const b=document.getElementById('cart-badge');
+  if(b){b.textContent=t;b.style.display=t>0?'flex':'none';}
+}
+
+function toast(msg){
+  const el=document.getElementById('toast-el');
+  document.getElementById('toast-msg').textContent=msg;
+  el.classList.add('show');
+  setTimeout(()=>el.classList.remove('show'),2800);
+}
+
+function addCart(id,name,price){
+  const ex=cart.find(i=>i.id===id);
+  if(ex)ex.qty++; else cart.push({id,name,price,vendor:'TechZone Pro',qty:1});
+  localStorage.setItem('mn_cart',JSON.stringify(cart));
+  updateBadge();
+  toast('"'+name+'" added to cart ✓');
+}
+
+function toggleFollow(){
+  following=!following;
+  const btn=document.getElementById('follow-btn');
+  if(following){btn.textContent='✓ Following';btn.classList.add('following');toast('You are now following TechZone Pro! 🎉');}
+  else{btn.textContent='+ Follow Store';btn.classList.remove('following');toast('Unfollowed TechZone Pro');}
+}
+
+function switchTab(name,btn){
+  document.querySelectorAll('.vtab').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('tab-products').style.display=name==='products'?'block':'none';
+  document.getElementById('tab-reviews').style.display=name==='reviews'?'block':'none';
+  document.getElementById('tab-about').style.display=name==='about'?'block':'none';
+}
+
+function setView(v){
+  const grid=document.getElementById('products-grid');
+  const gb=document.getElementById('grid-btn');
+  const lb=document.getElementById('list-btn');
+  if(v==='list'){grid.classList.add('list-view');lb.classList.add('active');gb.classList.remove('active');}
+  else{grid.classList.remove('list-view');gb.classList.add('active');lb.classList.remove('active');}
+}
+
+function toggleFilter(el){
+  el.classList.toggle('active');
+  const chk=el.querySelector('.filter-check');
+  if(el.classList.contains('active')){chk.textContent='✓';}
+  else{chk.textContent='';}
+  toast('Filter updated');
+}
+
+function filterProducts(val){
+  document.querySelectorAll('.pcard').forEach(card=>{
+    const title=card.querySelector('.ptitle')?.textContent||'';
+    card.style.display=title.toLowerCase().includes(val.toLowerCase())||!val?'':'none';
+  });
+}
+
+updateBadge();
+</script>
+</body>
+</html>

@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>MarketNest — Multi-Vendor Marketplace</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --navy:#0F1629;--navy-2:#1A2340;--navy-3:#243058;
+  --blue:#3B6EF8;--blue-light:#5B8BFF;--blue-dim:#1E3A8A;
+  --amber:#F5A623;--amber-dark:#D4891A;
+  --white:#FFFFFF;--off-white:#F8F9FF;
+  --gray-100:#F1F3FA;--gray-200:#E2E6F3;--gray-400:#9BA3BE;--gray-600:#5C6480;--gray-800:#2D3454;
+  --green:#22C55E;--red:#EF4444;
+  --radius-sm:6px;--radius-md:10px;--radius-lg:16px;--radius-xl:24px;
+  --shadow-sm:0 1px 3px rgba(15,22,41,.08);
+  --shadow-md:0 4px 16px rgba(15,22,41,.12);
+  --shadow-lg:0 12px 40px rgba(15,22,41,.16),0 4px 12px rgba(15,22,41,.08);
+  --shadow-blue:0 8px 24px rgba(59,110,248,.35);
+}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--off-white);color:var(--navy);line-height:1.6}
+a{text-decoration:none;color:inherit}
+img{max-width:100%;display:block}
+ul{list-style:none}
+button{cursor:pointer;font-family:'Inter',sans-serif}
+input,select{font-family:'Inter',sans-serif}
+
+/* NAVBAR */
+.navbar{background:var(--navy);position:sticky;top:0;z-index:1000;box-shadow:0 2px 20px rgba(0,0,0,.35)}
+.nav-top{display:flex;align-items:center;gap:16px;padding:14px 48px;max-width:1400px;margin:0 auto}
+.nav-logo{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.logo-icon{width:38px;height:38px;background:var(--blue);border-radius:var(--radius-sm);display:flex;align-items:center;justify-content:center}
+.logo-text{font-size:21px;font-weight:800;color:#fff;letter-spacing:-.5px}
+.logo-text span{color:var(--amber)}
+.nav-search{flex:1;max-width:520px;margin:0 20px;display:flex;background:var(--navy-2);border-radius:var(--radius-md);border:1.5px solid var(--navy-3);overflow:hidden}
+.nav-search input{flex:1;padding:10px 16px;background:transparent;border:none;outline:none;color:#fff;font-size:14px}
+.nav-search input::placeholder{color:var(--gray-400)}
+.nav-search select{background:var(--navy-3);border:none;border-left:1.5px solid var(--navy-3);color:var(--gray-400);padding:0 10px;font-size:13px;outline:none}
+.nav-search button{background:var(--blue);border:none;padding:0 18px;color:#fff;font-size:15px;transition:background .2s}
+.nav-search button:hover{background:var(--blue-light)}
+.nav-actions{display:flex;align-items:center;gap:8px;margin-left:auto}
+.nav-icon-btn{display:flex;align-items:center;gap:6px;padding:8px 14px;background:transparent;border:1.5px solid var(--navy-3);border-radius:var(--radius-md);color:var(--gray-400);font-size:13px;font-weight:500;transition:all .2s;cursor:pointer}
+.nav-icon-btn:hover{border-color:var(--blue);color:#fff}
+.cart-btn{position:relative}
+.cart-badge{position:absolute;top:-7px;right:-7px;background:var(--amber);color:var(--navy);font-size:10px;font-weight:700;width:19px;height:19px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.nav-cats{border-top:1px solid var(--navy-2)}
+.nav-cats-inner{max-width:1400px;margin:0 auto;padding:0 48px;display:flex;align-items:center;gap:2px;overflow-x:auto}
+.nav-cats-inner::-webkit-scrollbar{display:none}
+.nav-cats-inner a{padding:10px 14px;color:var(--gray-400);font-size:13px;font-weight:500;transition:color .2s;white-space:nowrap}
+.nav-cats-inner a:hover{color:#fff}
+.nav-cats-inner a.deals{color:var(--amber);margin-left:auto}
+
+/* BUTTONS */
+.btn-primary{background:var(--blue);color:#fff;border:none;padding:12px 24px;border-radius:var(--radius-md);font-weight:600;font-size:15px;transition:all .2s;display:inline-flex;align-items:center;gap:8px;cursor:pointer}
+.btn-primary:hover{background:var(--blue-light);transform:translateY(-1px);box-shadow:var(--shadow-blue)}
+.btn-outline{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.25);padding:12px 24px;border-radius:var(--radius-md);font-weight:500;font-size:15px;transition:all .2s;display:inline-flex;align-items:center;gap:8px;cursor:pointer}
+.btn-outline:hover{border-color:var(--blue);background:rgba(59,110,248,.1)}
+
+/* HERO */
+.hero{background:var(--navy);min-height:530px;display:flex;align-items:center;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 55% 80% at 72% 50%,rgba(59,110,248,.2) 0%,transparent 70%),radial-gradient(ellipse 35% 50% at 90% 15%,rgba(245,166,35,.1) 0%,transparent 60%)}
+.hero-inner{max-width:1400px;margin:0 auto;padding:64px 48px;display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;position:relative;z-index:1;width:100%}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(59,110,248,.15);border:1px solid rgba(59,110,248,.3);color:var(--blue-light);font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:1.5px;padding:6px 14px;border-radius:20px;margin-bottom:22px}
+.hero-dot{width:7px;height:7px;background:var(--blue-light);border-radius:50%}
+.hero h1{font-size:54px;font-weight:900;color:#fff;line-height:1.04;letter-spacing:-2px;margin-bottom:20px}
+.hero h1 em{font-style:normal;color:var(--amber)}
+.hero-sub{font-size:17px;color:var(--gray-400);line-height:1.75;max-width:430px;margin-bottom:34px}
+.hero-btns{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:40px}
+.hero-stats{display:flex;gap:36px}
+.stat-val{font-size:24px;font-weight:800;color:#fff}
+.stat-label{font-size:12px;color:var(--gray-400);margin-top:3px}
+
+/* HERO FLOATERS */
+.hero-visual{position:relative;height:380px}
+.floater{position:absolute;background:#fff;border-radius:var(--radius-lg);padding:14px;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+.floater img{width:100%;height:100px;object-fit:cover;border-radius:var(--radius-md)}
+.floater-price{font-size:16px;font-weight:800;color:var(--navy);margin-top:9px}
+.floater-name{font-size:12px;color:var(--gray-600);margin-top:2px}
+.floater-tag{font-size:10px;font-weight:700;padding:2px 8px;border-radius:20px;display:inline-block;margin-top:6px}
+.tag-amber{background:rgba(245,166,35,.15);color:var(--amber-dark)}
+.tag-green{background:rgba(34,197,94,.12);color:#15803D}
+.tag-red{background:rgba(239,68,68,.1);color:var(--red)}
+.f1{left:10px;top:20px;width:160px;animation:fl1 4s ease-in-out infinite}
+.f2{right:10px;top:50px;width:155px;animation:fl2 4.5s ease-in-out infinite}
+.f3{left:50px;bottom:10px;width:165px;animation:fl1 5s ease-in-out infinite}
+@keyframes fl1{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+@keyframes fl2{0%,100%{transform:translateY(-6px)}50%{transform:translateY(8px)}}
+
+/* MARQUEE */
+.marquee-wrap{background:var(--navy-2);border-top:1px solid var(--navy-3);border-bottom:1px solid var(--navy-3);padding:13px 0;overflow:hidden}
+.marquee-track{display:flex;gap:48px;animation:marq 30s linear infinite;width:max-content}
+.marquee-track:hover{animation-play-state:paused}
+@keyframes marq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.vendor-chip{display:flex;align-items:center;gap:8px;color:var(--gray-400);font-size:13px;font-weight:500;white-space:nowrap}
+.vchip-dot{width:7px;height:7px;border-radius:50%;background:var(--blue);flex-shrink:0}
+
+/* SECTION */
+.section{padding:64px 48px;max-width:1400px;margin:0 auto}
+.section-head{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:32px}
+.sec-label{font-size:12px;font-weight:700;color:var(--blue);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:6px}
+.sec-title{font-size:30px;font-weight:800;color:var(--navy);letter-spacing:-.5px}
+.sec-title span{color:var(--blue)}
+.view-all{color:var(--blue);font-size:14px;font-weight:600;display:flex;align-items:center;gap:4px;transition:gap .2s;white-space:nowrap}
+.view-all:hover{gap:9px}
+
+/* CATEGORIES */
+.cat-grid{display:grid;grid-template-columns:repeat(8,1fr);gap:12px}
+.cat-card{background:#fff;border:1.5px solid var(--gray-200);border-radius:var(--radius-lg);padding:22px 12px;text-align:center;transition:all .22s;cursor:pointer}
+.cat-card:hover{border-color:var(--blue);transform:translateY(-3px);box-shadow:var(--shadow-md)}
+.cat-icon{font-size:30px;margin-bottom:9px}
+.cat-name{font-size:13px;font-weight:600;color:var(--navy)}
+.cat-count{font-size:11px;color:var(--gray-400);margin-top:3px}
+
+/* PRODUCT GRID */
+.products-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:20px}
+.pcard{background:#fff;border-radius:var(--radius-lg);overflow:hidden;border:1.5px solid var(--gray-200);transition:all .25s;display:flex;flex-direction:column}
+.pcard:hover{transform:translateY(-5px);box-shadow:var(--shadow-lg);border-color:var(--blue)}
+.pcard-img{position:relative;aspect-ratio:1;overflow:hidden;background:var(--gray-100)}
+.pcard-img img{width:100%;height:100%;object-fit:cover;transition:transform .35s}
+.pcard:hover .pcard-img img{transform:scale(1.05)}
+.pbadge{position:absolute;top:12px;left:12px;font-size:11px;font-weight:700;padding:3px 10px;border-radius:20px;text-transform:uppercase;letter-spacing:.4px}
+.pbadge-amber{background:var(--amber);color:var(--navy)}
+.pbadge-red{background:var(--red);color:#fff}
+.pbadge-green{background:var(--green);color:#fff}
+.pwish{position:absolute;top:12px;right:12px;background:#fff;border:none;width:33px;height:33px;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow-sm);transition:all .2s;color:var(--gray-400)}
+.pwish:hover,.pwish.active{color:var(--red);transform:scale(1.12)}
+.quick-add{position:absolute;bottom:0;left:0;right:0;background:var(--blue);color:#fff;border:none;padding:11px;font-size:13px;font-weight:600;letter-spacing:.3px;transform:translateY(100%);transition:transform .25s;cursor:pointer}
+.pcard:hover .quick-add{transform:translateY(0)}
+.pinfo{padding:14px 16px 16px;flex:1;display:flex;flex-direction:column}
+.vtag{display:flex;align-items:center;gap:5px;margin-bottom:6px}
+.vdot{width:6px;height:6px;border-radius:50%;background:var(--blue)}
+.vname{font-size:11px;color:var(--blue);font-weight:600;text-transform:uppercase;letter-spacing:.5px}
+.ptitle{font-size:14px;font-weight:600;color:var(--navy);line-height:1.4;margin-bottom:8px}
+.ptitle a{color:inherit}
+.prating{display:flex;align-items:center;gap:4px;margin-bottom:10px}
+.stars{color:var(--amber);font-size:13px;letter-spacing:1px}
+.rcount{font-size:12px;color:var(--gray-400)}
+.pprice{display:flex;align-items:baseline;gap:8px;margin-top:auto}
+.pprice-cur{font-size:18px;font-weight:800;color:var(--navy)}
+.pprice-old{font-size:14px;color:var(--gray-400);text-decoration:line-through}
+.pprice-disc{font-size:12px;color:var(--green);font-weight:600}
+
+/* DEAL BANNER */
+.deal-banner{background:linear-gradient(130deg,var(--navy) 0%,var(--blue-dim) 100%);border-radius:var(--radius-xl);padding:44px 52px;display:flex;align-items:center;justify-content:space-between;gap:32px;border:1px solid var(--navy-3);position:relative;overflow:hidden}
+.deal-banner::after{content:'';position:absolute;right:-50px;top:-50px;width:240px;height:240px;border-radius:50%;background:rgba(59,110,248,.12);pointer-events:none}
+.deal-banner::before{content:'';position:absolute;left:-30px;bottom:-60px;width:180px;height:180px;border-radius:50%;background:rgba(245,166,35,.06);pointer-events:none}
+.deal-title{font-size:34px;font-weight:900;color:#fff;letter-spacing:-1px}
+.deal-title em{font-style:normal;color:var(--amber)}
+.deal-desc{color:var(--gray-400);font-size:15px;margin-top:8px}
+.deal-timer{display:flex;gap:12px;margin-top:22px}
+.tblock{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:var(--radius-md);padding:13px 18px;text-align:center;min-width:68px}
+.tval{font-size:28px;font-weight:800;color:#fff;line-height:1}
+.tlabel{font-size:10px;color:var(--gray-400);text-transform:uppercase;letter-spacing:1px;margin-top:4px}
+
+/* VENDOR CARDS */
+.vendor-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.vcard{background:#fff;border:1.5px solid var(--gray-200);border-radius:var(--radius-lg);padding:24px;transition:all .25s}
+.vcard:hover{border-color:var(--blue);transform:translateY(-3px);box-shadow:var(--shadow-md)}
+.vcard-head{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.vlogo{width:54px;height:54px;border-radius:var(--radius-md);display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:800;color:#fff;flex-shrink:0}
+.vcard-name{font-size:16px;font-weight:700;color:var(--navy)}
+.vcard-cat{font-size:12px;color:var(--gray-400);margin-top:2px}
+.verified{display:inline-flex;align-items:center;gap:4px;background:rgba(34,197,94,.1);color:#15803D;font-size:11px;font-weight:600;padding:2px 8px;border-radius:20px;margin-top:5px}
+.vcard-stats{display:flex;gap:0;border-top:1px solid var(--gray-200);padding-top:16px}
+.vstat{flex:1;text-align:center}
+.vstat:not(:last-child){border-right:1px solid var(--gray-200)}
+.vstat-val{font-size:17px;font-weight:700;color:var(--navy)}
+.vstat-label{font-size:11px;color:var(--gray-400);margin-top:2px}
+
+/* HOW IT WORKS */
+.how-bg{background:var(--gray-100);padding:64px 0}
+.how-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;position:relative}
+.how-steps::before{content:'';position:absolute;top:35px;left:12%;right:12%;height:1px;background:var(--gray-200);z-index:0}
+.step{text-align:center;position:relative;z-index:1}
+.step-icon{width:72px;height:72px;border-radius:50%;background:#fff;border:2px solid var(--gray-200);display:flex;align-items:center;justify-content:center;margin:0 auto 18px;font-size:28px;transition:all .2s}
+.step:hover .step-icon{border-color:var(--blue);box-shadow:0 0 0 7px rgba(59,110,248,.08)}
+.step-title{font-size:15px;font-weight:700;color:var(--navy);margin-bottom:8px}
+.step-desc{font-size:13px;color:var(--gray-600);line-height:1.65}
+
+/* TRUST BAR */
+.trust-bar{background:var(--blue);padding:20px 48px;display:flex;align-items:center;justify-content:center;gap:64px}
+.trust-item{display:flex;align-items:center;gap:10px;color:#fff;font-size:14px;font-weight:500}
+.trust-icon{font-size:20px}
+
+/* FOOTER */
+.footer{background:var(--navy);color:var(--gray-400)}
+.footer-main{max-width:1400px;margin:0 auto;padding:60px 48px 40px;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px}
+.footer-logo{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.footer-desc{font-size:14px;line-height:1.75;max-width:280px}
+.footer-col h4{color:#fff;font-size:14px;font-weight:600;margin-bottom:16px}
+.footer-col li{margin-bottom:10px}
+.footer-col a{font-size:14px;transition:color .2s}
+.footer-col a:hover{color:var(--blue-light)}
+.footer-bot{border-top:1px solid var(--navy-2);padding:20px 48px;max-width:1400px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;font-size:13px}
+
+/* TOAST */
+.toast{position:fixed;bottom:24px;right:24px;z-index:9999;background:var(--navy);color:#fff;padding:14px 20px;border-radius:var(--radius-md);font-size:14px;font-weight:500;box-shadow:var(--shadow-lg);display:flex;align-items:center;gap:10px;transform:translateY(80px);opacity:0;transition:all .3s;border:1px solid var(--navy-3)}
+.toast.show{transform:translateY(0);opacity:1}
+.toast-icon{width:22px;height:22px;background:var(--green);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .5s,transform .5s}
+.reveal.in{opacity:1;transform:none}
+
+@media(max-width:900px){
+  .hero-inner{grid-template-columns:1fr;padding:40px 24px}
+  .hero h1{font-size:36px}
+  .hero-visual{display:none}
+  .cat-grid{grid-template-columns:repeat(4,1fr)}
+  .vendor-grid{grid-template-columns:1fr 1fr}
+  .how-steps{grid-template-columns:1fr 1fr}
+  .how-steps::before{display:none}
+  .trust-bar{flex-wrap:wrap;gap:20px;padding:20px 24px}
+  .footer-main{grid-template-columns:1fr 1fr;gap:32px;padding:40px 24px}
+  .footer-bot{padding:16px 24px;flex-direction:column;gap:8px;text-align:center}
+  .nav-top{padding:12px 20px}
+  .nav-search{display:none}
+  .section{padding:40px 24px}
+  .deal-banner{flex-direction:column;padding:32px 28px}
+}
+@media(max-width:600px){
+  .cat-grid{grid-template-columns:repeat(4,1fr)}
+  .vendor-grid{grid-template-columns:1fr}
+  .hero-stats{gap:20px}
+  .stat-val{font-size:20px}
+}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="nav-top">
+    <a href="index.html" class="nav-logo">
+      <div class="logo-icon">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="white" stroke-width="2.5"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      </div>
+      <span class="logo-text">Market<span>Nest</span></span>
+    </a>
+    <div class="nav-search">
+      <input type="text" placeholder="Search products, brands, vendors…" />
+      <select><option>All</option><option>Electronics</option><option>Fashion</option><option>Home</option><option>Sports</option></select>
+      <button>🔍</button>
+    </div>
+    <div class="nav-actions">
+      <a href="seller-dashboard.html" class="nav-icon-btn">🏪 Sell</a>
+      <a href="login.html" class="nav-icon-btn">👤 Sign In</a>
+      <a href="cart.html" class="nav-icon-btn cart-btn">
+        🛒 Cart
+        <span class="cart-badge" id="cart-badge" style="display:none">0</span>
+      </a>
+    </div>
+  </div>
+  <div class="nav-cats">
+    <div class="nav-cats-inner">
+      <a href="shop.html">🛍️ All Products</a>
+      <a href="electronics.html">📱 Electronics</a>
+      <a href="shop.html">👗 Fashion</a>
+      <a href="shop.html">🏠 Home & Garden</a>
+      <a href="shop.html">⚽ Sports</a>
+      <a href="shop.html">💄 Beauty</a>
+      <a href="shop.html">📚 Books</a>
+      <a href="shop.html">🧸 Toys</a>
+      <a href="shop.html" class="deals">🔥 Daily Deals</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="hero-eyebrow"><span class="hero-dot"></span> 500+ Verified Vendors</div>
+      <h1>Shop from<br/><em>Thousands</em> of<br/>Top Sellers</h1>
+      <p class="hero-sub">Discover the best products across electronics, fashion, home, beauty and more — all in one trusted marketplace with buyer protection on every order.</p>
+      <div class="hero-btns">
+        <a href="shop.html" class="btn-primary">🛒 Start Shopping</a>
+        <a href="login.html" class="btn-outline">Become a Seller →</a>
+      </div>
+      <div class="hero-stats">
+        <div><div class="stat-val">50K+</div><div class="stat-label">Products</div></div>
+        <div><div class="stat-val">500+</div><div class="stat-label">Vendors</div></div>
+        <div><div class="stat-val">120K+</div><div class="stat-label">Happy Buyers</div></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="floater f1">
+        <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=300&q=80" alt="Watch" />
+        <div class="floater-price">$299.00</div>
+        <div class="floater-name">Premium Watch</div>
+        <span class="floater-tag tag-amber">⭐ Best Seller</span>
+      </div>
+      <div class="floater f2">
+        <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=300&q=80" alt="Headphones" />
+        <div class="floater-price">$189.00</div>
+        <div class="floater-name">Wireless Headphones</div>
+        <span class="floater-tag tag-green">🔥 Hot Pick</span>
+      </div>
+      <div class="floater f3">
+        <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=300&q=80" alt="Sneakers" />
+        <div class="floater-price">$89.00</div>
+        <div class="floater-name">Sport Sneakers</div>
+        <span class="floater-tag tag-red">🏷️ 30% OFF</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST BAR -->
+<div class="trust-bar">
+  <div class="trust-item"><span class="trust-icon">🛡️</span> Buyer Protection on Every Order</div>
+  <div class="trust-item"><span class="trust-icon">🚚</span> Free Shipping on Orders $50+</div>
+  <div class="trust-item"><span class="trust-icon">↩️</span> Easy 30-Day Returns</div>
+  <div class="trust-item"><span class="trust-icon">✅</span> 500+ Verified Sellers</div>
+</div>
+
+<!-- VENDOR MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <div class="vendor-chip"><span class="vchip-dot"></span>TechZone Pro</div>
+    <div class="vendor-chip"><span class="vchip-dot"></span>StyleHub</div>
+    <div class="vendor-chip"><span class="vchip-dot"></span>GadgetWorld</div>
+    <div class="vendor-chip"><span class="vchip-dot"></span>HomeDecor Co.</div>
+    <div class="vendor-chip"><span class="vchip-dot"></span>SportElite</div>
+    <div class="vendor-chip"><span class="vchip-dot"></span>BeautyLux</div>
+    <div class="vendor-chip"><span class="vchip-dot"></span>BookVault</div>
+    <div class="vendor-chip"><span class="vchip-dot"></span>KidsWorld</div>
+    <div class="vendor-chip"><span class="vchip-dot"></span>FreshGrocer</div>
+    <div class="vendor-chip"><span class="vchip-dot"></span>AutoParts Hub</div>
+    <div class="vendor-chip"><span class="vchip-dot"></span>PetParadise</div>
+    <div class="vendor-chip"><span class="vchip-dot"></span>ArtisanCraft</div>
+    <div class="vendor-chip"><span class="vchip-dot"></span>TechZone Pro</div>
+    <div class="vendor-chip"><span class="vchip-dot"></span>StyleHub</div>
+    <div class="vendor-chip"><span class="vchip-dot"></span>GadgetWorld</div>
+    <div class="vendor-chip"><span class="vchip-dot"></span>HomeDecor Co.</div>
+    <div class="vendor-chip"><span class="vchip-dot"></span>SportElite</div>
+    <div class="vendor-chip"><span class="vchip-dot"></span>BeautyLux</div>
+    <div class="vendor-chip"><span class="vchip-dot"></span>BookVault</div>
+    <div class="vendor-chip"><span class="vchip-dot"></span>KidsWorld</div>
+    <div class="vendor-chip"><span class="vchip-dot"></span>FreshGrocer</div>
+    <div class="vendor-chip"><span class="vchip-dot"></span>AutoParts Hub</div>
+    <div class="vendor-chip"><span class="vchip-dot"></span>PetParadise</div>
+    <div class="vendor-chip"><span class="vchip-dot"></span>ArtisanCraft</div>
+  </div>
+</div>
+
+<!-- CATEGORIES -->
+<div class="section reveal">
+  <div class="section-head">
+    <div>
+      <div class="sec-label">Browse by</div>
+      <div class="sec-title">Top <span>Categories</span></div>
+    </div>
+    <a href="shop.html" class="view-all">All Categories →</a>
+  </div>
+  <div class="cat-grid">
+    <a href="electronics.html" class="cat-card"><div class="cat-icon">📱</div><div class="cat-name">Electronics</div><div class="cat-count">12,450 items</div></a>
+    <a href="shop.html" class="cat-card"><div class="cat-icon">👗</div><div class="cat-name">Fashion</div><div class="cat-count">8,230 items</div></a>
+    <a href="shop.html" class="cat-card"><div class="cat-icon">🏠</div><div class="cat-name">Home & Garden</div><div class="cat-count">6,180 items</div></a>
+    <a href="shop.html" class="cat-card"><div class="cat-icon">⚽</div><div class="cat-name">Sports</div><div class="cat-count">4,920 items</div></a>
+    <a href="shop.html" class="cat-card"><div class="cat-icon">💄</div><div class="cat-name">Beauty</div><div class="cat-count">5,340 items</div></a>
+    <a href="shop.html" class="cat-card"><div class="cat-icon">📚</div><div class="cat-name">Books</div><div class="cat-count">3,750 items</div></a>
+    <a href="shop.html" class="cat-card"><div class="cat-icon">🧸</div><div class="cat-name">Toys & Kids</div><div class="cat-count">2,890 items</div></a>
+    <a href="shop.html" class="cat-card"><div class="cat-icon">🚗</div><div class="cat-name">Automotive</div><div class="cat-count">1,670 items</div></a>
+  </div>
+</div>
+
+<!-- FEATURED PRODUCTS -->
+<div class="section reveal">
+  <div class="section-head">
+    <div>
+      <div class="sec-label">Handpicked for You</div>
+      <div class="sec-title">Featured <span>Products</span></div>
+    </div>
+    <a href="shop.html" class="view-all">View All →</a>
+  </div>
+  <div class="products-grid">
+
+    <div class="pcard">
+      <div class="pcard-img">
+        <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400&q=80" alt="Watch" loading="lazy"/>
+        <span class="pbadge pbadge-amber">Best Seller</span>
+        <button class="pwish" onclick="toggleWish('p1','Premium Minimalist Watch',this)">♡</button>
+        <button class="quick-add" onclick="addCart('p1','Premium Minimalist Watch',299,'TechZone Pro')">+ Quick Add</button>
+      </div>
+      <div class="pinfo">
+        <div class="vtag"><span class="vdot"></span><span class="vname">TechZone Pro</span></div>
+        <div class="ptitle"><a href="product.html">Premium Minimalist Watch</a></div>
+        <div class="prating"><span class="stars">★★★★★</span><span class="rcount">(248)</span></div>
+        <div class="pprice"><span class="pprice-cur">$299.00</span><span class="pprice-old">$399.00</span><span class="pprice-disc">-25%</span></div>
+      </div>
+    </div>
+
+    <div class="pcard">
+      <div class="pcard-img">
+        <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400&q=80" alt="Headphones" loading="lazy"/>
+        <span class="pbadge pbadge-green">New</span>
+        <button class="pwish" onclick="toggleWish('p2','Pro Noise-Cancel Headphones',this)">♡</button>
+        <button class="quick-add" onclick="addCart('p2','Pro Noise-Cancel Headphones',189,'SoundElite')">+ Quick Add</button>
+      </div>
+      <div class="pinfo">
+        <div class="vtag"><span class="vdot"></span><span class="vname">SoundElite</span></div>
+        <div class="ptitle"><a href="product.html">Pro Noise-Cancel Headphones</a></div>
+        <div class="prating"><span class="stars">★★★★★</span><span class="rcount">(184)</span></div>
+        <div class="pprice"><span class="pprice-cur">$189.00</span></div>
+      </div>
+    </div>
+
+    <div class="pcard">
+      <div class="pcard-img">
+        <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400&q=80" alt="Sneakers" loading="lazy"/>
+        <span class="pbadge pbadge-red">Sale</span>
+        <button class="pwish" onclick="toggleWish('p3','Urban Runner Sneakers',this)">♡</button>
+        <button class="quick-add" onclick="addCart('p3','Urban Runner Sneakers',89,'StyleHub')">+ Quick Add</button>
+      </div>
+      <div class="pinfo">
+        <div class="vtag"><span class="vdot"></span><span class="vname">StyleHub</span></div>
+        <div class="ptitle"><a href="product.html">Urban Runner Sneakers</a></div>
+        <div class="prating"><span class="stars">★★★★☆</span><span class="rcount">(92)</span></div>
+        <div class="pprice"><span class="pprice-cur">$89.00</span><span class="pprice-old">$129.00</span><span class="pprice-disc">-31%</span></div>
+      </div>
+    </div>
+
+    <div class="pcard">
+      <div class="pcard-img">
+        <img src="https://images.unsplash.com/photo-1585386959984-a4155224a1ad?w=400&q=80" alt="Perfume" loading="lazy"/>
+        <button class="pwish" onclick="toggleWish('p4','Luxury Parfum Gift Set',this)">♡</button>
+        <button class="quick-add" onclick="addCart('p4','Luxury Parfum Gift Set',149,'BeautyLux')">+ Quick Add</button>
+      </div>
+      <div class="pinfo">
+        <div class="vtag"><span class="vdot"></span><span class="vname">BeautyLux</span></div>
+        <div class="ptitle"><a href="product.html">Luxury Parfum Gift Set</a></div>
+        <div class="prating"><span class="stars">★★★★★</span><span class="rcount">(317)</span></div>
+        <div class="pprice"><span class="pprice-cur">$149.00</span></div>
+      </div>
+    </div>
+
+    <div class="pcard">
+      <div class="pcard-img">
+        <img src="https://images.unsplash.com/photo-1491553895911-0055eca6402d?w=400&q=80" alt="Running Shoes" loading="lazy"/>
+        <span class="pbadge pbadge-green">New</span>
+        <button class="pwish" onclick="toggleWish('p5','Elite Trail Runner',this)">♡</button>
+        <button class="quick-add" onclick="addCart('p5','Elite Trail Runner',159,'SportElite')">+ Quick Add</button>
+      </div>
+      <div class="pinfo">
+        <div class="vtag"><span class="vdot"></span><span class="vname">SportElite</span></div>
+        <div class="ptitle"><a href="product.html">Elite Trail Runner Shoes</a></div>
+        <div class="prating"><span class="stars">★★★★★</span><span class="rcount">(76)</span></div>
+        <div class="pprice"><span class="pprice-cur">$159.00</span><span class="pprice-old">$199.00</span><span class="pprice-disc">-20%</span></div>
+      </div>
+    </div>
+
+    <div class="pcard">
+      <div class="pcard-img">
+        <img src="https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?w=400&q=80" alt="Camera" loading="lazy"/>
+        <button class="pwish" onclick="toggleWish('p6','Instant Camera Retro',this)">♡</button>
+        <button class="quick-add" onclick="addCart('p6','Instant Camera Retro',109,'GadgetWorld')">+ Quick Add</button>
+      </div>
+      <div class="pinfo">
+        <div class="vtag"><span class="vdot"></span><span class="vname">GadgetWorld</span></div>
+        <div class="ptitle"><a href="product.html">Instant Camera Retro Edition</a></div>
+        <div class="prating"><span class="stars">★★★★☆</span><span class="rcount">(143)</span></div>
+        <div class="pprice"><span class="pprice-cur">$109.00</span><span class="pprice-old">$139.00</span><span class="pprice-disc">-22%</span></div>
+      </div>
+    </div>
+
+    <div class="pcard">
+      <div class="pcard-img">
+        <img src="https://images.unsplash.com/photo-1559056199-641a0ac8b55e?w=400&q=80" alt="Coffee" loading="lazy"/>
+        <button class="pwish" onclick="toggleWish('p7','Smart Espresso Machine',this)">♡</button>
+        <button class="quick-add" onclick="addCart('p7','Smart Espresso Machine',229,'HomeDecor Co.')">+ Quick Add</button>
+      </div>
+      <div class="pinfo">
+        <div class="vtag"><span class="vdot"></span><span class="vname">HomeDecor Co.</span></div>
+        <div class="ptitle"><a href="product.html">Smart Espresso Machine</a></div>
+        <div class="prating"><span class="stars">★★★★★</span><span class="rcount">(209)</span></div>
+        <div class="pprice"><span class="pprice-cur">$229.00</span></div>
+      </div>
+    </div>
+
+    <div class="pcard">
+      <div class="pcard-img">
+        <img src="https://images.unsplash.com/photo-1560343090-f0409e92791a?w=400&q=80" alt="Shoes" loading="lazy"/>
+        <span class="pbadge pbadge-red">Hot Deal</span>
+        <button class="pwish" onclick="toggleWish('p8','Classic Leather Oxford',this)">♡</button>
+        <button class="quick-add" onclick="addCart('p8','Classic Leather Oxford',119,'StyleHub')">+ Quick Add</button>
+      </div>
+      <div class="pinfo">
+        <div class="vtag"><span class="vdot"></span><span class="vname">StyleHub</span></div>
+        <div class="ptitle"><a href="product.html">Classic Leather Oxford</a></div>
+        <div class="prating"><span class="stars">★★★★★</span><span class="rcount">(56)</span></div>
+        <div class="pprice"><span class="pprice-cur">$119.00</span><span class="pprice-old">$169.00</span><span class="pprice-disc">-30%</span></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- FLASH SALE BANNER -->
+<div class="section reveal">
+  <div class="deal-banner">
+    <div>
+      <div class="deal-title">Flash Sale — <em>Up to 60% Off</em></div>
+      <div class="deal-desc">Limited-time deals on top-rated products across all categories. Don't miss out!</div>
+      <div class="deal-timer">
+        <div class="tblock"><div class="tval" id="th">08</div><div class="tlabel">Hours</div></div>
+        <div class="tblock"><div class="tval" id="tm">34</div><div class="tlabel">Mins</div></div>
+        <div class="tblock"><div class="tval" id="ts">21</div><div class="tlabel">Secs</div></div>
+      </div>
+    </div>
+    <a href="shop.html" class="btn-primary" style="padding:16px 40px;font-size:16px;flex-shrink:0;border-radius:12px">Shop the Sale →</a>
+  </div>
+</div>
+
+<!-- TOP VENDORS -->
+<div class="section reveal">
+  <div class="section-head">
+    <div>
+      <div class="sec-label">Our Partners</div>
+      <div class="sec-title">Top <span>Vendors</span></div>
+    </div>
+    <a href="vendor.html" class="view-all">All Vendors →</a>
+  </div>
+  <div class="vendor-grid">
+    <a href="vendor.html" class="vcard">
+      <div class="vcard-head">
+        <div class="vlogo" style="background:#3B6EF8">TZ</div>
+        <div><div class="vcard-name">TechZone Pro</div><div class="vcard-cat">Electronics & Gadgets</div><div class="verified">✓ Verified</div></div>
+      </div>
+      <div class="vcard-stats">
+        <div class="vstat"><div class="vstat-val">2,450</div><div class="vstat-label">Products</div></div>
+        <div class="vstat"><div class="vstat-val">4.9★</div><div class="vstat-label">Rating</div></div>
+        <div class="vstat"><div class="vstat-val">18K</div><div class="vstat-label">Sales</div></div>
+      </div>
+    </a>
+    <a href="vendor.html" class="vcard">
+      <div class="vcard-head">
+        <div class="vlogo" style="background:#F5A623">SH</div>
+        <div><div class="vcard-name">StyleHub</div><div class="vcard-cat">Fashion & Apparel</div><div class="verified">✓ Verified</div></div>
+      </div>
+      <div class="vcard-stats">
+        <div class="vstat"><div class="vstat-val">1,890</div><div class="vstat-label">Products</div></div>
+        <div class="vstat"><div class="vstat-val">4.8★</div><div class="vstat-label">Rating</div></div>
+        <div class="vstat"><div class="vstat-val">24K</div><div class="vstat-label">Sales</div></div>
+      </div>
+    </a>
+    <a href="vendor.html" class="vcard">
+      <div class="vcard-head">
+        <div class="vlogo" style="background:#22C55E">HD</div>
+        <div><div class="vcard-name">HomeDecor Co.</div><div class="vcard-cat">Home & Garden</div><div class="verified">✓ Verified</div></div>
+      </div>
+      <div class="vcard-stats">
+        <div class="vstat"><div class="vstat-val">980</div><div class="vstat-label">Products</div></div>
+        <div class="vstat"><div class="vstat-val">4.7★</div><div class="vstat-label">Rating</div></div>
+        <div class="vstat"><div class="vstat-val">9K</div><div class="vstat-label">Sales</div></div>
+      </div>
+    </a>
+    <a href="vendor.html" class="vcard">
+      <div class="vcard-head">
+        <div class="vlogo" style="background:#EF4444">SE</div>
+        <div><div class="vcard-name">SportElite</div><div class="vcard-cat">Sports & Fitness</div><div class="verified">✓ Verified</div></div>
+      </div>
+      <div class="vcard-stats">
+        <div class="vstat"><div class="vstat-val">640</div><div class="vstat-label">Products</div></div>
+        <div class="vstat"><div class="vstat-val">4.9★</div><div class="vstat-label">Rating</div></div>
+        <div class="vstat"><div class="vstat-val">7K</div><div class="vstat-label">Sales</div></div>
+      </div>
+    </a>
+  </div>
+</div>
+
+<!-- HOW IT WORKS -->
+<div class="how-bg">
+  <div class="section" style="padding-top:0;padding-bottom:0">
+    <div class="section-head">
+      <div>
+        <div class="sec-label">Simple Process</div>
+        <div class="sec-title">How <span>MarketNest</span> Works</div>
+      </div>
+    </div>
+    <div class="how-steps">
+      <div class="step reveal"><div class="step-icon">🔍</div><div class="step-title">Browse & Discover</div><div class="step-desc">Explore thousands of products from hundreds of verified vendors across every category imaginable.</div></div>
+      <div class="step reveal"><div class="step-icon">🛒</div><div class="step-title">Add to Cart</div><div class="step-desc">Add items from multiple vendors into one single cart and checkout in seconds.</div></div>
+      <div class="step reveal"><div class="step-icon">💳</div><div class="step-title">Secure Checkout</div><div class="step-desc">Pay safely with cards, PayPal, or crypto. Every transaction is fully encrypted and protected.</div></div>
+      <div class="step reveal"><div class="step-icon">📦</div><div class="step-title">Fast Delivery</div><div class="step-desc">Track your order in real-time. Free delivery on orders over $50 from any vendor.</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-main">
+    <div>
+      <div class="footer-logo">
+        <div class="logo-icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="white" stroke-width="2.5"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div>
+        <span class="logo-text">Market<span>Nest</span></span>
+      </div>
+      <p class="footer-desc">The most trusted multi-vendor marketplace. Shop from 500+ verified sellers with buyer protection on every order.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Shop</h4>
+      <ul>
+        <li><a href="shop.html">All Products</a></li>
+        <li><a href="shop.html">Daily Deals</a></li>
+        <li><a href="shop.html">New Arrivals</a></li>
+        <li><a href="shop.html">Best Sellers</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Sell</h4>
+      <ul>
+        <li><a href="seller-dashboard.html">Seller Dashboard</a></li>
+        <li><a href="login.html">Start Selling</a></li>
+        <li><a href="#">Seller Fees</a></li>
+        <li><a href="#">Seller Support</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Help</h4>
+      <ul>
+        <li><a href="#">Track Order</a></li>
+        <li><a href="#">Returns Policy</a></li>
+        <li><a href="#">Buyer Protection</a></li>
+        <li><a href="#">Contact Us</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bot">
+    <span>© Ego TECHworld projects. All rights reserved.</span>
+    <span>Privacy Policy · Terms of Service · Cookie Policy</span>
+  </div>
+</footer>
+
+<!-- TOAST -->
+<div class="toast" id="toast">
+  <div class="toast-icon">
+    <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" width="12" height="12"><polyline points="20 6 9 17 4 12"/></svg>
+  </div>
+  <span id="toast-msg">Added to cart!</span>
+</div>
+
+<script>
+// CART
+let cart = JSON.parse(localStorage.getItem('mn_cart')||'[]');
+let wish = JSON.parse(localStorage.getItem('mn_wish')||'[]');
+
+function updateBadge(){
+  const t = cart.reduce((s,i)=>s+i.qty,0);
+  const b = document.getElementById('cart-badge');
+  if(b){b.textContent=t;b.style.display=t>0?'flex':'none';}
+}
+function toast(msg){
+  const el=document.getElementById('toast');
+  document.getElementById('toast-msg').textContent=msg;
+  el.classList.add('show');
+  setTimeout(()=>el.classList.remove('show'),2800);
+}
+function addCart(id,name,price,vendor){
+  const ex=cart.find(i=>i.id===id);
+  if(ex)ex.qty++;else cart.push({id,name,price,vendor,qty:1});
+  localStorage.setItem('mn_cart',JSON.stringify(cart));
+  updateBadge();
+  toast('"'+name+'" added to cart ✓');
+}
+function toggleWish(id,name,btn){
+  const idx=wish.indexOf(id);
+  if(idx===-1){wish.push(id);btn.style.color='#EF4444';btn.textContent='♥';toast('"'+name+'" saved to wishlist');}
+  else{wish.splice(idx,1);btn.style.color='';btn.textContent='♡';toast('Removed from wishlist');}
+  localStorage.setItem('mn_wish',JSON.stringify(wish));
+}
+
+// COUNTDOWN
+function tick(){
+  const now=new Date();const end=new Date();end.setHours(23,59,59,0);
+  const d=end-now;
+  document.getElementById('th').textContent=String(Math.floor(d/3600000)).padStart(2,'0');
+  document.getElementById('tm').textContent=String(Math.floor((d%3600000)/60000)).padStart(2,'0');
+  document.getElementById('ts').textContent=String(Math.floor((d%60000)/1000)).padStart(2,'0');
+}
+tick();setInterval(tick,1000);
+
+// REVEAL
+const obs=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.08});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+
+// INIT WISHLIST STATE
+wish.forEach(id=>{
+  document.querySelectorAll(`[onclick*="'${id}'"]`).forEach(btn=>{
+    if(btn.classList.contains('pwish')){btn.style.color='#EF4444';btn.textContent='♥';}
+  });
+});
+updateBadge();
+</script>
+</body>
+</html>

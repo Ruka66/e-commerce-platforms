@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Seller Dashboard — MarketNest</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --navy:#0F1629;--navy-2:#1A2340;--navy-3:#243058;
+  --blue:#3B6EF8;--blue-light:#5B8BFF;--blue-dim:#1E3A8A;
+  --amber:#F5A623;--off-white:#F8F9FF;
+  --gray-100:#F1F3FA;--gray-200:#E2E6F3;--gray-400:#9BA3BE;--gray-600:#5C6480;--gray-800:#2D3454;
+  --green:#22C55E;--red:#EF4444;--purple:#8B5CF6;--teal:#14B8A6;
+  --radius-sm:6px;--radius-md:10px;--radius-lg:16px;--radius-xl:24px;
+  --shadow-sm:0 1px 4px rgba(15,22,41,.08);
+  --shadow-md:0 4px 16px rgba(15,22,41,.12);
+  --shadow-lg:0 12px 40px rgba(15,22,41,.16);
+  --shadow-blue:0 8px 24px rgba(59,110,248,.35);
+  --sidebar-w:260px;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--gray-100);color:var(--navy);line-height:1.6;display:flex;min-height:100vh}
+a{text-decoration:none;color:inherit}
+img{max-width:100%;display:block}
+ul{list-style:none}
+button{cursor:pointer;font-family:'Inter',sans-serif}
+input,select,textarea{font-family:'Inter',sans-serif}
+
+/* ── SIDEBAR ── */
+.sidebar{width:var(--sidebar-w);background:var(--navy);min-height:100vh;position:fixed;top:0;left:0;z-index:200;display:flex;flex-direction:column;overflow-y:auto}
+.sidebar::-webkit-scrollbar{width:4px}
+.sidebar::-webkit-scrollbar-thumb{background:var(--navy-3);border-radius:2px}
+.sb-logo{padding:24px 22px 20px;border-bottom:1px solid var(--navy-2);display:flex;align-items:center;gap:10px}
+.logo-icon{width:36px;height:36px;background:var(--blue);border-radius:var(--radius-sm);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.logo-text{font-size:18px;font-weight:800;color:#fff;letter-spacing:-.5px}
+.logo-text span{color:var(--amber)}
+.sb-seller{padding:18px 22px;border-bottom:1px solid var(--navy-2);display:flex;align-items:center;gap:12px}
+.seller-avatar{width:42px;height:42px;border-radius:50%;background:var(--blue);display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:800;color:#fff;flex-shrink:0}
+.seller-name{font-size:14px;font-weight:700;color:#fff}
+.seller-plan{font-size:11px;color:var(--amber);font-weight:600;margin-top:2px;display:flex;align-items:center;gap:4px}
+.sb-nav{padding:14px 12px;flex:1}
+.sb-section-label{font-size:10px;font-weight:700;color:var(--gray-400);text-transform:uppercase;letter-spacing:1.5px;padding:8px 10px 6px;margin-top:6px}
+.sb-link{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:var(--radius-md);color:var(--gray-400);font-size:13px;font-weight:500;transition:all .2s;margin-bottom:2px;cursor:pointer;border:none;background:transparent;width:100%;text-align:left}
+.sb-link:hover{background:var(--navy-2);color:#fff}
+.sb-link.active{background:var(--blue);color:#fff}
+.sb-link .icon{font-size:16px;width:20px;text-align:center;flex-shrink:0}
+.sb-badge{margin-left:auto;background:var(--red);color:#fff;font-size:10px;font-weight:700;padding:2px 7px;border-radius:10px}
+.sb-badge.green{background:var(--green)}
+.sb-badge.amber{background:var(--amber);color:var(--navy)}
+.sb-footer{padding:16px 22px;border-top:1px solid var(--navy-2)}
+.sb-footer a{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--gray-400);transition:color .2s}
+.sb-footer a:hover{color:#fff}
+
+/* ── MAIN ── */
+.main{margin-left:var(--sidebar-w);flex:1;display:flex;flex-direction:column;min-height:100vh}
+
+/* TOP BAR */
+.topbar{background:#fff;border-bottom:1.5px solid var(--gray-200);padding:0 32px;height:64px;display:flex;align-items:center;gap:16px;position:sticky;top:0;z-index:100}
+.topbar-title{font-size:18px;font-weight:800;color:var(--navy);flex:1}
+.topbar-subtitle{font-size:13px;color:var(--gray-400);font-weight:400;margin-left:8px}
+.topbar-actions{display:flex;align-items:center;gap:10px}
+.tb-btn{display:flex;align-items:center;gap:6px;padding:8px 16px;border-radius:var(--radius-md);font-size:13px;font-weight:600;transition:all .2s;cursor:pointer;border:none}
+.tb-btn-primary{background:var(--blue);color:#fff}
+.tb-btn-primary:hover{background:var(--blue-light)}
+.tb-btn-outline{background:transparent;border:1.5px solid var(--gray-200);color:var(--gray-600)}
+.tb-btn-outline:hover{border-color:var(--blue);color:var(--blue)}
+.tb-notif{position:relative}
+.notif-dot{position:absolute;top:6px;right:6px;width:8px;height:8px;background:var(--red);border-radius:50%;border:2px solid #fff}
+.tb-avatar{width:36px;height:36px;border-radius:50%;background:var(--blue);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;color:#fff;cursor:pointer}
+.period-select{padding:7px 12px;border:1.5px solid var(--gray-200);border-radius:var(--radius-md);font-size:13px;color:var(--navy);background:#fff;outline:none;cursor:pointer}
+
+/* ── CONTENT ── */
+.content{padding:28px 32px;flex:1}
+
+/* ALERT BANNER */
+.alert-banner{background:linear-gradient(135deg,rgba(59,110,248,.08),rgba(59,110,248,.03));border:1.5px solid rgba(59,110,248,.2);border-radius:var(--radius-lg);padding:14px 20px;display:flex;align-items:center;gap:12px;margin-bottom:24px}
+.alert-icon{font-size:20px;flex-shrink:0}
+.alert-text{font-size:14px;color:var(--navy);flex:1}
+.alert-text strong{font-weight:700}
+.alert-action{font-size:13px;color:var(--blue);font-weight:600;cursor:pointer;white-space:nowrap}
+.alert-close{background:none;border:none;color:var(--gray-400);font-size:18px;cursor:pointer;padding:0 4px}
+
+/* KPI CARDS */
+.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-bottom:24px}
+.kpi-card{background:#fff;border-radius:var(--radius-lg);padding:22px;border:1.5px solid var(--gray-200);transition:all .2s;position:relative;overflow:hidden}
+.kpi-card:hover{border-color:var(--blue);box-shadow:var(--shadow-md)}
+.kpi-card::after{content:'';position:absolute;top:0;right:0;width:80px;height:80px;border-radius:50%;opacity:.06;transform:translate(20px,-20px)}
+.kpi-blue::after{background:var(--blue)}
+.kpi-green::after{background:var(--green)}
+.kpi-amber::after{background:var(--amber)}
+.kpi-purple::after{background:var(--purple)}
+.kpi-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.kpi-label{font-size:12px;font-weight:600;color:var(--gray-400);text-transform:uppercase;letter-spacing:.8px}
+.kpi-icon{width:38px;height:38px;border-radius:var(--radius-md);display:flex;align-items:center;justify-content:center;font-size:18px}
+.kpi-val{font-size:30px;font-weight:900;color:var(--navy);letter-spacing:-1px;line-height:1}
+.kpi-change{display:flex;align-items:center;gap:5px;margin-top:8px;font-size:13px;font-weight:600}
+.kpi-change.up{color:var(--green)}
+.kpi-change.down{color:var(--red)}
+.kpi-sub{font-size:12px;color:var(--gray-400);font-weight:400;margin-left:2px}
+
+/* CHART AREA */
+.charts-row{display:grid;grid-template-columns:2fr 1fr;gap:18px;margin-bottom:24px}
+.chart-card{background:#fff;border-radius:var(--radius-lg);border:1.5px solid var(--gray-200);padding:22px}
+.chart-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
+.chart-title{font-size:16px;font-weight:700;color:var(--navy)}
+.chart-subtitle{font-size:13px;color:var(--gray-400);margin-top:2px}
+.chart-legend{display:flex;gap:16px}
+.legend-item{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--gray-600)}
+.legend-dot{width:8px;height:8px;border-radius:50%}
+.chart-tabs{display:flex;gap:0;background:var(--gray-100);border-radius:var(--radius-md);padding:3px}
+.chart-tab{padding:5px 14px;border:none;background:transparent;font-size:12px;font-weight:600;color:var(--gray-400);border-radius:var(--radius-sm);cursor:pointer;transition:all .2s}
+.chart-tab.active{background:#fff;color:var(--navy);box-shadow:var(--shadow-sm)}
+
+/* SVG CHART */
+.svg-chart{width:100%;overflow:visible}
+.bar-group:hover .bar-fill{opacity:.8}
+.tooltip-label{font-size:10px;fill:var(--gray-400)}
+.bar-fill{transition:opacity .2s}
+
+/* DONUT */
+.donut-wrap{display:flex;align-items:center;gap:24px}
+.donut-legend{display:flex;flex-direction:column;gap:10px;flex:1}
+.dl-item{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--gray-600)}
+.dl-dot{width:10px;height:10px;border-radius:3px;flex-shrink:0}
+.dl-val{margin-left:auto;font-size:13px;font-weight:700;color:var(--navy)}
+
+/* RECENT ORDERS */
+.section-card{background:#fff;border-radius:var(--radius-lg);border:1.5px solid var(--gray-200);margin-bottom:24px;overflow:hidden}
+.section-card-header{padding:18px 24px;border-bottom:1.5px solid var(--gray-200);display:flex;align-items:center;justify-content:space-between}
+.section-card-title{font-size:16px;font-weight:700;color:var(--navy)}
+.see-all{font-size:13px;color:var(--blue);font-weight:600;cursor:pointer}
+.orders-table{width:100%;border-collapse:collapse}
+.orders-table th{padding:12px 20px;text-align:left;font-size:11px;font-weight:700;color:var(--gray-400);text-transform:uppercase;letter-spacing:.8px;background:var(--gray-100);border-bottom:1px solid var(--gray-200)}
+.orders-table td{padding:14px 20px;font-size:14px;color:var(--gray-800);border-bottom:1px solid var(--gray-100)}
+.orders-table tr:last-child td{border-bottom:none}
+.orders-table tr:hover td{background:var(--gray-100)}
+.order-id{font-weight:700;color:var(--blue);font-size:13px}
+.order-product{display:flex;align-items:center;gap:10px}
+.order-product-img{width:36px;height:36px;border-radius:var(--radius-sm);object-fit:cover;flex-shrink:0;border:1px solid var(--gray-200)}
+.order-product-name{font-size:13px;font-weight:600;color:var(--navy);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:160px}
+.order-product-sku{font-size:11px;color:var(--gray-400)}
+.status-pill{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:20px;font-size:11px;font-weight:700;white-space:nowrap}
+.status-pill::before{content:'';width:5px;height:5px;border-radius:50%}
+.s-delivered{background:rgba(34,197,94,.1);color:#15803D}.s-delivered::before{background:#15803D}
+.s-shipped{background:rgba(59,110,248,.1);color:var(--blue)}.s-shipped::before{background:var(--blue)}
+.s-processing{background:rgba(245,166,35,.1);color:var(--amber-dark,#D4891A)}.s-processing::before{background:var(--amber)}
+.s-cancelled{background:rgba(239,68,68,.1);color:var(--red)}.s-cancelled::before{background:var(--red)}
+.s-pending{background:rgba(139,92,246,.1);color:var(--purple)}.s-pending::before{background:var(--purple)}
+.order-amount{font-size:14px;font-weight:700;color:var(--navy)}
+.action-dots{background:none;border:1.5px solid var(--gray-200);padding:4px 10px;border-radius:var(--radius-sm);font-size:14px;cursor:pointer;transition:all .2s;color:var(--gray-400)}
+.action-dots:hover{border-color:var(--blue);color:var(--blue)}
+
+/* BOTTOM ROW */
+.bottom-row{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:24px}
+
+/* TOP PRODUCTS */
+.top-product-row{display:flex;align-items:center;gap:12px;padding:12px 20px;border-bottom:1px solid var(--gray-100);transition:background .2s}
+.top-product-row:last-child{border-bottom:none}
+.top-product-row:hover{background:var(--gray-100)}
+.tp-rank{width:24px;height:24px;border-radius:50%;background:var(--gray-100);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:var(--gray-600);flex-shrink:0}
+.tp-rank.gold{background:var(--amber);color:var(--navy)}
+.tp-rank.silver{background:#C0C0C0;color:var(--navy)}
+.tp-rank.bronze{background:#CD7F32;color:#fff}
+.tp-img{width:40px;height:40px;border-radius:var(--radius-md);object-fit:cover;flex-shrink:0;border:1.5px solid var(--gray-200)}
+.tp-name{font-size:13px;font-weight:600;color:var(--navy);flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tp-sales{font-size:12px;color:var(--gray-400)}
+.tp-rev{font-size:14px;font-weight:700;color:var(--navy);text-align:right;flex-shrink:0}
+.tp-bar-wrap{flex:1;height:4px;background:var(--gray-200);border-radius:2px;overflow:hidden;margin:0 10px}
+.tp-bar{height:100%;background:var(--blue);border-radius:2px}
+
+/* QUICK STATS */
+.quick-stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:20px}
+.qs-item{background:var(--gray-100);border-radius:var(--radius-md);padding:16px;text-align:center}
+.qs-icon{font-size:24px;margin-bottom:6px}
+.qs-val{font-size:20px;font-weight:800;color:var(--navy)}
+.qs-label{font-size:11px;color:var(--gray-400);margin-top:2px}
+
+/* ACTIVITY FEED */
+.activity-item{display:flex;align-items:flex-start;gap:12px;padding:14px 20px;border-bottom:1px solid var(--gray-100);transition:background .2s}
+.activity-item:last-child{border-bottom:none}
+.activity-item:hover{background:var(--gray-100)}
+.activity-icon{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0}
+.ai-blue{background:rgba(59,110,248,.1)}
+.ai-green{background:rgba(34,197,94,.1)}
+.ai-amber{background:rgba(245,166,35,.1)}
+.ai-red{background:rgba(239,68,68,.1)}
+.ai-purple{background:rgba(139,92,246,.1)}
+.activity-body{flex:1}
+.activity-text{font-size:13px;color:var(--navy)}
+.activity-text strong{font-weight:700}
+.activity-time{font-size:11px;color:var(--gray-400);margin-top:2px}
+
+/* ADD PRODUCT MODAL */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:1000;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .3s}
+.modal-overlay.open{opacity:1;pointer-events:all}
+.modal{background:#fff;border-radius:var(--radius-xl);width:600px;max-width:95vw;max-height:90vh;overflow-y:auto;box-shadow:var(--shadow-lg)}
+.modal-header{padding:24px 28px;border-bottom:1.5px solid var(--gray-200);display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:#fff;z-index:1}
+.modal-title{font-size:18px;font-weight:800;color:var(--navy)}
+.modal-close{background:none;border:1.5px solid var(--gray-200);width:32px;height:32px;border-radius:50%;font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--gray-400);transition:all .2s}
+.modal-close:hover{border-color:var(--red);color:var(--red)}
+.modal-body{padding:24px 28px}
+.form-group{margin-bottom:18px}
+.form-group label{display:block;font-size:13px;font-weight:600;color:var(--gray-800);margin-bottom:6px}
+.form-group label span{color:var(--red)}
+.form-control{width:100%;padding:10px 14px;border:1.5px solid var(--gray-200);border-radius:var(--radius-md);font-size:14px;color:var(--navy);outline:none;transition:border-color .2s}
+.form-control:focus{border-color:var(--blue)}
+.form-control::placeholder{color:var(--gray-400)}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.form-textarea{resize:vertical;min-height:90px}
+.img-upload{border:2px dashed var(--gray-200);border-radius:var(--radius-lg);padding:32px;text-align:center;cursor:pointer;transition:all .2s}
+.img-upload:hover{border-color:var(--blue);background:rgba(59,110,248,.03)}
+.img-upload-icon{font-size:36px;margin-bottom:8px}
+.img-upload-text{font-size:14px;color:var(--gray-600)}.img-upload-sub{font-size:12px;color:var(--gray-400);margin-top:4px}
+.modal-footer{padding:20px 28px;border-top:1.5px solid var(--gray-200);display:flex;justify-content:flex-end;gap:10px}
+.btn-cancel{background:transparent;border:1.5px solid var(--gray-200);color:var(--gray-600);padding:10px 22px;border-radius:var(--radius-md);font-size:14px;font-weight:600;transition:all .2s}
+.btn-cancel:hover{border-color:var(--gray-400)}
+.btn-submit{background:var(--blue);color:#fff;border:none;padding:10px 24px;border-radius:var(--radius-md);font-size:14px;font-weight:700;transition:all .2s}
+.btn-submit:hover{background:var(--blue-light)}
+
+/* TOAST */
+.toast{position:fixed;bottom:24px;right:24px;z-index:9999;background:var(--navy);color:#fff;padding:14px 20px;border-radius:var(--radius-md);font-size:14px;font-weight:500;box-shadow:var(--shadow-lg);display:flex;align-items:center;gap:10px;transform:translateY(80px);opacity:0;transition:all .3s;border:1px solid var(--navy-3)}
+.toast.show{transform:translateY(0);opacity:1}
+.toast-icon{width:22px;height:22px;background:var(--green);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+
+@media(max-width:1100px){.kpi-grid{grid-template-columns:1fr 1fr}.charts-row{grid-template-columns:1fr}.bottom-row{grid-template-columns:1fr}}
+@media(max-width:768px){
+  .sidebar{transform:translateX(-100%);transition:transform .3s}
+  .sidebar.open{transform:translateX(0)}
+  .main{margin-left:0}
+  .content{padding:20px 16px}
+  .topbar{padding:0 16px}
+  .kpi-grid{grid-template-columns:1fr 1fr}
+  .form-row{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<aside class="sidebar" id="sidebar">
+  <div class="sb-logo">
+    <div class="logo-icon">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="white" stroke-width="2.5"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+    </div>
+    <span class="logo-text">Market<span>Nest</span></span>
+  </div>
+
+  <div class="sb-seller">
+    <div class="seller-avatar">TZ</div>
+    <div>
+      <div class="seller-name">TechZone Pro</div>
+      <div class="seller-plan">⭐ Pro Seller Plan</div>
+    </div>
+  </div>
+
+  <nav class="sb-nav">
+    <div class="sb-section-label">Main</div>
+    <button class="sb-link active" onclick="switchPage('overview',this)"><span class="icon">📊</span>Overview</button>
+    <button class="sb-link" onclick="switchPage('orders',this)"><span class="icon">📦</span>Orders<span class="sb-badge">12</span></button>
+    <button class="sb-link" onclick="switchPage('products',this)"><span class="icon">🏷️</span>Products</button>
+    <button class="sb-link" onclick="switchPage('analytics',this)"><span class="icon">📈</span>Analytics</button>
+
+    <div class="sb-section-label">Store</div>
+    <button class="sb-link" onclick="switchPage('inventory',this)"><span class="icon">📋</span>Inventory<span class="sb-badge amber">3</span></button>
+    <button class="sb-link" onclick="switchPage('reviews',this)"><span class="icon">⭐</span>Reviews<span class="sb-badge green">5</span></button>
+    <button class="sb-link" onclick="switchPage('promotions',this)"><span class="icon">🎯</span>Promotions</button>
+    <button class="sb-link" onclick="switchPage('customers',this)"><span class="icon">👥</span>Customers</button>
+
+    <div class="sb-section-label">Finance</div>
+    <button class="sb-link" onclick="switchPage('payouts',this)"><span class="icon">💰</span>Payouts</button>
+    <button class="sb-link" onclick="switchPage('reports',this)"><span class="icon">🧾</span>Reports</button>
+
+    <div class="sb-section-label">Account</div>
+    <button class="sb-link" onclick="switchPage('settings',this)"><span class="icon">⚙️</span>Settings</button>
+    <button class="sb-link" onclick="switchPage('support',this)"><span class="icon">💬</span>Support<span class="sb-badge">2</span></button>
+  </nav>
+
+  <div class="sb-footer">
+    <a href="index.html">🏠 Back to Marketplace</a>
+  </div>
+</aside>
+
+<!-- MAIN -->
+<div class="main">
+
+  <!-- TOP BAR -->
+  <header class="topbar">
+    <div class="topbar-title" id="page-title">Overview <span class="topbar-subtitle">Welcome back, TechZone Pro 👋</span></div>
+    <div class="topbar-actions">
+      <select class="period-select" onchange="updatePeriod(this.value)">
+        <option value="7">Last 7 days</option>
+        <option value="30" selected>Last 30 days</option>
+        <option value="90">Last 90 days</option>
+        <option value="365">This Year</option>
+      </select>
+      <button class="tb-btn tb-btn-outline">📥 Export</button>
+      <button class="tb-btn tb-btn-primary" onclick="openModal()">+ Add Product</button>
+      <button class="tb-btn tb-btn-outline tb-notif" onclick="toast('2 new messages from customers')">
+        🔔
+        <span class="notif-dot"></span>
+      </button>
+      <div class="tb-avatar" onclick="toast('Profile settings coming soon!')">TZ</div>
+    </div>
+  </header>
+
+  <!-- CONTENT -->
+  <div class="content">
+
+    <!-- ALERT BANNER -->
+    <div class="alert-banner" id="alert-banner">
+      <span class="alert-icon">🎉</span>
+      <div class="alert-text"><strong>Congratulations!</strong> You've earned the Top Seller badge this month. Your store performance is in the top 5% on MarketNest.</div>
+      <span class="alert-action" onclick="toast('Viewing badge details...')">View Badge →</span>
+      <button class="alert-close" onclick="document.getElementById('alert-banner').style.display='none'">×</button>
+    </div>
+
+    <!-- KPI CARDS -->
+    <div class="kpi-grid">
+      <div class="kpi-card kpi-blue">
+        <div class="kpi-header">
+          <span class="kpi-label">Total Revenue</span>
+          <div class="kpi-icon" style="background:rgba(59,110,248,.1)">💰</div>
+        </div>
+        <div class="kpi-val" id="kpi-revenue">$48,290</div>
+        <div class="kpi-change up">▲ 18.4% <span class="kpi-sub">vs last period</span></div>
+      </div>
+      <div class="kpi-card kpi-green">
+        <div class="kpi-header">
+          <span class="kpi-label">Total Orders</span>
+          <div class="kpi-icon" style="background:rgba(34,197,94,.1)">📦</div>
+        </div>
+        <div class="kpi-val" id="kpi-orders">1,284</div>
+        <div class="kpi-change up">▲ 12.1% <span class="kpi-sub">vs last period</span></div>
+      </div>
+      <div class="kpi-card kpi-amber">
+        <div class="kpi-header">
+          <span class="kpi-label">Avg Order Value</span>
+          <div class="kpi-icon" style="background:rgba(245,166,35,.1)">🛒</div>
+        </div>
+        <div class="kpi-val" id="kpi-aov">$37.60</div>
+        <div class="kpi-change up">▲ 5.3% <span class="kpi-sub">vs last period</span></div>
+      </div>
+      <div class="kpi-card kpi-purple">
+        <div class="kpi-header">
+          <span class="kpi-label">Conversion Rate</span>
+          <div class="kpi-icon" style="background:rgba(139,92,246,.1)">📊</div>
+        </div>
+        <div class="kpi-val" id="kpi-conv">3.8%</div>
+        <div class="kpi-change down">▼ 0.4% <span class="kpi-sub">vs last period</span></div>
+      </div>
+    </div>
+
+    <!-- CHARTS ROW -->
+    <div class="charts-row">
+
+      <!-- REVENUE CHART -->
+      <div class="chart-card">
+        <div class="chart-header">
+          <div>
+            <div class="chart-title">Revenue Overview</div>
+            <div class="chart-subtitle">Daily revenue for the selected period</div>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center">
+            <div class="chart-legend">
+              <div class="legend-item"><div class="legend-dot" style="background:var(--blue)"></div>Revenue</div>
+              <div class="legend-item"><div class="legend-dot" style="background:var(--green)"></div>Orders</div>
+            </div>
+            <div class="chart-tabs">
+              <button class="chart-tab" onclick="setChartTab('D',this)">D</button>
+              <button class="chart-tab active" onclick="setChartTab('W',this)">W</button>
+              <button class="chart-tab" onclick="setChartTab('M',this)">M</button>
+            </div>
+          </div>
+        </div>
+        <!-- BAR CHART -->
+        <svg class="svg-chart" viewBox="0 0 560 180" id="revenue-chart">
+          <!-- Grid lines -->
+          <line x1="0" y1="140" x2="560" y2="140" stroke="#E2E6F3" stroke-width="1"/>
+          <line x1="0" y1="105" x2="560" y2="105" stroke="#E2E6F3" stroke-width="1"/>
+          <line x1="0" y1="70" x2="560" y2="70" stroke="#E2E6F3" stroke-width="1"/>
+          <line x1="0" y1="35" x2="560" y2="35" stroke="#E2E6F3" stroke-width="1"/>
+          <!-- Y labels -->
+          <text x="0" y="143" class="tooltip-label">$0</text>
+          <text x="0" y="108" class="tooltip-label">$5K</text>
+          <text x="0" y="73" class="tooltip-label">$10K</text>
+          <text x="0" y="38" class="tooltip-label">$15K</text>
+          <!-- Bars for 7 days Mon–Sun -->
+          <!-- Mon -->
+          <g class="bar-group">
+            <rect class="bar-fill" x="48" y="65" width="16" height="75" rx="3" fill="#3B6EF8" opacity=".9"/>
+            <rect class="bar-fill" x="66" y="95" width="12" height="45" rx="3" fill="#22C55E" opacity=".8"/>
+            <text x="60" y="158" class="tooltip-label" text-anchor="middle">Mon</text>
+          </g>
+          <!-- Tue -->
+          <g class="bar-group">
+            <rect class="bar-fill" x="122" y="50" width="16" height="90" rx="3" fill="#3B6EF8" opacity=".9"/>
+            <rect class="bar-fill" x="140" y="80" width="12" height="60" rx="3" fill="#22C55E" opacity=".8"/>
+            <text x="134" y="158" class="tooltip-label" text-anchor="middle">Tue</text>
+          </g>
+          <!-- Wed -->
+          <g class="bar-group">
+            <rect class="bar-fill" x="196" y="80" width="16" height="60" rx="3" fill="#3B6EF8" opacity=".9"/>
+            <rect class="bar-fill" x="214" y="105" width="12" height="35" rx="3" fill="#22C55E" opacity=".8"/>
+            <text x="208" y="158" class="tooltip-label" text-anchor="middle">Wed</text>
+          </g>
+          <!-- Thu -->
+          <g class="bar-group">
+            <rect class="bar-fill" x="270" y="35" width="16" height="105" rx="3" fill="#3B6EF8" opacity=".9"/>
+            <rect class="bar-fill" x="288" y="60" width="12" height="80" rx="3" fill="#22C55E" opacity=".8"/>
+            <text x="282" y="158" class="tooltip-label" text-anchor="middle">Thu</text>
+          </g>
+          <!-- Fri -->
+          <g class="bar-group">
+            <rect class="bar-fill" x="344" y="42" width="16" height="98" rx="3" fill="#3B6EF8" opacity=".9"/>
+            <rect class="bar-fill" x="362" y="70" width="12" height="70" rx="3" fill="#22C55E" opacity=".8"/>
+            <text x="356" y="158" class="tooltip-label" text-anchor="middle">Fri</text>
+          </g>
+          <!-- Sat -->
+          <g class="bar-group">
+            <rect class="bar-fill" x="418" y="55" width="16" height="85" rx="3" fill="#3B6EF8" opacity=".9"/>
+            <rect class="bar-fill" x="436" y="85" width="12" height="55" rx="3" fill="#22C55E" opacity=".8"/>
+            <text x="430" y="158" class="tooltip-label" text-anchor="middle">Sat</text>
+          </g>
+          <!-- Sun -->
+          <g class="bar-group">
+            <rect class="bar-fill" x="492" y="75" width="16" height="65" rx="3" fill="#3B6EF8" opacity=".9"/>
+            <rect class="bar-fill" x="510" y="100" width="12" height="40" rx="3" fill="#22C55E" opacity=".8"/>
+            <text x="504" y="158" class="tooltip-label" text-anchor="middle">Sun</text>
+          </g>
+        </svg>
+      </div>
+
+      <!-- SALES BY CATEGORY DONUT -->
+      <div class="chart-card">
+        <div class="chart-header">
+          <div>
+            <div class="chart-title">Sales by Category</div>
+            <div class="chart-subtitle">This month</div>
+          </div>
+        </div>
+        <div class="donut-wrap">
+          <svg viewBox="0 0 120 120" width="120" height="120" style="flex-shrink:0">
+            <!-- Donut segments using stroke-dasharray trick -->
+            <circle cx="60" cy="60" r="45" fill="none" stroke="#E2E6F3" stroke-width="18"/>
+            <circle cx="60" cy="60" r="45" fill="none" stroke="#3B6EF8" stroke-width="18" stroke-dasharray="119 164" stroke-dashoffset="0" transform="rotate(-90 60 60)"/>
+            <circle cx="60" cy="60" r="45" fill="none" stroke="#22C55E" stroke-width="18" stroke-dasharray="65 218" stroke-dashoffset="-119" transform="rotate(-90 60 60)"/>
+            <circle cx="60" cy="60" r="45" fill="none" stroke="#F5A623" stroke-width="18" stroke-dasharray="46 237" stroke-dashoffset="-184" transform="rotate(-90 60 60)"/>
+            <circle cx="60" cy="60" r="45" fill="none" stroke="#8B5CF6" stroke-width="18" stroke-dasharray="30 253" stroke-dashoffset="-230" transform="rotate(-90 60 60)"/>
+            <text x="60" y="56" text-anchor="middle" font-size="13" font-weight="800" fill="#0F1629">$48K</text>
+            <text x="60" y="70" text-anchor="middle" font-size="9" fill="#9BA3BE">Total</text>
+          </svg>
+          <div class="donut-legend">
+            <div class="dl-item"><div class="dl-dot" style="background:#3B6EF8"></div>Watches<span class="dl-val">42%</span></div>
+            <div class="dl-item"><div class="dl-dot" style="background:#22C55E"></div>Audio<span class="dl-val">23%</span></div>
+            <div class="dl-item"><div class="dl-dot" style="background:#F5A623"></div>Cameras<span class="dl-val">16%</span></div>
+            <div class="dl-item"><div class="dl-dot" style="background:#8B5CF6"></div>Accessories<span class="dl-val">11%</span></div>
+            <div class="dl-item"><div class="dl-dot" style="background:#E2E6F3"></div>Other<span class="dl-val">8%</span></div>
+          </div>
+        </div>
+        <!-- Mini stat row -->
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px">
+          <div style="background:var(--gray-100);border-radius:var(--radius-md);padding:12px;text-align:center">
+            <div style="font-size:18px;font-weight:800;color:var(--navy)">2,450</div>
+            <div style="font-size:11px;color:var(--gray-400);margin-top:2px">Active Listings</div>
+          </div>
+          <div style="background:var(--gray-100);border-radius:var(--radius-md);padding:12px;text-align:center">
+            <div style="font-size:18px;font-weight:800;color:var(--green)">98%</div>
+            <div style="font-size:11px;color:var(--gray-400);margin-top:2px">Fulfillment Rate</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RECENT ORDERS -->
+    <div class="section-card">
+      <div class="section-card-header">
+        <div>
+          <div class="section-card-title">Recent Orders</div>
+        </div>
+        <span class="see-all" onclick="switchPage('orders', document.querySelector('[onclick*=\'orders\']'))">View All Orders →</span>
+      </div>
+      <table class="orders-table">
+        <thead>
+          <tr>
+            <th>Order ID</th>
+            <th>Product</th>
+            <th>Customer</th>
+            <th>Date</th>
+            <th>Amount</th>
+            <th>Status</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="order-id">#MN-8841</span></td>
+            <td><div class="order-product"><img class="order-product-img" src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=80&q=80" alt=""/><div><div class="order-product-name">Premium Minimalist Watch</div><div class="order-product-sku">SKU: TZ-W001 · Silver / 42mm</div></div></div></td>
+            <td style="font-size:13px;font-weight:500">James M.</td>
+            <td style="font-size:13px;color:var(--gray-400)">Jun 18, 2025</td>
+            <td><span class="order-amount">$299.00</span></td>
+            <td><span class="status-pill s-delivered">Delivered</span></td>
+            <td><button class="action-dots" onclick="toast('Opening order #MN-8841...')">⋯</button></td>
+          </tr>
+          <tr>
+            <td><span class="order-id">#MN-8840</span></td>
+            <td><div class="order-product"><img class="order-product-img" src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=80&q=80" alt=""/><div><div class="order-product-name">Pro Noise-Cancel Headphones</div><div class="order-product-sku">SKU: TZ-H002 · Black</div></div></div></td>
+            <td style="font-size:13px;font-weight:500">Sarah K.</td>
+            <td style="font-size:13px;color:var(--gray-400)">Jun 18, 2025</td>
+            <td><span class="order-amount">$189.00</span></td>
+            <td><span class="status-pill s-shipped">Shipped</span></td>
+            <td><button class="action-dots" onclick="toast('Opening order #MN-8840...')">⋯</button></td>
+          </tr>
+          <tr>
+            <td><span class="order-id">#MN-8839</span></td>
+            <td><div class="order-product"><img class="order-product-img" src="https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?w=80&q=80" alt=""/><div><div class="order-product-name">Instant Camera Retro Edition</div><div class="order-product-sku">SKU: TZ-C003 · White</div></div></div></td>
+            <td style="font-size:13px;font-weight:500">Raj P.</td>
+            <td style="font-size:13px;color:var(--gray-400)">Jun 17, 2025</td>
+            <td><span class="order-amount">$109.00</span></td>
+            <td><span class="status-pill s-processing">Processing</span></td>
+            <td><button class="action-dots" onclick="toast('Opening order #MN-8839...')">⋯</button></td>
+          </tr>
+          <tr>
+            <td><span class="order-id">#MN-8838</span></td>
+            <td><div class="order-product"><img class="order-product-img" src="https://images.unsplash.com/photo-1612817159949-195b6eb9e31a?w=80&q=80" alt=""/><div><div class="order-product-name">Chronograph Sport Watch</div><div class="order-product-sku">SKU: TZ-W004 · Gold / 46mm</div></div></div></td>
+            <td style="font-size:13px;font-weight:500">Amy L.</td>
+            <td style="font-size:13px;color:var(--gray-400)">Jun 17, 2025</td>
+            <td><span class="order-amount">$349.00</span></td>
+            <td><span class="status-pill s-pending">Pending</span></td>
+            <td><button class="action-dots" onclick="toast('Opening order #MN-8838...')">⋯</button></td>
+          </tr>
+          <tr>
+            <td><span class="order-id">#MN-8837</span></td>
+            <td><div class="order-product"><img class="order-product-img" src="https://images.unsplash.com/photo-1434493789847-2f02dc6ca35d?w=80&q=80" alt=""/><div><div class="order-product-name">Ultra Slim Dress Watch</div><div class="order-product-sku">SKU: TZ-W005 · Silver / 38mm</div></div></div></td>
+            <td style="font-size:13px;font-weight:500">Mike T.</td>
+            <td style="font-size:13px;color:var(--gray-400)">Jun 16, 2025</td>
+            <td><span class="order-amount">$179.00</span></td>
+            <td><span class="status-pill s-cancelled">Cancelled</span></td>
+            <td><button class="action-dots" onclick="toast('Opening order #MN-8837...')">⋯</button></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- BOTTOM ROW -->
+    <div class="bottom-row">
+
+      <!-- TOP PRODUCTS -->
+      <div class="section-card">
+        <div class="section-card-header">
+          <div class="section-card-title">Top Products</div>
+          <span class="see-all" onclick="toast('Viewing all products...')">View All →</span>
+        </div>
+        <div class="top-product-row">
+          <div class="tp-rank gold">1</div>
+          <img class="tp-img" src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=80&q=80" alt=""/>
+          <div style="flex:1;min-width:0">
+            <div class="tp-name">Premium Minimalist Watch</div>
+            <div class="tp-sales">842 sold · 4.9★</div>
+            <div class="tp-bar-wrap"><div class="tp-bar" style="width:100%"></div></div>
+          </div>
+          <div class="tp-rev">$18,420</div>
+        </div>
+        <div class="top-product-row">
+          <div class="tp-rank silver">2</div>
+          <img class="tp-img" src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=80&q=80" alt=""/>
+          <div style="flex:1;min-width:0">
+            <div class="tp-name">Pro Noise-Cancel Headphones</div>
+            <div class="tp-sales">612 sold · 4.9★</div>
+            <div class="tp-bar-wrap"><div class="tp-bar" style="width:72%"></div></div>
+          </div>
+          <div class="tp-rev">$11,660</div>
+        </div>
+        <div class="top-product-row">
+          <div class="tp-rank bronze">3</div>
+          <img class="tp-img" src="https://images.unsplash.com/photo-1612817159949-195b6eb9e31a?w=80&q=80" alt=""/>
+          <div style="flex:1;min-width:0">
+            <div class="tp-name">Chronograph Sport Watch</div>
+            <div class="tp-sales">380 sold · 4.8★</div>
+            <div class="tp-bar-wrap"><div class="tp-bar" style="width:45%"></div></div>
+          </div>
+          <div class="tp-rev">$8,740</div>
+        </div>
+        <div class="top-product-row">
+          <div class="tp-rank">4</div>
+          <img class="tp-img" src="https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?w=80&q=80" alt=""/>
+          <div style="flex:1;min-width:0">
+            <div class="tp-name">Instant Camera Retro Edition</div>
+            <div class="tp-sales">290 sold · 4.7★</div>
+            <div class="tp-bar-wrap"><div class="tp-bar" style="width:34%"></div></div>
+          </div>
+          <div class="tp-rev">$5,470</div>
+        </div>
+        <div class="top-product-row">
+          <div class="tp-rank">5</div>
+          <img class="tp-img" src="https://images.unsplash.com/photo-1508685096489-7aacd43bd3b1?w=80&q=80" alt=""/>
+          <div style="flex:1;min-width:0">
+            <div class="tp-name">Smart Fitness Watch Pro</div>
+            <div class="tp-sales">220 sold · 4.9★</div>
+            <div class="tp-bar-wrap"><div class="tp-bar" style="width:26%"></div></div>
+          </div>
+          <div class="tp-rev">$4,000</div>
+        </div>
+      </div>
+
+      <!-- ACTIVITY FEED -->
+      <div class="section-card">
+        <div class="section-card-header">
+          <div class="section-card-title">Recent Activity</div>
+          <span class="see-all" onclick="toast('Viewing full activity log...')">View All →</span>
+        </div>
+        <div class="activity-item">
+          <div class="activity-icon ai-green">📦</div>
+          <div class="activity-body">
+            <div class="activity-text"><strong>Order #MN-8841</strong> was delivered successfully</div>
+            <div class="activity-time">2 minutes ago</div>
+          </div>
+        </div>
+        <div class="activity-item">
+          <div class="activity-icon ai-blue">⭐</div>
+          <div class="activity-body">
+            <div class="activity-text"><strong>James M.</strong> left a 5-star review on Premium Watch</div>
+            <div class="activity-time">14 minutes ago</div>
+          </div>
+        </div>
+        <div class="activity-item">
+          <div class="activity-icon ai-amber">💰</div>
+          <div class="activity-body">
+            <div class="activity-text">Payout of <strong>$4,280.00</strong> processed to your account</div>
+            <div class="activity-time">1 hour ago</div>
+          </div>
+        </div>
+        <div class="activity-item">
+          <div class="activity-icon ai-red">⚠️</div>
+          <div class="activity-body">
+            <div class="activity-text"><strong>Smart Watch Pro (Black)</strong> is low in stock — only 3 left</div>
+            <div class="activity-time">3 hours ago</div>
+          </div>
+        </div>
+        <div class="activity-item">
+          <div class="activity-icon ai-purple">💬</div>
+          <div class="activity-body">
+            <div class="activity-text"><strong>Sarah K.</strong> sent a message about her order</div>
+            <div class="activity-time">5 hours ago</div>
+          </div>
+        </div>
+        <div class="activity-item">
+          <div class="activity-icon ai-green">🏆</div>
+          <div class="activity-body">
+            <div class="activity-text">You earned the <strong>Top Seller</strong> badge for June 2025!</div>
+            <div class="activity-time">Yesterday</div>
+          </div>
+        </div>
+        <div class="activity-item">
+          <div class="activity-icon ai-blue">📈</div>
+          <div class="activity-body">
+            <div class="activity-text">Your store views increased <strong>32%</strong> this week</div>
+            <div class="activity-time">Yesterday</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</div>
+
+<!-- ADD PRODUCT MODAL -->
+<div class="modal-overlay" id="modal-overlay" onclick="closeModalOutside(event)">
+  <div class="modal">
+    <div class="modal-header">
+      <span class="modal-title">Add New Product</span>
+      <button class="modal-close" onclick="closeModal()">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-group">
+        <label>Product Name <span>*</span></label>
+        <input class="form-control" type="text" placeholder="e.g. Premium Leather Watch Strap"/>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Category <span>*</span></label>
+          <select class="form-control">
+            <option>Select category…</option>
+            <option>Smart Watches</option>
+            <option>Headphones & Audio</option>
+            <option>Cameras</option>
+            <option>Smartphones</option>
+            <option>Accessories</option>
+            <option>Laptops & PCs</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>SKU</label>
+          <input class="form-control" type="text" placeholder="e.g. TZ-W010"/>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Price <span>*</span></label>
+          <input class="form-control" type="number" placeholder="$0.00"/>
+        </div>
+        <div class="form-group">
+          <label>Compare Price</label>
+          <input class="form-control" type="number" placeholder="Original price (optional)"/>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Stock Quantity <span>*</span></label>
+          <input class="form-control" type="number" placeholder="e.g. 50"/>
+        </div>
+        <div class="form-group">
+          <label>Weight (kg)</label>
+          <input class="form-control" type="number" placeholder="e.g. 0.25"/>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Description</label>
+        <textarea class="form-control form-textarea" placeholder="Describe your product in detail…"></textarea>
+      </div>
+      <div class="form-group">
+        <label>Product Images</label>
+        <div class="img-upload" onclick="toast('Image upload feature ready for production!')">
+          <div class="img-upload-icon">📷</div>
+          <div class="img-upload-text">Click to upload or drag & drop images</div>
+          <div class="img-upload-sub">PNG, JPG, WEBP up to 5MB each · Max 8 images</div>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Status</label>
+          <select class="form-control">
+            <option>Active — visible to buyers</option>
+            <option>Draft — hidden</option>
+            <option>Scheduled</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Shipping Profile</label>
+          <select class="form-control">
+            <option>Free Standard Shipping</option>
+            <option>Express Only</option>
+            <option>Custom Rate</option>
+          </select>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-cancel" onclick="closeModal()">Cancel</button>
+      <button class="btn-submit" onclick="submitProduct()">Publish Product</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast-el">
+  <div class="toast-icon"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" width="12" height="12"><polyline points="20 6 9 17 4 12"/></svg></div>
+  <span id="toast-msg">Done!</span>
+</div>
+
+<script>
+function toast(msg){
+  const el=document.getElementById('toast-el');
+  document.getElementById('toast-msg').textContent=msg;
+  el.classList.add('show');
+  setTimeout(()=>el.classList.remove('show'),2800);
+}
+
+// SIDEBAR NAV
+const pageLabels={
+  overview:'Overview',orders:'Orders',products:'Products',
+  analytics:'Analytics',inventory:'Inventory',reviews:'Reviews',
+  promotions:'Promotions',customers:'Customers',payouts:'Payouts',
+  reports:'Reports',settings:'Settings',support:'Support'
+};
+const subtitles={
+  overview:'Welcome back, TechZone Pro 👋',
+  orders:'Manage and track all your orders',
+  products:'Manage your product listings',
+  analytics:'Deep-dive into your store performance',
+  inventory:'Monitor stock levels and restocking',
+  reviews:'See what customers are saying',
+  promotions:'Create coupons and flash sales',
+  customers:'View your buyer base and history',
+  payouts:'Track earnings and withdrawals',
+  reports:'Download detailed reports',
+  settings:'Update your store and account',
+  support:'Get help from the MarketNest team'
+};
+function switchPage(name, btn){
+  document.querySelectorAll('.sb-link').forEach(b=>b.classList.remove('active'));
+  if(btn) btn.classList.add('active');
+  const title = document.getElementById('page-title');
+  title.innerHTML = pageLabels[name]+'<span class="topbar-subtitle">'+subtitles[name]+'</span>';
+  toast('Navigated to '+pageLabels[name]);
+}
+
+// PERIOD SELECTOR
+const kpiData = {
+  '7': {rev:'$11,480',orders:'298',aov:'$38.52',conv:'4.1%'},
+  '30': {rev:'$48,290',orders:'1,284',aov:'$37.60',conv:'3.8%'},
+  '90': {rev:'$142,600',orders:'3,840',aov:'$37.13',conv:'3.5%'},
+  '365': {rev:'$524,800',orders:'14,200',aov:'$36.96',conv:'3.3%'}
+};
+function updatePeriod(v){
+  const d=kpiData[v]||kpiData['30'];
+  document.getElementById('kpi-revenue').textContent=d.rev;
+  document.getElementById('kpi-orders').textContent=d.orders;
+  document.getElementById('kpi-aov').textContent=d.aov;
+  document.getElementById('kpi-conv').textContent=d.conv;
+  toast('Data updated for selected period');
+}
+
+// CHART TABS
+function setChartTab(t,btn){
+  document.querySelectorAll('.chart-tab').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  toast('Chart updated to '+t+' view');
+}
+
+// MODAL
+function openModal(){document.getElementById('modal-overlay').classList.add('open')}
+function closeModal(){document.getElementById('modal-overlay').classList.remove('open')}
+function closeModalOutside(e){if(e.target===document.getElementById('modal-overlay'))closeModal()}
+function submitProduct(){
+  closeModal();
+  toast('🎉 Product published successfully!');
+}
+</script>
+</body>
+</html>

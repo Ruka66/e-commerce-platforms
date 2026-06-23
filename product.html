@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Premium Minimalist Watch — MarketNest</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --navy:#0F1629;--navy-2:#1A2340;--navy-3:#243058;
+  --blue:#3B6EF8;--blue-light:#5B8BFF;--blue-dim:#1E3A8A;
+  --amber:#F5A623;--off-white:#F8F9FF;
+  --gray-100:#F1F3FA;--gray-200:#E2E6F3;--gray-400:#9BA3BE;--gray-600:#5C6480;--gray-800:#2D3454;
+  --green:#22C55E;--red:#EF4444;
+  --radius-sm:6px;--radius-md:10px;--radius-lg:16px;--radius-xl:24px;
+  --shadow-sm:0 1px 3px rgba(15,22,41,.08);
+  --shadow-md:0 4px 16px rgba(15,22,41,.12);
+  --shadow-lg:0 12px 40px rgba(15,22,41,.16);
+  --shadow-blue:0 8px 24px rgba(59,110,248,.35);
+}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--off-white);color:var(--navy);line-height:1.6}
+a{text-decoration:none;color:inherit}
+img{max-width:100%;display:block}
+ul{list-style:none}
+button{cursor:pointer;font-family:'Inter',sans-serif}
+
+/* NAVBAR */
+.navbar{background:var(--navy);position:sticky;top:0;z-index:1000;box-shadow:0 2px 20px rgba(0,0,0,.35)}
+.nav-top{display:flex;align-items:center;gap:16px;padding:14px 48px;max-width:1400px;margin:0 auto}
+.nav-logo{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.logo-icon{width:38px;height:38px;background:var(--blue);border-radius:var(--radius-sm);display:flex;align-items:center;justify-content:center}
+.logo-text{font-size:21px;font-weight:800;color:#fff;letter-spacing:-.5px}
+.logo-text span{color:var(--amber)}
+.nav-search{flex:1;max-width:520px;margin:0 20px;display:flex;background:var(--navy-2);border-radius:var(--radius-md);border:1.5px solid var(--navy-3);overflow:hidden}
+.nav-search input{flex:1;padding:10px 16px;background:transparent;border:none;outline:none;color:#fff;font-size:14px}
+.nav-search input::placeholder{color:var(--gray-400)}
+.nav-search button{background:var(--blue);border:none;padding:0 18px;color:#fff;font-size:15px}
+.nav-actions{display:flex;align-items:center;gap:8px;margin-left:auto}
+.nav-icon-btn{display:flex;align-items:center;gap:6px;padding:8px 14px;background:transparent;border:1.5px solid var(--navy-3);border-radius:var(--radius-md);color:var(--gray-400);font-size:13px;font-weight:500;transition:all .2s;cursor:pointer}
+.nav-icon-btn:hover{border-color:var(--blue);color:#fff}
+.cart-btn{position:relative}
+.cart-badge{position:absolute;top:-7px;right:-7px;background:var(--amber);color:var(--navy);font-size:10px;font-weight:700;width:19px;height:19px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.nav-cats{border-top:1px solid var(--navy-2)}
+.nav-cats-inner{max-width:1400px;margin:0 auto;padding:0 48px;display:flex;align-items:center;gap:2px;overflow-x:auto}
+.nav-cats-inner::-webkit-scrollbar{display:none}
+.nav-cats-inner a{padding:10px 14px;color:var(--gray-400);font-size:13px;font-weight:500;transition:color .2s;white-space:nowrap}
+.nav-cats-inner a:hover{color:#fff}
+
+/* BREADCRUMB */
+.breadcrumb{max-width:1400px;margin:0 auto;padding:16px 48px;display:flex;align-items:center;gap:8px;font-size:13px;color:var(--gray-400)}
+.breadcrumb a{color:var(--gray-400);transition:color .2s}
+.breadcrumb a:hover{color:var(--blue)}
+.breadcrumb .sep{color:var(--gray-200)}
+.breadcrumb .cur{color:var(--navy);font-weight:500}
+
+/* MAIN PRODUCT LAYOUT */
+.product-page{max-width:1400px;margin:0 auto;padding:0 48px 64px;display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+
+/* IMAGE GALLERY */
+.gallery{position:sticky;top:90px}
+.gallery-main{border-radius:var(--radius-xl);overflow:hidden;background:white;border:1.5px solid var(--gray-200);aspect-ratio:1;position:relative}
+.gallery-main img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.gallery-main:hover img{transform:scale(1.04)}
+.gallery-badge{position:absolute;top:16px;left:16px;background:var(--red);color:#fff;font-size:12px;font-weight:700;padding:4px 12px;border-radius:20px;text-transform:uppercase;letter-spacing:.5px}
+.gallery-wish{position:absolute;top:16px;right:16px;background:#fff;border:none;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow-md);font-size:18px;cursor:pointer;transition:transform .2s}
+.gallery-wish:hover{transform:scale(1.15)}
+.gallery-thumbs{display:flex;gap:10px;margin-top:14px}
+.thumb{width:72px;height:72px;border-radius:var(--radius-md);overflow:hidden;border:2px solid var(--gray-200);cursor:pointer;transition:all .2s;flex-shrink:0}
+.thumb:hover,.thumb.active{border-color:var(--blue)}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.gallery-zoom{position:absolute;bottom:14px;right:14px;background:rgba(255,255,255,.9);border:none;padding:7px 12px;border-radius:var(--radius-md);font-size:12px;font-weight:600;color:var(--navy);cursor:pointer;backdrop-filter:blur(4px)}
+
+/* PRODUCT INFO */
+.pinfo{}
+.pinfo-vendor{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.vendor-pill{display:inline-flex;align-items:center;gap:7px;background:var(--gray-100);border:1px solid var(--gray-200);border-radius:20px;padding:5px 12px 5px 5px;font-size:13px;font-weight:500;transition:all .2s}
+.vendor-pill:hover{border-color:var(--blue)}
+.vendor-avatar{width:26px;height:26px;border-radius:50%;background:var(--blue);display:flex;align-items:center;justify-content:center;color:#fff;font-size:10px;font-weight:800}
+.verified-dot{color:var(--green);font-size:12px}
+.pinfo h1{font-size:30px;font-weight:800;color:var(--navy);letter-spacing:-.5px;line-height:1.2;margin-bottom:14px}
+.rating-row{display:flex;align-items:center;gap:12px;margin-bottom:18px;flex-wrap:wrap}
+.stars-lg{color:var(--amber);font-size:18px;letter-spacing:2px}
+.rating-num{font-size:15px;font-weight:700;color:var(--navy)}
+.rating-cnt{font-size:13px;color:var(--gray-400)}
+.rating-sep{color:var(--gray-200)}
+.sold-cnt{font-size:13px;color:var(--gray-600)}
+.in-stock{display:inline-flex;align-items:center;gap:5px;background:rgba(34,197,94,.1);color:#15803D;font-size:12px;font-weight:600;padding:3px 10px;border-radius:20px}
+.in-stock::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--green)}
+
+/* PRICE */
+.price-block{background:var(--gray-100);border-radius:var(--radius-lg);padding:20px 22px;margin-bottom:22px}
+.price-main{display:flex;align-items:baseline;gap:12px;margin-bottom:6px}
+.price-big{font-size:36px;font-weight:900;color:var(--navy);letter-spacing:-1px}
+.price-old{font-size:18px;color:var(--gray-400);text-decoration:line-through}
+.price-save{background:var(--red);color:#fff;font-size:12px;font-weight:700;padding:3px 10px;border-radius:20px}
+.price-note{font-size:13px;color:var(--gray-600)}
+
+/* OPTIONS */
+.opt-section{margin-bottom:20px}
+.opt-label{font-size:13px;font-weight:700;color:var(--navy);margin-bottom:10px;display:flex;gap:6px}
+.opt-label span{color:var(--gray-600);font-weight:400}
+.color-opts{display:flex;gap:10px}
+.color-opt{width:32px;height:32px;border-radius:50%;border:3px solid transparent;cursor:pointer;transition:all .2s;position:relative}
+.color-opt:hover,.color-opt.active{border-color:var(--blue);transform:scale(1.1)}
+.size-opts{display:flex;gap:8px;flex-wrap:wrap}
+.size-opt{padding:8px 16px;border:1.5px solid var(--gray-200);border-radius:var(--radius-md);font-size:14px;font-weight:500;cursor:pointer;transition:all .2s;background:#fff}
+.size-opt:hover{border-color:var(--blue)}
+.size-opt.active{border-color:var(--blue);background:var(--blue);color:#fff}
+.size-opt.sold-out{opacity:.4;cursor:not-allowed;text-decoration:line-through}
+
+/* QTY */
+.qty-row{display:flex;align-items:center;gap:16px;margin-bottom:22px}
+.qty-ctrl{display:flex;align-items:center;border:1.5px solid var(--gray-200);border-radius:var(--radius-md);overflow:hidden;background:#fff}
+.qty-btn{width:40px;height:44px;border:none;background:transparent;font-size:20px;cursor:pointer;color:var(--navy);transition:background .2s;display:flex;align-items:center;justify-content:center}
+.qty-btn:hover{background:var(--gray-100)}
+.qty-val{width:52px;height:44px;border:none;border-left:1.5px solid var(--gray-200);border-right:1.5px solid var(--gray-200);text-align:center;font-size:16px;font-weight:700;color:var(--navy);background:#fff}
+.qty-note{font-size:12px;color:var(--gray-400)}
+
+/* CTA BUTTONS */
+.cta-row{display:flex;gap:12px;margin-bottom:22px}
+.btn-buy{flex:1;background:var(--blue);color:#fff;border:none;padding:15px;border-radius:var(--radius-md);font-size:16px;font-weight:700;transition:all .2s;display:flex;align-items:center;justify-content:center;gap:8px}
+.btn-buy:hover{background:var(--blue-light);transform:translateY(-1px);box-shadow:var(--shadow-blue)}
+.btn-cart{flex:1;background:#fff;color:var(--navy);border:2px solid var(--navy);padding:15px;border-radius:var(--radius-md);font-size:16px;font-weight:700;transition:all .2s;display:flex;align-items:center;justify-content:center;gap:8px}
+.btn-cart:hover{border-color:var(--blue);color:var(--blue)}
+.btn-wish-lg{background:#fff;color:var(--gray-400);border:1.5px solid var(--gray-200);padding:15px 18px;border-radius:var(--radius-md);font-size:20px;transition:all .2s}
+.btn-wish-lg:hover,.btn-wish-lg.active{color:var(--red);border-color:var(--red)}
+
+/* DELIVERY INFO */
+.delivery-cards{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:22px}
+.del-card{background:#fff;border:1.5px solid var(--gray-200);border-radius:var(--radius-md);padding:14px;display:flex;gap:10px;align-items:flex-start}
+.del-icon{font-size:22px;flex-shrink:0}
+.del-title{font-size:13px;font-weight:700;color:var(--navy)}
+.del-desc{font-size:12px;color:var(--gray-400);margin-top:2px;line-height:1.5}
+
+/* HIGHLIGHTS */
+.highlights{background:#fff;border:1.5px solid var(--gray-200);border-radius:var(--radius-lg);padding:18px 20px;margin-bottom:22px}
+.highlights h4{font-size:14px;font-weight:700;color:var(--navy);margin-bottom:12px}
+.hl-item{display:flex;align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid var(--gray-100);font-size:13px;color:var(--gray-800)}
+.hl-item:last-child{border-bottom:none}
+.hl-icon{font-size:16px;width:24px;text-align:center;flex-shrink:0}
+
+/* TABS */
+.tabs-wrap{max-width:1400px;margin:0 auto;padding:0 48px 64px}
+.tabs-header{display:flex;gap:0;border-bottom:2px solid var(--gray-200);margin-bottom:32px}
+.tab-btn{padding:14px 24px;font-size:15px;font-weight:600;color:var(--gray-400);background:transparent;border:none;border-bottom:3px solid transparent;margin-bottom:-2px;cursor:pointer;transition:all .2s}
+.tab-btn.active,.tab-btn:hover{color:var(--blue);border-bottom-color:var(--blue)}
+.tab-content{display:none}
+.tab-content.active{display:block}
+
+/* DESCRIPTION */
+.desc-text{font-size:15px;color:var(--gray-600);line-height:1.8;max-width:760px}
+.desc-text p{margin-bottom:16px}
+.spec-table{width:100%;border-collapse:collapse;margin-top:20px}
+.spec-table tr{border-bottom:1px solid var(--gray-200)}
+.spec-table td{padding:12px 16px;font-size:14px}
+.spec-table td:first-child{font-weight:600;color:var(--navy);width:200px;background:var(--gray-100)}
+
+/* REVIEWS */
+.reviews-summary{display:grid;grid-template-columns:200px 1fr;gap:32px;margin-bottom:36px;background:#fff;border:1.5px solid var(--gray-200);border-radius:var(--radius-lg);padding:28px}
+.review-big-num{font-size:64px;font-weight:900;color:var(--navy);line-height:1}
+.review-stars-big{color:var(--amber);font-size:24px;letter-spacing:3px;margin:6px 0}
+.review-total{font-size:13px;color:var(--gray-400)}
+.rating-bars{flex:1}
+.rbar-row{display:flex;align-items:center;gap:10px;margin-bottom:8px;font-size:13px}
+.rbar-label{width:30px;color:var(--gray-600);font-weight:600}
+.rbar-track{flex:1;height:8px;background:var(--gray-200);border-radius:4px;overflow:hidden}
+.rbar-fill{height:100%;background:var(--amber);border-radius:4px}
+.rbar-count{width:28px;color:var(--gray-400);text-align:right}
+.review-card{background:#fff;border:1.5px solid var(--gray-200);border-radius:var(--radius-lg);padding:22px;margin-bottom:16px}
+.reviewer-row{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.reviewer-ava{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:15px;font-weight:700;flex-shrink:0}
+.reviewer-name{font-size:14px;font-weight:700;color:var(--navy)}
+.reviewer-date{font-size:12px;color:var(--gray-400)}
+.review-stars{color:var(--amber);font-size:14px;letter-spacing:1px;margin-bottom:8px}
+.review-title{font-size:15px;font-weight:600;color:var(--navy);margin-bottom:6px}
+.review-body{font-size:14px;color:var(--gray-600);line-height:1.7}
+.review-helpful{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:12px;color:var(--gray-400)}
+.helpful-btn{background:var(--gray-100);border:none;padding:4px 12px;border-radius:20px;font-size:12px;cursor:pointer;transition:all .2s}
+.helpful-btn:hover{background:var(--blue);color:#fff}
+.verified-purchase{display:inline-flex;align-items:center;gap:4px;background:rgba(34,197,94,.1);color:#15803D;font-size:11px;font-weight:600;padding:2px 8px;border-radius:20px}
+
+/* RELATED PRODUCTS */
+.related-section{max-width:1400px;margin:0 auto;padding:0 48px 80px}
+.products-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:20px}
+.pcard{background:#fff;border-radius:var(--radius-lg);overflow:hidden;border:1.5px solid var(--gray-200);transition:all .25s;display:flex;flex-direction:column}
+.pcard:hover{transform:translateY(-5px);box-shadow:var(--shadow-lg);border-color:var(--blue)}
+.pcard-img{position:relative;aspect-ratio:1;overflow:hidden;background:var(--gray-100)}
+.pcard-img img{width:100%;height:100%;object-fit:cover;transition:transform .35s}
+.pcard:hover .pcard-img img{transform:scale(1.05)}
+.pbadge{position:absolute;top:12px;left:12px;font-size:11px;font-weight:700;padding:3px 10px;border-radius:20px;text-transform:uppercase}
+.pbadge-amber{background:var(--amber);color:var(--navy)}
+.pbadge-red{background:var(--red);color:#fff}
+.pbadge-green{background:var(--green);color:#fff}
+.pwish{position:absolute;top:12px;right:12px;background:#fff;border:none;width:33px;height:33px;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow-sm);font-size:16px;cursor:pointer;transition:transform .2s;color:var(--gray-400)}
+.pwish:hover{transform:scale(1.15);color:var(--red)}
+.quick-add{position:absolute;bottom:0;left:0;right:0;background:var(--blue);color:#fff;border:none;padding:11px;font-size:13px;font-weight:600;transform:translateY(100%);transition:transform .25s;cursor:pointer}
+.pcard:hover .quick-add{transform:translateY(0)}
+.pinfo-sm{padding:14px 16px 16px;flex:1;display:flex;flex-direction:column}
+.vtag{display:flex;align-items:center;gap:5px;margin-bottom:6px}
+.vdot{width:6px;height:6px;border-radius:50%;background:var(--blue)}
+.vname{font-size:11px;color:var(--blue);font-weight:600;text-transform:uppercase;letter-spacing:.5px}
+.ptitle{font-size:14px;font-weight:600;color:var(--navy);line-height:1.4;margin-bottom:8px}
+.prating{display:flex;align-items:center;gap:4px;margin-bottom:10px}
+.stars{color:var(--amber);font-size:13px}
+.rcount{font-size:12px;color:var(--gray-400)}
+.pprice{display:flex;align-items:baseline;gap:8px;margin-top:auto}
+.pprice-cur{font-size:18px;font-weight:800;color:var(--navy)}
+.pprice-old{font-size:14px;color:var(--gray-400);text-decoration:line-through}
+.pprice-disc{font-size:12px;color:var(--green);font-weight:600}
+
+/* SECTION HEADER */
+.section-head{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:24px}
+.sec-label{font-size:12px;font-weight:700;color:var(--blue);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:5px}
+.sec-title{font-size:26px;font-weight:800;color:var(--navy);letter-spacing:-.5px}
+.sec-title span{color:var(--blue)}
+.view-all{color:var(--blue);font-size:14px;font-weight:600}
+
+/* STICKY BUY BAR */
+.sticky-bar{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1.5px solid var(--gray-200);padding:14px 48px;display:flex;align-items:center;gap:20px;z-index:999;box-shadow:0 -4px 20px rgba(15,22,41,.1);transform:translateY(100%);transition:transform .3s}
+.sticky-bar.visible{transform:translateY(0)}
+.sticky-img{width:48px;height:48px;border-radius:var(--radius-md);object-fit:cover}
+.sticky-name{font-size:14px;font-weight:700;color:var(--navy);flex:1}
+.sticky-price{font-size:20px;font-weight:800;color:var(--navy)}
+.sticky-btn{background:var(--blue);color:#fff;border:none;padding:12px 32px;border-radius:var(--radius-md);font-size:15px;font-weight:700;cursor:pointer;transition:all .2s}
+.sticky-btn:hover{background:var(--blue-light)}
+
+/* TOAST */
+.toast{position:fixed;bottom:80px;right:24px;z-index:9999;background:var(--navy);color:#fff;padding:14px 20px;border-radius:var(--radius-md);font-size:14px;font-weight:500;box-shadow:var(--shadow-lg);display:flex;align-items:center;gap:10px;transform:translateY(80px);opacity:0;transition:all .3s;border:1px solid var(--navy-3)}
+.toast.show{transform:translateY(0);opacity:1}
+.toast-icon{width:22px;height:22px;background:var(--green);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+
+/* FOOTER */
+.footer{background:var(--navy);color:var(--gray-400)}
+.footer-main{max-width:1400px;margin:0 auto;padding:60px 48px 40px;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px}
+.footer-logo{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.footer-desc{font-size:14px;line-height:1.75;max-width:280px}
+.footer-col h4{color:#fff;font-size:14px;font-weight:600;margin-bottom:16px}
+.footer-col li{margin-bottom:10px}
+.footer-col a{font-size:14px;transition:color .2s}
+.footer-col a:hover{color:var(--blue-light)}
+.footer-bot{border-top:1px solid var(--navy-2);padding:20px 48px;max-width:1400px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;font-size:13px}
+
+@media(max-width:900px){
+  .nav-top{padding:12px 20px}
+  .nav-search{display:none}
+  .product-page{grid-template-columns:1fr;padding:0 20px 40px;gap:32px}
+  .gallery{position:static}
+  .tabs-wrap{padding:0 20px 40px}
+  .related-section{padding:0 20px 60px}
+  .delivery-cards{grid-template-columns:1fr}
+  .reviews-summary{grid-template-columns:1fr}
+  .sticky-bar{padding:14px 20px}
+  .breadcrumb{padding:14px 20px}
+  .footer-main{grid-template-columns:1fr 1fr;gap:32px;padding:40px 20px}
+  .footer-bot{padding:16px 20px;flex-direction:column;gap:8px;text-align:center}
+}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="nav-top">
+    <a href="index.html" class="nav-logo">
+      <div class="logo-icon">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="white" stroke-width="2.5"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      </div>
+      <span class="logo-text">Market<span>Nest</span></span>
+    </a>
+    <div class="nav-search">
+      <input type="text" placeholder="Search products, brands, vendors…"/>
+      <button>🔍</button>
+    </div>
+    <div class="nav-actions">
+      <a href="seller-dashboard.html" class="nav-icon-btn">🏪 Sell</a>
+      <a href="login.html" class="nav-icon-btn">👤 Sign In</a>
+      <a href="cart.html" class="nav-icon-btn cart-btn">
+        🛒 Cart
+        <span class="cart-badge" id="cart-badge" style="display:none">0</span>
+      </a>
+    </div>
+  </div>
+  <div class="nav-cats">
+    <div class="nav-cats-inner">
+      <a href="shop.html">🛍️ All Products</a>
+      <a href="shop.html">📱 Electronics</a>
+      <a href="shop.html">👗 Fashion</a>
+      <a href="shop.html">🏠 Home & Garden</a>
+      <a href="shop.html">⚽ Sports</a>
+      <a href="shop.html">💄 Beauty</a>
+      <a href="shop.html">📚 Books</a>
+    </div>
+  </div>
+</nav>
+
+<!-- BREADCRUMB -->
+<div class="breadcrumb">
+  <a href="index.html">Home</a><span class="sep">›</span>
+  <a href="shop.html">Electronics</a><span class="sep">›</span>
+  <a href="shop.html">Watches</a><span class="sep">›</span>
+  <span class="cur">Premium Minimalist Watch</span>
+</div>
+
+<!-- PRODUCT PAGE -->
+<div class="product-page">
+
+  <!-- LEFT: GALLERY -->
+  <div class="gallery">
+    <div class="gallery-main" id="main-img-wrap">
+      <img id="main-img" src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=700&q=85" alt="Premium Minimalist Watch"/>
+      <span class="gallery-badge">-25% OFF</span>
+      <button class="gallery-wish" id="wish-btn" onclick="toggleWish()">♡</button>
+      <button class="gallery-zoom" onclick="openZoom()">🔍 Zoom</button>
+    </div>
+    <div class="gallery-thumbs">
+      <div class="thumb active" onclick="switchImg(this,'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=700&q=85')">
+        <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=200&q=80" alt=""/>
+      </div>
+      <div class="thumb" onclick="switchImg(this,'https://images.unsplash.com/photo-1612817159949-195b6eb9e31a?w=700&q=85')">
+        <img src="https://images.unsplash.com/photo-1612817159949-195b6eb9e31a?w=200&q=80" alt=""/>
+      </div>
+      <div class="thumb" onclick="switchImg(this,'https://images.unsplash.com/photo-1547996160-81dfa63595aa?w=700&q=85')">
+        <img src="https://images.unsplash.com/photo-1547996160-81dfa63595aa?w=200&q=80" alt=""/>
+      </div>
+      <div class="thumb" onclick="switchImg(this,'https://images.unsplash.com/photo-1508685096489-7aacd43bd3b1?w=700&q=85')">
+        <img src="https://images.unsplash.com/photo-1508685096489-7aacd43bd3b1?w=200&q=80" alt=""/>
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT: PRODUCT INFO -->
+  <div class="pinfo">
+
+    <!-- Vendor -->
+    <div class="pinfo-vendor">
+      <a href="vendor.html" class="vendor-pill">
+        <div class="vendor-avatar">TZ</div>
+        TechZone Pro
+        <span class="verified-dot">✓</span>
+      </a>
+      <span class="in-stock">In Stock (47 left)</span>
+    </div>
+
+    <h1>Premium Minimalist Watch — Stainless Steel Edition</h1>
+
+    <!-- Rating -->
+    <div class="rating-row">
+      <span class="stars-lg">★★★★★</span>
+      <span class="rating-num">4.9</span>
+      <span class="rating-sep">|</span>
+      <span class="rating-cnt">248 Reviews</span>
+      <span class="rating-sep">|</span>
+      <span class="sold-cnt">2,840 sold</span>
+    </div>
+
+    <!-- Price -->
+    <div class="price-block">
+      <div class="price-main">
+        <span class="price-big">$299.00</span>
+        <span class="price-old">$399.00</span>
+        <span class="price-save">Save $100</span>
+      </div>
+      <div class="price-note">🕐 Flash sale ends tonight at midnight · Free shipping included</div>
+    </div>
+
+    <!-- Color -->
+    <div class="opt-section">
+      <div class="opt-label">Color: <span id="color-name">Silver</span></div>
+      <div class="color-opts">
+        <div class="color-opt active" style="background:#C0C0C0" onclick="selectColor(this,'Silver')" title="Silver"></div>
+        <div class="color-opt" style="background:#1A1A1A" onclick="selectColor(this,'Midnight Black')" title="Midnight Black"></div>
+        <div class="color-opt" style="background:#B8860B" onclick="selectColor(this,'Gold')" title="Gold"></div>
+        <div class="color-opt" style="background:#8B4513" onclick="selectColor(this,'Rose Gold')" title="Rose Gold"></div>
+      </div>
+    </div>
+
+    <!-- Band Size -->
+    <div class="opt-section">
+      <div class="opt-label">Band Size: <span id="size-name">Medium (42mm)</span></div>
+      <div class="size-opts">
+        <div class="size-opt" onclick="selectSize(this,'Small (38mm)')">38mm</div>
+        <div class="size-opt active" onclick="selectSize(this,'Medium (42mm)')">42mm</div>
+        <div class="size-opt" onclick="selectSize(this,'Large (46mm)')">46mm</div>
+        <div class="size-opt sold-out">50mm</div>
+      </div>
+    </div>
+
+    <!-- Quantity -->
+    <div class="qty-row">
+      <div class="qty-ctrl">
+        <button class="qty-btn" onclick="changeQty(-1)">−</button>
+        <input class="qty-val" id="qty" type="number" value="1" min="1" max="10" readonly/>
+        <button class="qty-btn" onclick="changeQty(1)">+</button>
+      </div>
+      <span class="qty-note">Max 10 per order</span>
+    </div>
+
+    <!-- CTA -->
+    <div class="cta-row">
+      <button class="btn-buy" onclick="buyNow()">⚡ Buy Now</button>
+      <button class="btn-cart" onclick="addToCart()">🛒 Add to Cart</button>
+      <button class="btn-wish-lg" id="wish-btn-2" onclick="toggleWish()">♡</button>
+    </div>
+
+    <!-- Delivery -->
+    <div class="delivery-cards">
+      <div class="del-card">
+        <span class="del-icon">🚚</span>
+        <div>
+          <div class="del-title">Free Shipping</div>
+          <div class="del-desc">Estimated delivery: Jun 22–24</div>
+        </div>
+      </div>
+      <div class="del-card">
+        <span class="del-icon">↩️</span>
+        <div>
+          <div class="del-title">Free Returns</div>
+          <div class="del-desc">30-day hassle-free returns</div>
+        </div>
+      </div>
+      <div class="del-card">
+        <span class="del-icon">🛡️</span>
+        <div>
+          <div class="del-title">Buyer Protection</div>
+          <div class="del-desc">Full refund if item not received</div>
+        </div>
+      </div>
+      <div class="del-card">
+        <span class="del-icon">✅</span>
+        <div>
+          <div class="del-title">Authentic Product</div>
+          <div class="del-desc">100% genuine, verified vendor</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Highlights -->
+    <div class="highlights">
+      <h4>Product Highlights</h4>
+      <div class="hl-item"><span class="hl-icon">⌚</span> Swiss quartz movement — accurate to ±15 sec/month</div>
+      <div class="hl-item"><span class="hl-icon">💧</span> Water-resistant up to 50 meters (5 ATM)</div>
+      <div class="hl-item"><span class="hl-icon">🔋</span> 3-year battery life (CR2032)</div>
+      <div class="hl-item"><span class="hl-icon">🪨</span> Scratch-resistant sapphire crystal glass</div>
+      <div class="hl-item"><span class="hl-icon">📦</span> Comes in premium gift box with extra strap</div>
+      <div class="hl-item"><span class="hl-icon">🎗️</span> 2-year manufacturer warranty included</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- TABS: Description / Specs / Reviews -->
+<div class="tabs-wrap">
+  <div class="tabs-header">
+    <button class="tab-btn active" onclick="switchTab('desc',this)">Description</button>
+    <button class="tab-btn" onclick="switchTab('specs',this)">Specifications</button>
+    <button class="tab-btn" onclick="switchTab('reviews',this)">Reviews (248)</button>
+    <button class="tab-btn" onclick="switchTab('shipping',this)">Shipping & Returns</button>
+  </div>
+
+  <!-- DESCRIPTION -->
+  <div class="tab-content active" id="tab-desc">
+    <div class="desc-text">
+      <p>The <strong>Premium Minimalist Watch</strong> is designed for those who appreciate the elegance of simplicity. Crafted with a stainless steel case and a genuine leather strap, this timepiece strikes the perfect balance between classic design and modern functionality.</p>
+      <p>At its heart is a precision Swiss quartz movement that ensures exceptional accuracy. The clean, uncluttered dial with slim indices and dauphine hands creates a refined aesthetic that looks equally at home in a boardroom or a weekend dinner.</p>
+      <p>The sapphire crystal glass face is virtually scratch-proof, while the 50m water resistance means you never have to worry about everyday splashes or light rain. Whether you're dressing up for a formal occasion or keeping it casual, this watch completes any look with understated sophistication.</p>
+      <p>Every watch comes in a premium rigid gift box with a spare strap in a contrasting color, making it an exceptional gift choice for any occasion.</p>
+    </div>
+  </div>
+
+  <!-- SPECS -->
+  <div class="tab-content" id="tab-specs">
+    <table class="spec-table">
+      <tr><td>Brand</td><td>TechZone Pro</td></tr>
+      <tr><td>Movement</td><td>Swiss Quartz (Ronda 715)</td></tr>
+      <tr><td>Case Material</td><td>316L Stainless Steel</td></tr>
+      <tr><td>Case Diameter</td><td>42mm</td></tr>
+      <tr><td>Case Thickness</td><td>9.4mm</td></tr>
+      <tr><td>Crystal</td><td>Scratch-resistant Sapphire</td></tr>
+      <tr><td>Water Resistance</td><td>50 meters (5 ATM)</td></tr>
+      <tr><td>Strap Material</td><td>Genuine Italian Leather</td></tr>
+      <tr><td>Strap Width</td><td>20mm</td></tr>
+      <tr><td>Clasp</td><td>Butterfly Deployant Clasp</td></tr>
+      <tr><td>Battery</td><td>CR2032 (~3 years)</td></tr>
+      <tr><td>Weight</td><td>85g (without strap)</td></tr>
+      <tr><td>Warranty</td><td>2 Years International</td></tr>
+      <tr><td>Box Contents</td><td>Watch, Extra strap, Manual, Gift box</td></tr>
+    </table>
+  </div>
+
+  <!-- REVIEWS -->
+  <div class="tab-content" id="tab-reviews">
+    <div class="reviews-summary">
+      <div style="text-align:center;padding:10px 0">
+        <div class="review-big-num">4.9</div>
+        <div class="review-stars-big">★★★★★</div>
+        <div class="review-total">Based on 248 reviews</div>
+      </div>
+      <div class="rating-bars">
+        <div class="rbar-row"><span class="rbar-label">5★</span><div class="rbar-track"><div class="rbar-fill" style="width:82%"></div></div><span class="rbar-count">204</span></div>
+        <div class="rbar-row"><span class="rbar-label">4★</span><div class="rbar-track"><div class="rbar-fill" style="width:12%"></div></div><span class="rbar-count">30</span></div>
+        <div class="rbar-row"><span class="rbar-label">3★</span><div class="rbar-track"><div class="rbar-fill" style="width:4%"></div></div><span class="rbar-count">10</span></div>
+        <div class="rbar-row"><span class="rbar-label">2★</span><div class="rbar-track"><div class="rbar-fill" style="width:1%"></div></div><span class="rbar-count">3</span></div>
+        <div class="rbar-row"><span class="rbar-label">1★</span><div class="rbar-track"><div class="rbar-fill" style="width:0%"></div></div><span class="rbar-count">1</span></div>
+      </div>
+    </div>
+
+    <div class="review-card">
+      <div class="reviewer-row">
+        <div class="reviewer-ava" style="background:#3B6EF8">JM</div>
+        <div>
+          <div class="reviewer-name">James Mitchell <span class="verified-purchase">✓ Verified Purchase</span></div>
+          <div class="reviewer-date">June 12, 2025</div>
+        </div>
+      </div>
+      <div class="review-stars">★★★★★</div>
+      <div class="review-title">Absolutely stunning watch — exceeded expectations</div>
+      <div class="review-body">I've owned many watches over the years but this one truly stands out. The build quality is exceptional — feels incredibly solid and premium on the wrist. The sapphire crystal is crystal clear. Shipping was fast and the packaging was gift-worthy. 100% recommend to anyone looking for a classy minimalist piece.</div>
+      <div class="review-helpful">Was this helpful? <button class="helpful-btn">👍 Yes (24)</button> <button class="helpful-btn">👎 No (1)</button></div>
+    </div>
+
+    <div class="review-card">
+      <div class="reviewer-row">
+        <div class="reviewer-ava" style="background:#F5A623">SK</div>
+        <div>
+          <div class="reviewer-name">Sarah K. <span class="verified-purchase">✓ Verified Purchase</span></div>
+          <div class="reviewer-date">June 3, 2025</div>
+        </div>
+      </div>
+      <div class="review-stars">★★★★★</div>
+      <div class="review-title">Perfect gift — beautiful presentation</div>
+      <div class="review-body">Bought this as a birthday gift for my husband. He absolutely loves it. The extra strap that comes in the box is a great bonus — he switches between them depending on outfit. The gold version looks incredibly classy. Will definitely buy again.</div>
+      <div class="review-helpful">Was this helpful? <button class="helpful-btn">👍 Yes (18)</button> <button class="helpful-btn">👎 No (0)</button></div>
+    </div>
+
+    <div class="review-card">
+      <div class="reviewer-row">
+        <div class="reviewer-ava" style="background:#22C55E">RP</div>
+        <div>
+          <div class="reviewer-name">Raj Patel <span class="verified-purchase">✓ Verified Purchase</span></div>
+          <div class="reviewer-date">May 28, 2025</div>
+        </div>
+      </div>
+      <div class="review-stars">★★★★☆</div>
+      <div class="review-title">Great quality, slightly tight strap</div>
+      <div class="review-body">Really impressed with the overall quality. The watch face is gorgeous and the stainless case feels luxurious. Only minor complaint is the strap is a bit stiff at first, but it softened after a week of wearing. Delivery was 2 days ahead of schedule too — great service from the vendor.</div>
+      <div class="review-helpful">Was this helpful? <button class="helpful-btn">👍 Yes (11)</button> <button class="helpful-btn">👎 No (2)</button></div>
+    </div>
+  </div>
+
+  <!-- SHIPPING -->
+  <div class="tab-content" id="tab-shipping">
+    <div class="desc-text">
+      <p><strong>Free Standard Shipping</strong> — All orders ship free. Estimated delivery 3–5 business days after dispatch.</p>
+      <p><strong>Express Shipping</strong> — $9.99. Estimated delivery 1–2 business days. Available at checkout.</p>
+      <p><strong>International Shipping</strong> — Available to 50+ countries. Rates and times calculated at checkout.</p>
+      <p><strong>Returns Policy</strong> — We offer hassle-free 30-day returns on all items. Item must be unused and in original packaging. Initiate a return from your account dashboard and we'll send a prepaid label within 24 hours.</p>
+      <p><strong>Buyer Protection</strong> — If your order doesn't arrive or is significantly different from the listing, you're entitled to a full refund, no questions asked.</p>
+    </div>
+  </div>
+</div>
+
+<!-- RELATED PRODUCTS -->
+<div class="related-section">
+  <div class="section-head">
+    <div>
+      <div class="sec-label">You May Also Like</div>
+      <div class="sec-title">Related <span>Products</span></div>
+    </div>
+    <a href="shop.html" class="view-all">View All →</a>
+  </div>
+  <div class="products-grid">
+    <div class="pcard">
+      <div class="pcard-img">
+        <img src="https://images.unsplash.com/photo-1612817159949-195b6eb9e31a?w=400&q=80" alt="Watch 2" loading="lazy"/>
+        <span class="pbadge pbadge-green">New</span>
+        <button class="pwish" onclick="toast('Saved to wishlist')">♡</button>
+        <button class="quick-add" onclick="addCartItem('r1','Chronograph Sport Watch',349,'TechZone Pro')">+ Quick Add</button>
+      </div>
+      <div class="pinfo-sm">
+        <div class="vtag"><span class="vdot"></span><span class="vname">TechZone Pro</span></div>
+        <div class="ptitle">Chronograph Sport Watch</div>
+        <div class="prating"><span class="stars">★★★★★</span><span class="rcount">(92)</span></div>
+        <div class="pprice"><span class="pprice-cur">$349.00</span></div>
+      </div>
+    </div>
+    <div class="pcard">
+      <div class="pcard-img">
+        <img src="https://images.unsplash.com/photo-1547996160-81dfa63595aa?w=400&q=80" alt="Watch 3" loading="lazy"/>
+        <span class="pbadge pbadge-red">Sale</span>
+        <button class="pwish" onclick="toast('Saved to wishlist')">♡</button>
+        <button class="quick-add" onclick="addCartItem('r2','Classic Leather Watch',199,'StyleHub')">+ Quick Add</button>
+      </div>
+      <div class="pinfo-sm">
+        <div class="vtag"><span class="vdot"></span><span class="vname">StyleHub</span></div>
+        <div class="ptitle">Classic Leather Strap Watch</div>
+        <div class="prating"><span class="stars">★★★★☆</span><span class="rcount">(64)</span></div>
+        <div class="pprice"><span class="pprice-cur">$199.00</span><span class="pprice-old">$259.00</span><span class="pprice-disc">-23%</span></div>
+      </div>
+    </div>
+    <div class="pcard">
+      <div class="pcard-img">
+        <img src="https://images.unsplash.com/photo-1508685096489-7aacd43bd3b1?w=400&q=80" alt="Watch 4" loading="lazy"/>
+        <button class="pwish" onclick="toast('Saved to wishlist')">♡</button>
+        <button class="quick-add" onclick="addCartItem('r3','Smart Fitness Watch',249,'GadgetWorld')">+ Quick Add</button>
+      </div>
+      <div class="pinfo-sm">
+        <div class="vtag"><span class="vdot"></span><span class="vname">GadgetWorld</span></div>
+        <div class="ptitle">Smart Fitness Watch Pro</div>
+        <div class="prating"><span class="stars">★★★★★</span><span class="rcount">(178)</span></div>
+        <div class="pprice"><span class="pprice-cur">$249.00</span></div>
+      </div>
+    </div>
+    <div class="pcard">
+      <div class="pcard-img">
+        <img src="https://images.unsplash.com/photo-1434493789847-2f02dc6ca35d?w=400&q=80" alt="Watch 5" loading="lazy"/>
+        <span class="pbadge pbadge-amber">Best Seller</span>
+        <button class="pwish" onclick="toast('Saved to wishlist')">♡</button>
+        <button class="quick-add" onclick="addCartItem('r4','Slim Dress Watch',179,'TechZone Pro')">+ Quick Add</button>
+      </div>
+      <div class="pinfo-sm">
+        <div class="vtag"><span class="vdot"></span><span class="vname">TechZone Pro</span></div>
+        <div class="ptitle">Ultra Slim Dress Watch</div>
+        <div class="prating"><span class="stars">★★★★★</span><span class="rcount">(211)</span></div>
+        <div class="pprice"><span class="pprice-cur">$179.00</span><span class="pprice-old">$219.00</span><span class="pprice-disc">-18%</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- STICKY BUY BAR -->
+<div class="sticky-bar" id="sticky-bar">
+  <img class="sticky-img" src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=100&q=80" alt="Watch"/>
+  <span class="sticky-name">Premium Minimalist Watch</span>
+  <span class="sticky-price">$299.00</span>
+  <button class="sticky-btn" onclick="addToCart()">🛒 Add to Cart</button>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-main">
+    <div>
+      <div class="footer-logo">
+        <div class="logo-icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="white" stroke-width="2.5"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div>
+        <span class="logo-text">Market<span>Nest</span></span>
+      </div>
+      <p class="footer-desc">The most trusted multi-vendor marketplace. Shop from 500+ verified sellers with buyer protection on every order.</p>
+    </div>
+    <div class="footer-col"><h4>Shop</h4><ul><li><a href="shop.html">All Products</a></li><li><a href="shop.html">Daily Deals</a></li><li><a href="shop.html">New Arrivals</a></li><li><a href="shop.html">Best Sellers</a></li></ul></div>
+    <div class="footer-col"><h4>Sell</h4><ul><li><a href="seller-dashboard.html">Dashboard</a></li><li><a href="login.html">Start Selling</a></li><li><a href="#">Seller Fees</a></li><li><a href="#">Support</a></li></ul></div>
+    <div class="footer-col"><h4>Help</h4><ul><li><a href="#">Track Order</a></li><li><a href="#">Returns</a></li><li><a href="#">Buyer Protection</a></li><li><a href="#">Contact Us</a></li></ul></div>
+  </div>
+  <div class="footer-bot">
+    <span>© 2025 MarketNest. All rights reserved.</span>
+    <span>Privacy Policy · Terms of Service</span>
+  </div>
+</footer>
+
+<!-- TOAST -->
+<div class="toast" id="toast-el">
+  <div class="toast-icon"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" width="12" height="12"><polyline points="20 6 9 17 4 12"/></svg></div>
+  <span id="toast-msg">Done!</span>
+</div>
+
+<script>
+// CART & WISHLIST
+let cart = JSON.parse(localStorage.getItem('mn_cart')||'[]');
+let wish = JSON.parse(localStorage.getItem('mn_wish')||'[]');
+let isWished = wish.includes('p-watch-1');
+let qty = 1;
+
+function updateBadge(){
+  const t=cart.reduce((s,i)=>s+i.qty,0);
+  const b=document.getElementById('cart-badge');
+  if(b){b.textContent=t;b.style.display=t>0?'flex':'none';}
+}
+
+function toast(msg){
+  const el=document.getElementById('toast-el');
+  document.getElementById('toast-msg').textContent=msg;
+  el.classList.add('show');
+  setTimeout(()=>el.classList.remove('show'),2800);
+}
+
+function addToCart(){
+  const q=parseInt(document.getElementById('qty').value)||1;
+  const ex=cart.find(i=>i.id==='p-watch-1');
+  if(ex)ex.qty+=q; else cart.push({id:'p-watch-1',name:'Premium Minimalist Watch',price:299,vendor:'TechZone Pro',qty:q});
+  localStorage.setItem('mn_cart',JSON.stringify(cart));
+  updateBadge();
+  toast(q+' × Premium Minimalist Watch added to cart ✓');
+}
+
+function addCartItem(id,name,price,vendor){
+  const ex=cart.find(i=>i.id===id);
+  if(ex)ex.qty++; else cart.push({id,name,price,vendor,qty:1});
+  localStorage.setItem('mn_cart',JSON.stringify(cart));
+  updateBadge();
+  toast('"'+name+'" added to cart ✓');
+}
+
+function buyNow(){
+  addToCart();
+  setTimeout(()=>{ window.location.href='cart.html'; },400);
+}
+
+function toggleWish(){
+  isWished=!isWished;
+  const btns=[document.getElementById('wish-btn'),document.getElementById('wish-btn-2')];
+  btns.forEach(b=>{if(b){b.textContent=isWished?'♥':'♡';b.style.color=isWished?'#EF4444':'';}});
+  if(isWished){if(!wish.includes('p-watch-1'))wish.push('p-watch-1');toast('Saved to wishlist ♥');}
+  else{wish=wish.filter(i=>i!=='p-watch-1');toast('Removed from wishlist');}
+  localStorage.setItem('mn_wish',JSON.stringify(wish));
+}
+
+// QTY
+function changeQty(d){
+  const el=document.getElementById('qty');
+  let v=parseInt(el.value)+d;
+  if(v<1)v=1; if(v>10)v=10;
+  el.value=v;
+}
+
+// COLOR
+function selectColor(el,name){
+  document.querySelectorAll('.color-opt').forEach(c=>c.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('color-name').textContent=name;
+}
+
+// SIZE
+function selectSize(el,name){
+  if(el.classList.contains('sold-out'))return;
+  document.querySelectorAll('.size-opt').forEach(s=>s.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('size-name').textContent=name;
+}
+
+// GALLERY
+function switchImg(thumb,src){
+  document.querySelectorAll('.thumb').forEach(t=>t.classList.remove('active'));
+  thumb.classList.add('active');
+  document.getElementById('main-img').src=src;
+}
+
+function openZoom(){
+  window.open(document.getElementById('main-img').src,'_blank');
+}
+
+// TABS
+function switchTab(id,btn){
+  document.querySelectorAll('.tab-content').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('tab-'+id).classList.add('active');
+  btn.classList.add('active');
+}
+
+// STICKY BAR — appears after scrolling past hero
+window.addEventListener('scroll',()=>{
+  const bar=document.getElementById('sticky-bar');
+  if(window.scrollY>500)bar.classList.add('visible');
+  else bar.classList.remove('visible');
+});
+
+// INIT
+if(isWished){
+  ['wish-btn','wish-btn-2'].forEach(id=>{
+    const b=document.getElementById(id);
+    if(b){b.textContent='♥';b.style.color='#EF4444';}
+  });
+}
+updateBadge();
+</script>
+</body>
+</html>

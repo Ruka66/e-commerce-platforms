@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Electronics — MarketNest</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --navy:#0F1629;--navy-2:#1A2340;--navy-3:#243058;
+  --blue:#3B6EF8;--blue-light:#5B8BFF;--amber:#F5A623;
+  --off-white:#F8F9FF;--gray-100:#F1F3FA;--gray-200:#E2E6F3;
+  --gray-400:#9BA3BE;--gray-600:#5C6480;
+  --green:#22C55E;--red:#EF4444;
+  --r-md:10px;--r-lg:16px;
+  --sh-lg:0 12px 40px rgba(15,22,41,.15);
+}
+body{font-family:'Inter',sans-serif;background:var(--off-white);color:var(--navy)}
+a{text-decoration:none;color:inherit}
+ul{list-style:none}
+button{cursor:pointer;font-family:inherit}
+input,select{font-family:inherit}
+
+/* NAV */
+.nav{background:var(--navy);position:sticky;top:0;z-index:100;box-shadow:0 2px 20px rgba(0,0,0,.3)}
+.nav-in{max-width:1400px;margin:0 auto;padding:0 40px;height:62px;display:flex;align-items:center;gap:14px}
+.logo{display:flex;align-items:center;gap:8px;font-size:20px;font-weight:800;color:#fff}
+.logo-i{width:34px;height:34px;background:var(--blue);border-radius:8px;display:flex;align-items:center;justify-content:center}
+.logo span{color:var(--amber)}
+.search{flex:1;max-width:480px;display:flex;background:var(--navy-2);border-radius:var(--r-md);border:1.5px solid var(--navy-3);overflow:hidden}
+.search input{flex:1;padding:9px 14px;background:transparent;border:none;outline:none;color:#fff;font-size:14px}
+.search input::placeholder{color:var(--gray-400)}
+.search button{background:var(--blue);border:none;padding:0 16px;color:#fff}
+.nav-links{display:flex;gap:8px;margin-left:auto}
+.nav-btn{display:flex;align-items:center;gap:5px;padding:7px 13px;border:1.5px solid var(--navy-3);border-radius:var(--r-md);color:var(--gray-400);font-size:13px;font-weight:500;background:transparent;transition:all .2s}
+.nav-btn:hover{border-color:var(--blue);color:#fff}
+.cart-btn{position:relative}
+.cbadge{position:absolute;top:-6px;right:-6px;background:var(--amber);color:var(--navy);font-size:10px;font-weight:700;width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+
+/* HERO BANNER */
+.hero{background:linear-gradient(135deg,var(--navy) 0%,#0d1f4e 60%,#1a0a3e 100%);padding:40px;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-60px;right:-60px;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(59,110,248,.2),transparent 70%);pointer-events:none}
+.hero-in{max-width:1400px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:32px;flex-wrap:wrap}
+.breadcrumb{display:flex;gap:8px;font-size:13px;color:var(--gray-400);margin-bottom:12px}
+.breadcrumb a:hover{color:var(--blue-light)}
+.breadcrumb .sep{color:var(--navy-3)}
+.hero h1{font-size:32px;font-weight:900;color:#fff;letter-spacing:-.5px;margin-bottom:6px}
+.hero p{font-size:15px;color:var(--gray-400);max-width:440px}
+.hero-stats{display:flex;gap:28px;flex-shrink:0}
+.hstat{text-align:center;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:var(--r-lg);padding:16px 22px}
+.hstat-val{font-size:22px;font-weight:800;color:#fff}
+.hstat-label{font-size:11px;color:var(--gray-400);margin-top:3px;text-transform:uppercase;letter-spacing:.6px}
+
+/* SUBCATEGORIES */
+.subcats{background:#fff;border-bottom:1.5px solid var(--gray-200);overflow-x:auto}
+.subcats::-webkit-scrollbar{display:none}
+.subcats-in{max-width:1400px;margin:0 auto;padding:0 40px;display:flex;gap:0}
+.scat{padding:14px 20px;font-size:13px;font-weight:600;color:var(--gray-600);border-bottom:2.5px solid transparent;white-space:nowrap;cursor:pointer;transition:all .2s;border-top:none;border-left:none;border-right:none;background:transparent}
+.scat:hover,.scat.active{color:var(--blue);border-bottom-color:var(--blue)}
+
+/* LAYOUT */
+.layout{max-width:1400px;margin:0 auto;padding:28px 40px 60px;display:grid;grid-template-columns:220px 1fr;gap:22px;align-items:start}
+
+/* SIDEBAR */
+.sidebar{background:#fff;border-radius:var(--r-lg);border:1.5px solid var(--gray-200);overflow:hidden;position:sticky;top:80px}
+.sb-s{padding:16px 16px 14px;border-bottom:1px solid var(--gray-100)}
+.sb-s:last-child{border-bottom:none}
+.sb-t{font-size:11px;font-weight:700;color:var(--gray-400);text-transform:uppercase;letter-spacing:.8px;margin-bottom:11px}
+.sb-opt{display:flex;align-items:center;gap:7px;padding:5px 0;font-size:13px;color:var(--navy);cursor:pointer}
+.sb-opt:hover{color:var(--blue)}
+.sb-opt input{accent-color:var(--blue);width:14px;height:14px}
+.cnt{margin-left:auto;font-size:11px;color:var(--gray-400);background:var(--gray-100);padding:1px 6px;border-radius:8px}
+.price-row{display:flex;gap:7px;margin-bottom:9px}
+.pi{flex:1;padding:7px 10px;border:1.5px solid var(--gray-200);border-radius:var(--r-md);font-size:13px;color:var(--navy);outline:none}
+.pi:focus{border-color:var(--blue)}
+.ab{width:100%;padding:8px;background:var(--blue);color:#fff;border:none;border-radius:var(--r-md);font-size:13px;font-weight:600}
+.ab:hover{background:var(--blue-light)}
+.rrow{display:flex;align-items:center;gap:5px;padding:5px 0;font-size:13px;color:var(--navy);cursor:pointer}
+.rrow:hover{color:var(--blue)}
+.stars{color:var(--amber);letter-spacing:1px}
+.clear-btn{width:calc(100% - 32px);margin:11px 16px;padding:8px;background:var(--gray-100);color:var(--gray-600);border:none;border-radius:var(--r-md);font-size:13px;font-weight:600}
+.clear-btn:hover{background:var(--gray-200)}
+
+/* TOOLBAR */
+.toolbar{display:flex;align-items:center;gap:10px;margin-bottom:18px;flex-wrap:wrap}
+.rc{font-size:14px;color:var(--gray-600);flex:1}
+.rc strong{color:var(--navy)}
+.sort-sel{padding:8px 12px;border:1.5px solid var(--gray-200);border-radius:var(--r-md);font-size:13px;color:var(--navy);background:#fff;outline:none;cursor:pointer}
+.vtog{display:flex;border:1.5px solid var(--gray-200);border-radius:var(--r-md);overflow:hidden}
+.vb{padding:7px 11px;background:#fff;border:none;font-size:15px;cursor:pointer;color:var(--gray-400);transition:all .2s}
+.vb.on{background:var(--blue);color:#fff}
+.search-bar{padding:8px 12px;border:1.5px solid var(--gray-200);border-radius:var(--r-md);font-size:13px;color:var(--navy);background:#fff;outline:none;width:180px}
+.search-bar:focus{border-color:var(--blue)}
+.search-bar::placeholder{color:var(--gray-400)}
+
+/* GRID */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:18px}
+.grid.list{grid-template-columns:1fr}
+
+/* CARD */
+.card{background:#fff;border-radius:var(--r-lg);border:1.5px solid var(--gray-200);overflow:hidden;transition:all .22s;display:flex;flex-direction:column}
+.card:hover{transform:translateY(-4px);box-shadow:var(--sh-lg);border-color:var(--blue)}
+.card-img{position:relative;aspect-ratio:1;overflow:hidden;background:var(--gray-100)}
+.card-img img{width:100%;height:100%;object-fit:cover;transition:transform .3s}
+.card:hover .card-img img{transform:scale(1.05)}
+.badge{position:absolute;top:10px;left:10px;font-size:10px;font-weight:700;padding:3px 9px;border-radius:20px;text-transform:uppercase}
+.b-blue{background:var(--blue);color:#fff}
+.b-red{background:var(--red);color:#fff}
+.b-green{background:var(--green);color:#fff}
+.b-amber{background:var(--amber);color:var(--navy)}
+.wish{position:absolute;top:10px;right:10px;background:#fff;border:none;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.1);transition:transform .2s;color:var(--gray-400)}
+.wish:hover,.wish.on{color:var(--red);transform:scale(1.12)}
+.qadd{position:absolute;bottom:0;left:0;right:0;background:var(--blue);color:#fff;border:none;padding:9px;font-size:12px;font-weight:600;transform:translateY(100%);transition:transform .22s;cursor:pointer}
+.card:hover .qadd{transform:translateY(0)}
+.card-body{padding:12px 14px 14px;flex:1;display:flex;flex-direction:column}
+.vdot{width:5px;height:5px;border-radius:50%;background:var(--blue);display:inline-block;margin-right:4px}
+.vname{font-size:10px;color:var(--blue);font-weight:700;text-transform:uppercase;letter-spacing:.5px}
+.ctitle{font-size:14px;font-weight:600;color:var(--navy);line-height:1.35;margin:5px 0 8px}
+.ctitle a:hover{color:var(--blue)}
+.crating{display:flex;align-items:center;gap:3px;font-size:12px;margin-bottom:9px}
+.rval{font-weight:700;color:var(--navy)}
+.rcnt{color:var(--gray-400)}
+.cprice{display:flex;align-items:baseline;gap:7px;margin-top:auto}
+.cur{font-size:17px;font-weight:800;color:var(--navy)}
+.old{font-size:12px;color:var(--gray-400);text-decoration:line-through}
+.disc{font-size:11px;color:var(--green);font-weight:600}
+.list-btn{display:none;margin-top:8px;background:var(--blue);color:#fff;border:none;padding:6px 14px;border-radius:var(--r-md);font-size:12px;font-weight:600;cursor:pointer;align-self:flex-start}
+.list-btn:hover{background:var(--blue-light)}
+
+/* LIST VIEW */
+.grid.list .card{flex-direction:row;height:110px}
+.grid.list .card-img{aspect-ratio:unset;width:110px;flex-shrink:0}
+.grid.list .qadd{display:none}
+.grid.list .card-body{padding:12px 14px;justify-content:center}
+.grid.list .ctitle{margin:3px 0 5px;font-size:13px}
+.grid.list .card:hover{transform:translateY(-2px)}
+.grid.list .list-btn{display:flex}
+
+/* PAGINATION */
+.pagination{display:flex;justify-content:center;gap:5px;padding:30px 0 0}
+.pp{width:35px;height:35px;border-radius:8px;border:1.5px solid var(--gray-200);background:#fff;color:var(--gray-600);font-size:13px;font-weight:500;cursor:pointer;transition:all .2s;display:flex;align-items:center;justify-content:center}
+.pp:hover,.pp.on{border-color:var(--blue);background:var(--blue);color:#fff}
+.pp.wide{width:auto;padding:0 13px}
+
+/* TOAST */
+.toast{position:fixed;bottom:22px;right:22px;z-index:999;background:var(--navy);color:#fff;padding:13px 18px;border-radius:var(--r-md);font-size:13px;font-weight:500;box-shadow:var(--sh-lg);display:flex;align-items:center;gap:9px;transform:translateY(70px);opacity:0;transition:all .3s;border:1px solid var(--navy-3)}
+.toast.show{transform:translateY(0);opacity:1}
+.ti{width:20px;height:20px;background:var(--green);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:11px}
+
+/* FOOTER */
+.footer{background:var(--navy);color:var(--gray-400);padding:32px 40px;text-align:center;font-size:13px;border-top:1px solid var(--navy-2)}
+.footer a{color:var(--gray-400);margin:0 10px;transition:color .2s}
+.footer a:hover{color:var(--blue-light)}
+
+@media(max-width:860px){
+  .layout{grid-template-columns:1fr;padding:20px}
+  .sidebar{position:static}
+  .nav-in,.hero,.subcats-in,.footer{padding-left:20px;padding-right:20px}
+  .grid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:13px}
+  .hero-stats{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-in">
+    <a href="index.html" class="logo">
+      <div class="logo-i"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="white" stroke-width="2.5"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div>
+      Market<span>Nest</span>
+    </a>
+    <div class="search">
+      <input type="text" placeholder="Search electronics…" oninput="liveSearch(this.value)"/>
+      <button>🔍</button>
+    </div>
+    <div class="nav-links">
+      <a href="shop.html" class="nav-btn">🛍️ All Products</a>
+      <a href="login.html" class="nav-btn">👤 Sign In</a>
+      <a href="cart.html" class="nav-btn cart-btn">🛒 Cart<span class="cbadge" id="cbadge" style="display:none">0</span></a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO BANNER -->
+<div class="hero">
+  <div class="hero-in">
+    <div>
+      <div class="breadcrumb">
+        <a href="index.html">Home</a><span class="sep">›</span>
+        <a href="shop.html">Shop</a><span class="sep">›</span>
+        <span style="color:var(--gray-200)">Electronics</span>
+      </div>
+      <h1>📱 Electronics</h1>
+      <p>Top-rated gadgets, devices and tech accessories from 200+ verified sellers — all with buyer protection.</p>
+    </div>
+    <div class="hero-stats">
+      <div class="hstat"><div class="hstat-val">12,450</div><div class="hstat-label">Products</div></div>
+      <div class="hstat"><div class="hstat-val">200+</div><div class="hstat-label">Vendors</div></div>
+      <div class="hstat"><div class="hstat-val">4.8★</div><div class="hstat-label">Avg Rating</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- SUBCATEGORY TABS -->
+<div class="subcats">
+  <div class="subcats-in">
+    <button class="scat active" onclick="subCat(this)">All Electronics</button>
+    <button class="scat" onclick="subCat(this)">📱 Smartphones</button>
+    <button class="scat" onclick="subCat(this)">⌚ Smartwatches</button>
+    <button class="scat" onclick="subCat(this)">🎧 Audio</button>
+    <button class="scat" onclick="subCat(this)">💻 Laptops</button>
+    <button class="scat" onclick="subCat(this)">📷 Cameras</button>
+    <button class="scat" onclick="subCat(this)">🎮 Gaming</button>
+    <button class="scat" onclick="subCat(this)">🔌 Accessories</button>
+  </div>
+</div>
+
+<!-- LAYOUT -->
+<div class="layout">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sb-s">
+      <div class="sb-t">Brand</div>
+      <label class="sb-opt"><input type="checkbox" onchange="toast('Filter applied')"> Apple <span class="cnt">1,820</span></label>
+      <label class="sb-opt"><input type="checkbox" onchange="toast('Filter applied')"> Samsung <span class="cnt">1,540</span></label>
+      <label class="sb-opt"><input type="checkbox" onchange="toast('Filter applied')"> Sony <span class="cnt">980</span></label>
+      <label class="sb-opt"><input type="checkbox" onchange="toast('Filter applied')"> Bose <span class="cnt">420</span></label>
+      <label class="sb-opt"><input type="checkbox" onchange="toast('Filter applied')"> Canon <span class="cnt">360</span></label>
+      <label class="sb-opt"><input type="checkbox" onchange="toast('Filter applied')"> Other <span class="cnt">7,330</span></label>
+    </div>
+    <div class="sb-s">
+      <div class="sb-t">Price Range</div>
+      <div class="price-row">
+        <input class="pi" type="number" placeholder="Min $" id="mn"/>
+        <input class="pi" type="number" placeholder="Max $" id="mx"/>
+      </div>
+      <button class="ab" onclick="toast('Price filter applied')">Apply</button>
+    </div>
+    <div class="sb-s">
+      <div class="sb-t">Customer Rating</div>
+      <div class="rrow" onclick="toast('Rating filter applied')"><span class="stars">★★★★★</span> & up</div>
+      <div class="rrow" onclick="toast('Rating filter applied')"><span class="stars">★★★★☆</span> & up</div>
+      <div class="rrow" onclick="toast('Rating filter applied')"><span class="stars">★★★☆☆</span> & up</div>
+    </div>
+    <div class="sb-s">
+      <div class="sb-t">Condition</div>
+      <label class="sb-opt"><input type="checkbox" checked onchange="toast('Filter applied')"> New</label>
+      <label class="sb-opt"><input type="checkbox" onchange="toast('Filter applied')"> Refurbished</label>
+      <label class="sb-opt"><input type="checkbox" onchange="toast('Filter applied')"> Open Box</label>
+    </div>
+    <div class="sb-s">
+      <div class="sb-t">Seller</div>
+      <label class="sb-opt"><input type="checkbox" onchange="toast('Filter applied')"> TechZone Pro</label>
+      <label class="sb-opt"><input type="checkbox" onchange="toast('Filter applied')"> GadgetWorld</label>
+      <label class="sb-opt"><input type="checkbox" onchange="toast('Filter applied')"> SoundElite</label>
+    </div>
+    <button class="clear-btn" onclick="toast('Filters cleared')">✕ Clear Filters</button>
+  </aside>
+
+  <!-- MAIN -->
+  <main>
+    <div class="toolbar">
+      <div class="rc" id="rc">Showing <strong>12,450</strong> products</div>
+      <input class="search-bar" type="text" placeholder="🔍 Search here…" oninput="liveSearch(this.value)"/>
+      <select class="sort-sel" onchange="toast('Sorted: '+this.options[this.selectedIndex].text)">
+        <option>Best Selling</option>
+        <option>Newest First</option>
+        <option>Price: Low to High</option>
+        <option>Price: High to Low</option>
+        <option>Top Rated</option>
+      </select>
+      <div class="vtog">
+        <button class="vb on" id="gb" onclick="setView('grid')" title="Grid">⊞</button>
+        <button class="vb" id="lb" onclick="setView('list')" title="List">☰</button>
+      </div>
+    </div>
+
+    <div class="grid" id="pg">
+
+      <div class="card" data-name="Premium Minimalist Watch">
+        <div class="card-img">
+          <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400&q=80" alt="Watch" loading="lazy"/>
+          <span class="badge b-blue">Best Seller</span>
+          <button class="wish" onclick="toggleWish(this,'Premium Minimalist Watch')">♡</button>
+          <button class="qadd" onclick="addCart('p1','Premium Minimalist Watch',299)">+ Quick Add</button>
+        </div>
+        <div class="card-body">
+          <div><span class="vdot"></span><span class="vname">TechZone Pro</span></div>
+          <div class="ctitle"><a href="product.html">Premium Minimalist Watch</a></div>
+          <div class="crating"><span class="stars">★★★★★</span><span class="rval">4.9</span><span class="rcnt">(248)</span></div>
+          <div class="cprice"><span class="cur">$299</span><span class="old">$399</span><span class="disc">-25%</span></div>
+          <button class="list-btn" onclick="addCart('p1','Premium Minimalist Watch',299)">+ Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="card" data-name="Pro Noise-Cancel Headphones">
+        <div class="card-img">
+          <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400&q=80" alt="Headphones" loading="lazy"/>
+          <span class="badge b-green">New</span>
+          <button class="wish" onclick="toggleWish(this,'Pro Noise-Cancel Headphones')">♡</button>
+          <button class="qadd" onclick="addCart('p2','Pro Noise-Cancel Headphones',189)">+ Quick Add</button>
+        </div>
+        <div class="card-body">
+          <div><span class="vdot"></span><span class="vname">SoundElite</span></div>
+          <div class="ctitle"><a href="product.html">Pro Noise-Cancel Headphones</a></div>
+          <div class="crating"><span class="stars">★★★★★</span><span class="rval">4.9</span><span class="rcnt">(184)</span></div>
+          <div class="cprice"><span class="cur">$189</span></div>
+          <button class="list-btn" onclick="addCart('p2','Pro Noise-Cancel Headphones',189)">+ Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="card" data-name="Instant Camera Retro Edition">
+        <div class="card-img">
+          <img src="https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?w=400&q=80" alt="Camera" loading="lazy"/>
+          <span class="badge b-red">Sale</span>
+          <button class="wish" onclick="toggleWish(this,'Instant Camera Retro Edition')">♡</button>
+          <button class="qadd" onclick="addCart('p6','Instant Camera Retro Edition',109)">+ Quick Add</button>
+        </div>
+        <div class="card-body">
+          <div><span class="vdot"></span><span class="vname">GadgetWorld</span></div>
+          <div class="ctitle"><a href="product.html">Instant Camera Retro Edition</a></div>
+          <div class="crating"><span class="stars">★★★★☆</span><span class="rval">4.6</span><span class="rcnt">(143)</span></div>
+          <div class="cprice"><span class="cur">$109</span><span class="old">$139</span><span class="disc">-22%</span></div>
+          <button class="list-btn" onclick="addCart('p6','Instant Camera Retro Edition',109)">+ Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="card" data-name="Chronograph Sport Watch">
+        <div class="card-img">
+          <img src="https://images.unsplash.com/photo-1612817159949-195b6eb9e31a?w=400&q=80" alt="Watch2" loading="lazy"/>
+          <span class="badge b-amber">Top Rated</span>
+          <button class="wish" onclick="toggleWish(this,'Chronograph Sport Watch')">♡</button>
+          <button class="qadd" onclick="addCart('r1','Chronograph Sport Watch',349)">+ Quick Add</button>
+        </div>
+        <div class="card-body">
+          <div><span class="vdot"></span><span class="vname">TechZone Pro</span></div>
+          <div class="ctitle"><a href="product.html">Chronograph Sport Watch</a></div>
+          <div class="crating"><span class="stars">★★★★★</span><span class="rval">4.9</span><span class="rcnt">(92)</span></div>
+          <div class="cprice"><span class="cur">$349</span></div>
+          <button class="list-btn" onclick="addCart('r1','Chronograph Sport Watch',349)">+ Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="card" data-name="Smart Fitness Watch Pro">
+        <div class="card-img">
+          <img src="https://images.unsplash.com/photo-1508685096489-7aacd43bd3b1?w=400&q=80" alt="Smartwatch" loading="lazy"/>
+          <span class="badge b-green">New</span>
+          <button class="wish" onclick="toggleWish(this,'Smart Fitness Watch Pro')">♡</button>
+          <button class="qadd" onclick="addCart('r3','Smart Fitness Watch Pro',249)">+ Quick Add</button>
+        </div>
+        <div class="card-body">
+          <div><span class="vdot"></span><span class="vname">GadgetWorld</span></div>
+          <div class="ctitle"><a href="product.html">Smart Fitness Watch Pro</a></div>
+          <div class="crating"><span class="stars">★★★★★</span><span class="rval">4.9</span><span class="rcnt">(178)</span></div>
+          <div class="cprice"><span class="cur">$249</span></div>
+          <button class="list-btn" onclick="addCart('r3','Smart Fitness Watch Pro',249)">+ Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="card" data-name="Ultra Slim Dress Watch">
+        <div class="card-img">
+          <img src="https://images.unsplash.com/photo-1434493789847-2f02dc6ca35d?w=400&q=80" alt="Slim Watch" loading="lazy"/>
+          <span class="badge b-blue">Best Seller</span>
+          <button class="wish" onclick="toggleWish(this,'Ultra Slim Dress Watch')">♡</button>
+          <button class="qadd" onclick="addCart('r4','Ultra Slim Dress Watch',179)">+ Quick Add</button>
+        </div>
+        <div class="card-body">
+          <div><span class="vdot"></span><span class="vname">TechZone Pro</span></div>
+          <div class="ctitle"><a href="product.html">Ultra Slim Dress Watch</a></div>
+          <div class="crating"><span class="stars">★★★★★</span><span class="rval">4.9</span><span class="rcnt">(211)</span></div>
+          <div class="cprice"><span class="cur">$179</span><span class="old">$219</span><span class="disc">-18%</span></div>
+          <button class="list-btn" onclick="addCart('r4','Ultra Slim Dress Watch',179)">+ Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="card" data-name="Wireless Fast Charging Pad">
+        <div class="card-img">
+          <img src="https://images.unsplash.com/photo-1583394293214-0b7b8e2c63f2?w=400&q=80" alt="Charger" loading="lazy"/>
+          <span class="badge b-red">-29%</span>
+          <button class="wish" onclick="toggleWish(this,'Wireless Charging Pad')">♡</button>
+          <button class="qadd" onclick="addCart('t1','Wireless Charging Pad',49)">+ Quick Add</button>
+        </div>
+        <div class="card-body">
+          <div><span class="vdot"></span><span class="vname">TechZone Pro</span></div>
+          <div class="ctitle"><a href="product.html">Wireless Fast Charging Pad</a></div>
+          <div class="crating"><span class="stars">★★★★★</span><span class="rval">4.8</span><span class="rcnt">(390)</span></div>
+          <div class="cprice"><span class="cur">$49</span><span class="old">$69</span><span class="disc">-29%</span></div>
+          <button class="list-btn" onclick="addCart('t1','Wireless Charging Pad',49)">+ Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="card" data-name="4K Action Camera Bundle">
+        <div class="card-img">
+          <img src="https://images.unsplash.com/photo-1502920917128-1aa500764cbd?w=400&q=80" alt="Action Cam" loading="lazy"/>
+          <span class="badge b-amber">Hot 🔥</span>
+          <button class="wish" onclick="toggleWish(this,'4K Action Camera Bundle')">♡</button>
+          <button class="qadd" onclick="addCart('e1','4K Action Camera Bundle',199)">+ Quick Add</button>
+        </div>
+        <div class="card-body">
+          <div><span class="vdot"></span><span class="vname">GadgetWorld</span></div>
+          <div class="ctitle"><a href="product.html">4K Action Camera Bundle</a></div>
+          <div class="crating"><span class="stars">★★★★★</span><span class="rval">4.8</span><span class="rcnt">(312)</span></div>
+          <div class="cprice"><span class="cur">$199</span><span class="old">$279</span><span class="disc">-29%</span></div>
+          <button class="list-btn" onclick="addCart('e1','4K Action Camera Bundle',199)">+ Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="card" data-name="Bluetooth Earbuds Pro">
+        <div class="card-img">
+          <img src="https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=400&q=80" alt="Earbuds" loading="lazy"/>
+          <span class="badge b-green">New</span>
+          <button class="wish" onclick="toggleWish(this,'Bluetooth Earbuds Pro')">♡</button>
+          <button class="qadd" onclick="addCart('e2','Bluetooth Earbuds Pro',79)">+ Quick Add</button>
+        </div>
+        <div class="card-body">
+          <div><span class="vdot"></span><span class="vname">SoundElite</span></div>
+          <div class="ctitle"><a href="product.html">Bluetooth Earbuds Pro</a></div>
+          <div class="crating"><span class="stars">★★★★★</span><span class="rval">4.7</span><span class="rcnt">(528)</span></div>
+          <div class="cprice"><span class="cur">$79</span><span class="old">$119</span><span class="disc">-34%</span></div>
+          <button class="list-btn" onclick="addCart('e2','Bluetooth Earbuds Pro',79)">+ Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="card" data-name="Portable Power Bank 20000mAh">
+        <div class="card-img">
+          <img src="https://images.unsplash.com/photo-1609091839311-d5365f9ff1c5?w=400&q=80" alt="Power Bank" loading="lazy"/>
+          <button class="wish" onclick="toggleWish(this,'Portable Power Bank')">♡</button>
+          <button class="qadd" onclick="addCart('e3','Portable Power Bank 20000mAh',45)">+ Quick Add</button>
+        </div>
+        <div class="card-body">
+          <div><span class="vdot"></span><span class="vname">TechZone Pro</span></div>
+          <div class="ctitle"><a href="product.html">Portable Power Bank 20000mAh</a></div>
+          <div class="crating"><span class="stars">★★★★☆</span><span class="rval">4.6</span><span class="rcnt">(841)</span></div>
+          <div class="cprice"><span class="cur">$45</span><span class="old">$65</span><span class="disc">-31%</span></div>
+          <button class="list-btn" onclick="addCart('e3','Portable Power Bank 20000mAh',45)">+ Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="card" data-name="Smart Home Speaker">
+        <div class="card-img">
+          <img src="https://images.unsplash.com/photo-1543512214-318c7553f230?w=400&q=80" alt="Speaker" loading="lazy"/>
+          <span class="badge b-blue">Best Seller</span>
+          <button class="wish" onclick="toggleWish(this,'Smart Home Speaker')">♡</button>
+          <button class="qadd" onclick="addCart('e4','Smart Home Speaker',129)">+ Quick Add</button>
+        </div>
+        <div class="card-body">
+          <div><span class="vdot"></span><span class="vname">SoundElite</span></div>
+          <div class="ctitle"><a href="product.html">Smart Home Speaker</a></div>
+          <div class="crating"><span class="stars">★★★★★</span><span class="rval">4.8</span><span class="rcnt">(673)</span></div>
+          <div class="cprice"><span class="cur">$129</span><span class="old">$179</span><span class="disc">-28%</span></div>
+          <button class="list-btn" onclick="addCart('e4','Smart Home Speaker',129)">+ Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="card" data-name="Mechanical Gaming Keyboard">
+        <div class="card-img">
+          <img src="https://images.unsplash.com/photo-1587829741301-dc798b83add3?w=400&q=80" alt="Keyboard" loading="lazy"/>
+          <span class="badge b-red">Sale</span>
+          <button class="wish" onclick="toggleWish(this,'Mechanical Gaming Keyboard')">♡</button>
+          <button class="qadd" onclick="addCart('e5','Mechanical Gaming Keyboard',89)">+ Quick Add</button>
+        </div>
+        <div class="card-body">
+          <div><span class="vdot"></span><span class="vname">GadgetWorld</span></div>
+          <div class="ctitle"><a href="product.html">Mechanical Gaming Keyboard</a></div>
+          <div class="crating"><span class="stars">★★★★★</span><span class="rval">4.9</span><span class="rcnt">(445)</span></div>
+          <div class="cprice"><span class="cur">$89</span><span class="old">$129</span><span class="disc">-31%</span></div>
+          <button class="list-btn" onclick="addCart('e5','Mechanical Gaming Keyboard',89)">+ Add to Cart</button>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- PAGINATION -->
+    <div class="pagination">
+      <button class="pp wide">← Prev</button>
+      <button class="pp on">1</button>
+      <button class="pp" onclick="pgClick(this)">2</button>
+      <button class="pp" onclick="pgClick(this)">3</button>
+      <button class="pp">…</button>
+      <button class="pp" onclick="pgClick(this)">24</button>
+      <button class="pp wide">Next →</button>
+    </div>
+  </main>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div style="margin-bottom:10px">
+    <a href="index.html">Home</a>
+    <a href="shop.html">All Products</a>
+    <a href="cart.html">Cart</a>
+    <a href="vendor.html">Vendors</a>
+    <a href="login.html">Sign In</a>
+  </div>
+  <span>© 2025 MarketNest · Electronics Department</span>
+</footer>
+
+<div class="toast" id="toast"><div class="ti">✓</div><span id="tmsg"></span></div>
+
+<script>
+let cart=JSON.parse(localStorage.getItem('mn_cart')||'[]');
+const IMG={p1:'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=200&q=80',p2:'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=200&q=80',p6:'https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?w=200&q=80',r1:'https://images.unsplash.com/photo-1612817159949-195b6eb9e31a?w=200&q=80',r3:'https://images.unsplash.com/photo-1508685096489-7aacd43bd3b1?w=200&q=80',r4:'https://images.unsplash.com/photo-1434493789847-2f02dc6ca35d?w=200&q=80',t1:'https://images.unsplash.com/photo-1583394293214-0b7b8e2c63f2?w=200&q=80',e1:'https://images.unsplash.com/photo-1502920917128-1aa500764cbd?w=200&q=80',e2:'https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=200&q=80',e3:'https://images.unsplash.com/photo-1609091839311-d5365f9ff1c5?w=200&q=80',e4:'https://images.unsplash.com/photo-1543512214-318c7553f230?w=200&q=80',e5:'https://images.unsplash.com/photo-1587829741301-dc798b83add3?w=200&q=80'};
+function badge(){const t=cart.reduce((s,i)=>s+i.qty,0),b=document.getElementById('cbadge');b.textContent=t;b.style.display=t?'flex':'none'}
+function toast(m){const el=document.getElementById('toast');document.getElementById('tmsg').textContent=m;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),2600)}
+function addCart(id,name,price){const ex=cart.find(i=>i.id===id);if(ex)ex.qty++;else cart.push({id,name,price,vendor:'TechZone',qty:1,img:IMG[id]||''});localStorage.setItem('mn_cart',JSON.stringify(cart));badge();toast('"'+name+'" added to cart ✓')}
+function toggleWish(btn,name){btn.classList.toggle('on');btn.textContent=btn.classList.contains('on')?'♥':'♡';toast(btn.classList.contains('on')?'"'+name+'" saved ♥':'Removed from wishlist')}
+function setView(v){const g=document.getElementById('pg');g.classList.toggle('list',v==='list');document.getElementById('gb').classList.toggle('on',v==='grid');document.getElementById('lb').classList.toggle('on',v==='list')}
+function subCat(btn){document.querySelectorAll('.scat').forEach(b=>b.classList.remove('active'));btn.classList.add('active');toast('Showing: '+btn.textContent.trim())}
+function liveSearch(v){const cards=document.querySelectorAll('.card');let n=0;cards.forEach(c=>{const show=!v||c.dataset.name.toLowerCase().includes(v.toLowerCase());c.style.display=show?'':'none';if(show)n++});document.getElementById('rc').innerHTML='Showing <strong>'+n+'</strong> results'}
+function pgClick(btn){document.querySelectorAll('.pp').forEach(b=>b.classList.remove('on'));btn.classList.add('on');window.scrollTo({top:0,behavior:'smooth'})}
+badge();
+</script>
+</body>
+</html>

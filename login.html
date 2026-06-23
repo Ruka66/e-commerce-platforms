@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Sign In / Register — MarketNest</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --navy:#0F1629;--navy-2:#1A2340;--navy-3:#243058;
+  --blue:#3B6EF8;--blue-light:#5B8BFF;--blue-dim:#1E3A8A;
+  --amber:#F5A623;--off-white:#F8F9FF;
+  --gray-100:#F1F3FA;--gray-200:#E2E6F3;--gray-400:#9BA3BE;--gray-600:#5C6480;--gray-800:#2D3454;
+  --green:#22C55E;--red:#EF4444;
+  --radius-sm:6px;--radius-md:10px;--radius-lg:16px;--radius-xl:24px;
+  --shadow-sm:0 1px 4px rgba(15,22,41,.08);
+  --shadow-md:0 4px 20px rgba(15,22,41,.12);
+  --shadow-lg:0 16px 48px rgba(15,22,41,.18);
+  --shadow-blue:0 8px 28px rgba(59,110,248,.35);
+}
+html{scroll-behavior:smooth;height:100%}
+body{font-family:'Inter',sans-serif;background:var(--navy);color:var(--navy);line-height:1.6;min-height:100vh;display:flex;flex-direction:column}
+a{text-decoration:none;color:inherit}
+button{cursor:pointer;font-family:'Inter',sans-serif}
+input{font-family:'Inter',sans-serif}
+
+/* BG */
+.page-bg{flex:1;display:flex;min-height:100vh;position:relative;overflow:hidden}
+.page-bg::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 70% 80% at 15% 50%,rgba(59,110,248,.18) 0%,transparent 60%),radial-gradient(ellipse 50% 60% at 85% 20%,rgba(245,166,35,.08) 0%,transparent 55%),radial-gradient(ellipse 40% 50% at 60% 90%,rgba(34,197,94,.06) 0%,transparent 50%);pointer-events:none}
+
+/* LEFT PANEL */
+.left-panel{width:52%;background:transparent;display:flex;flex-direction:column;justify-content:center;padding:60px 64px;position:relative;z-index:1}
+.lp-logo{display:flex;align-items:center;gap:10px;margin-bottom:56px}
+.logo-icon{width:40px;height:40px;background:var(--blue);border-radius:var(--radius-sm);display:flex;align-items:center;justify-content:center}
+.logo-text{font-size:22px;font-weight:800;color:#fff;letter-spacing:-.5px}
+.logo-text span{color:var(--amber)}
+
+.lp-headline{font-size:46px;font-weight:900;color:#fff;line-height:1.06;letter-spacing:-1.5px;margin-bottom:18px}
+.lp-headline em{font-style:normal;color:var(--amber)}
+.lp-sub{font-size:17px;color:var(--gray-400);line-height:1.75;max-width:420px;margin-bottom:44px}
+
+/* FEATURE LIST */
+.features{display:flex;flex-direction:column;gap:18px;margin-bottom:48px}
+.feature{display:flex;align-items:flex-start;gap:14px}
+.feature-icon{width:40px;height:40px;border-radius:var(--radius-md);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.fi-blue{background:rgba(59,110,248,.15);border:1px solid rgba(59,110,248,.25)}
+.fi-green{background:rgba(34,197,94,.12);border:1px solid rgba(34,197,94,.2)}
+.fi-amber{background:rgba(245,166,35,.12);border:1px solid rgba(245,166,35,.2)}
+.fi-purple{background:rgba(139,92,246,.12);border:1px solid rgba(139,92,246,.2)}
+.feature-body{}
+.feature-title{font-size:15px;font-weight:700;color:#fff}
+.feature-desc{font-size:13px;color:var(--gray-400);margin-top:2px}
+
+/* TESTIMONIAL */
+.testimonial{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:var(--radius-xl);padding:22px 24px;backdrop-filter:blur(10px)}
+.test-text{font-size:14px;color:rgba(255,255,255,.8);line-height:1.7;font-style:italic;margin-bottom:14px}
+.test-author{display:flex;align-items:center;gap:10px}
+.test-avatar{width:36px;height:36px;border-radius:50%;background:var(--blue);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;color:#fff}
+.test-name{font-size:13px;font-weight:700;color:#fff}
+.test-role{font-size:11px;color:var(--gray-400)}
+.test-stars{margin-left:auto;color:var(--amber);font-size:13px;letter-spacing:1px}
+
+/* FLOATING STATS */
+.float-stats{display:flex;gap:20px;margin-bottom:44px}
+.fstat{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:var(--radius-lg);padding:16px 20px;flex:1;backdrop-filter:blur(6px)}
+.fstat-val{font-size:24px;font-weight:900;color:#fff;letter-spacing:-.5px}
+.fstat-label{font-size:11px;color:var(--gray-400);margin-top:3px;text-transform:uppercase;letter-spacing:.8px}
+
+/* RIGHT PANEL — FORM */
+.right-panel{width:48%;display:flex;align-items:center;justify-content:center;padding:40px 48px;position:relative;z-index:1}
+.form-card{background:#fff;border-radius:var(--radius-xl);width:100%;max-width:440px;box-shadow:var(--shadow-lg);overflow:hidden}
+
+/* TABS */
+.form-tabs{display:grid;grid-template-columns:1fr 1fr;background:var(--gray-100);border-bottom:1.5px solid var(--gray-200)}
+.ftab{padding:16px;text-align:center;font-size:15px;font-weight:700;color:var(--gray-400);border:none;background:transparent;cursor:pointer;transition:all .2s;position:relative}
+.ftab.active{background:#fff;color:var(--navy)}
+.ftab.active::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2.5px;background:var(--blue)}
+
+/* FORM BODY */
+.form-body{padding:28px 32px 32px}
+
+/* ROLE TOGGLE */
+.role-toggle{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:24px}
+.role-btn{padding:10px 14px;border:1.5px solid var(--gray-200);border-radius:var(--radius-md);background:#fff;font-size:13px;font-weight:600;color:var(--gray-600);transition:all .2s;text-align:center;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px}
+.role-btn:hover{border-color:var(--blue);color:var(--blue)}
+.role-btn.active{border-color:var(--blue);background:rgba(59,110,248,.06);color:var(--blue)}
+
+/* SOCIAL LOGIN */
+.social-btns{display:flex;flex-direction:column;gap:10px;margin-bottom:20px}
+.social-btn{display:flex;align-items:center;justify-content:center;gap:10px;padding:11px;border:1.5px solid var(--gray-200);border-radius:var(--radius-md);background:#fff;font-size:14px;font-weight:600;color:var(--gray-800);transition:all .2s;cursor:pointer}
+.social-btn:hover{border-color:var(--blue);background:var(--gray-100)}
+.social-btn .sicon{width:20px;height:20px;display:flex;align-items:center;justify-content:center;font-size:18px}
+
+/* DIVIDER */
+.or-divider{display:flex;align-items:center;gap:12px;margin-bottom:20px}
+.or-divider::before,.or-divider::after{content:'';flex:1;height:1px;background:var(--gray-200)}
+.or-divider span{font-size:12px;color:var(--gray-400);font-weight:500;white-space:nowrap}
+
+/* FORM FIELDS */
+.form-group{margin-bottom:16px;position:relative}
+.form-group label{display:block;font-size:13px;font-weight:600;color:var(--gray-800);margin-bottom:6px}
+.form-control{width:100%;padding:11px 14px;border:1.5px solid var(--gray-200);border-radius:var(--radius-md);font-size:14px;color:var(--navy);outline:none;transition:all .2s;background:#fff}
+.form-control:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(59,110,248,.1)}
+.form-control::placeholder{color:var(--gray-400)}
+.form-control.error{border-color:var(--red)}
+.field-icon{position:absolute;right:12px;top:36px;font-size:16px;color:var(--gray-400);cursor:pointer;user-select:none}
+.field-icon:hover{color:var(--navy)}
+.form-row-2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.error-msg{font-size:12px;color:var(--red);margin-top:4px;display:none}
+.error-msg.show{display:block}
+
+/* CHECKBOX */
+.check-row{display:flex;align-items:flex-start;gap:9px;margin-bottom:20px;font-size:13px;color:var(--gray-600)}
+.check-row input[type=checkbox]{width:16px;height:16px;margin-top:2px;accent-color:var(--blue);flex-shrink:0;cursor:pointer}
+.check-row a{color:var(--blue);font-weight:600}
+
+/* FORGOT */
+.forgot-row{display:flex;justify-content:flex-end;margin-top:-8px;margin-bottom:16px}
+.forgot-link{font-size:12px;color:var(--blue);font-weight:600;cursor:pointer;transition:opacity .2s}
+.forgot-link:hover{opacity:.7}
+
+/* STRENGTH BAR */
+.strength-wrap{margin-top:6px}
+.strength-bars{display:flex;gap:4px;margin-bottom:4px}
+.sbar{flex:1;height:4px;background:var(--gray-200);border-radius:2px;transition:background .3s}
+.strength-label{font-size:11px;color:var(--gray-400)}
+
+/* SUBMIT */
+.submit-btn{width:100%;background:var(--blue);color:#fff;border:none;padding:14px;border-radius:var(--radius-md);font-size:16px;font-weight:700;transition:all .2s;display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:16px;position:relative;overflow:hidden}
+.submit-btn::after{content:'';position:absolute;inset:0;background:rgba(255,255,255,.1);transform:scaleX(0);transform-origin:left;transition:transform .3s}
+.submit-btn:hover::after{transform:scaleX(1)}
+.submit-btn:hover{transform:translateY(-1px);box-shadow:var(--shadow-blue)}
+.submit-btn:active{transform:translateY(0)}
+.submit-btn.loading{opacity:.8;pointer-events:none}
+
+/* BOTTOM NOTE */
+.form-switch{text-align:center;font-size:13px;color:var(--gray-600)}
+.form-switch a{color:var(--blue);font-weight:700;cursor:pointer}
+.secure-note{display:flex;align-items:center;justify-content:center;gap:6px;font-size:12px;color:var(--gray-400);margin-top:14px}
+
+/* FORGOT PASSWORD PANEL */
+.forgot-panel{display:none;padding:28px 32px 32px}
+.forgot-back{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--blue);font-weight:600;cursor:pointer;margin-bottom:20px}
+.forgot-back:hover{opacity:.7}
+.forgot-title{font-size:22px;font-weight:800;color:var(--navy);margin-bottom:8px}
+.forgot-desc{font-size:14px;color:var(--gray-600);line-height:1.65;margin-bottom:24px}
+
+/* SUCCESS STATE */
+.success-panel{display:none;padding:40px 32px;text-align:center}
+.success-icon{font-size:56px;margin-bottom:16px;animation:pop .4s cubic-bezier(.175,.885,.32,1.275)}
+@keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
+.success-title{font-size:22px;font-weight:800;color:var(--navy);margin-bottom:8px}
+.success-desc{font-size:14px;color:var(--gray-600);line-height:1.65;margin-bottom:24px}
+.success-btn{display:inline-flex;align-items:center;gap:8px;background:var(--blue);color:#fff;border:none;padding:13px 28px;border-radius:var(--radius-md);font-size:15px;font-weight:700;cursor:pointer;transition:all .2s}
+.success-btn:hover{background:var(--blue-light)}
+
+/* BOTTOM NAV */
+.page-nav{padding:18px 48px;display:flex;align-items:center;justify-content:center;gap:24px;border-top:1px solid rgba(255,255,255,.06)}
+.page-nav a{font-size:13px;color:var(--gray-400);transition:color .2s}
+.page-nav a:hover{color:#fff}
+
+/* TOAST */
+.toast{position:fixed;bottom:24px;right:24px;z-index:9999;background:var(--navy-2);color:#fff;padding:14px 20px;border-radius:var(--radius-md);font-size:14px;font-weight:500;box-shadow:var(--shadow-lg);display:flex;align-items:center;gap:10px;transform:translateY(80px);opacity:0;transition:all .3s;border:1px solid var(--navy-3)}
+.toast.show{transform:translateY(0);opacity:1}
+.toast-icon{width:22px;height:22px;background:var(--green);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+
+/* ANIMATED DOTS BG */
+.bg-dots{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.dot{position:absolute;border-radius:50%;background:rgba(59,110,248,.15);animation:float-dot linear infinite}
+@keyframes float-dot{0%{transform:translateY(100vh) scale(0);opacity:0}10%{opacity:1}90%{opacity:.5}100%{transform:translateY(-20px) scale(1.2);opacity:0}}
+
+@media(max-width:900px){
+  .page-bg{flex-direction:column}
+  .left-panel{width:100%;padding:40px 28px 32px}
+  .lp-headline{font-size:32px}
+  .right-panel{width:100%;padding:0 20px 40px}
+  .float-stats{gap:10px}
+  .fstat{padding:12px 14px}
+  .fstat-val{font-size:20px}
+  .features{display:none}
+  .testimonial{display:none}
+}
+</style>
+</head>
+<body>
+
+<div class="page-bg">
+  <!-- Animated BG Dots -->
+  <div class="bg-dots" id="bg-dots"></div>
+
+  <!-- LEFT PANEL -->
+  <div class="left-panel">
+    <a href="index.html" class="lp-logo">
+      <div class="logo-icon">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="white" stroke-width="2.5"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      </div>
+      <span class="logo-text">Market<span>Nest</span></span>
+    </a>
+
+    <div class="lp-headline">The World's Most<br/><em>Trusted</em> Multi-Vendor<br/>Marketplace</div>
+    <p class="lp-sub">Join 120,000+ buyers and 500+ verified sellers on MarketNest — the marketplace built on trust, speed, and real buyer protection.</p>
+
+    <div class="float-stats">
+      <div class="fstat"><div class="fstat-val">120K+</div><div class="fstat-label">Active Buyers</div></div>
+      <div class="fstat"><div class="fstat-val">500+</div><div class="fstat-label">Verified Sellers</div></div>
+      <div class="fstat"><div class="fstat-val">50K+</div><div class="fstat-label">Products</div></div>
+    </div>
+
+    <div class="features">
+      <div class="feature">
+        <div class="feature-icon fi-blue">🛡️</div>
+        <div class="feature-body">
+          <div class="feature-title">Buyer Protection on Every Order</div>
+          <div class="feature-desc">Full refund guarantee if your item doesn't arrive or isn't as described.</div>
+        </div>
+      </div>
+      <div class="feature">
+        <div class="feature-icon fi-green">🚚</div>
+        <div class="feature-body">
+          <div class="feature-title">Free Shipping on Orders $50+</div>
+          <div class="feature-desc">Fast, tracked delivery from verified sellers across 40+ countries.</div>
+        </div>
+      </div>
+      <div class="feature">
+        <div class="feature-icon fi-amber">💰</div>
+        <div class="feature-body">
+          <div class="feature-title">Sell & Earn Without Limits</div>
+          <div class="feature-desc">Set up your store in minutes. Keep up to 95% of every sale you make.</div>
+        </div>
+      </div>
+      <div class="feature">
+        <div class="feature-icon fi-purple">⚡</div>
+        <div class="feature-body">
+          <div class="feature-title">Instant Payouts for Sellers</div>
+          <div class="feature-desc">Get paid within 24 hours of delivery confirmation. No waiting.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="testimonial">
+      <div class="test-text">"MarketNest completely transformed my business. I went from zero to $48K/month in under a year. The platform is incredibly easy to use and the buyer base is huge."</div>
+      <div class="test-author">
+        <div class="test-avatar">TZ</div>
+        <div>
+          <div class="test-name">TechZone Pro</div>
+          <div class="test-role">Top Seller · Electronics · San Francisco</div>
+        </div>
+        <div class="test-stars">★★★★★</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT PANEL -->
+  <div class="right-panel">
+    <div class="form-card" id="form-card">
+
+      <!-- TABS -->
+      <div class="form-tabs">
+        <button class="ftab active" id="tab-signin" onclick="switchTab('signin')">Sign In</button>
+        <button class="ftab" id="tab-register" onclick="switchTab('register')">Create Account</button>
+      </div>
+
+      <!-- ── SIGN IN FORM ── -->
+      <div id="signin-form" class="form-body">
+
+        <!-- Role -->
+        <div class="role-toggle">
+          <button class="role-btn active" onclick="setRole('buyer',this)">🛒 I'm a Buyer</button>
+          <button class="role-btn" onclick="setRole('seller',this)">🏪 I'm a Seller</button>
+        </div>
+
+        <!-- Social -->
+        <div class="social-btns">
+          <button class="social-btn" onclick="socialLogin('Google')">
+            <span class="sicon">🌐</span> Continue with Google
+          </button>
+          <button class="social-btn" onclick="socialLogin('Facebook')">
+            <span class="sicon">📘</span> Continue with Facebook
+          </button>
+        </div>
+
+        <div class="or-divider"><span>or sign in with email</span></div>
+
+        <!-- Email -->
+        <div class="form-group">
+          <label>Email Address</label>
+          <input class="form-control" id="si-email" type="email" placeholder="you@example.com" autocomplete="email"/>
+          <span class="error-msg" id="si-email-err">Please enter a valid email address.</span>
+        </div>
+
+        <!-- Password -->
+        <div class="form-group">
+          <label>Password</label>
+          <input class="form-control" id="si-password" type="password" placeholder="Enter your password" autocomplete="current-password"/>
+          <span class="field-icon" id="si-pw-eye" onclick="togglePw('si-password','si-pw-eye')">👁</span>
+          <span class="error-msg" id="si-pw-err">Password is required.</span>
+        </div>
+
+        <div class="forgot-row">
+          <span class="forgot-link" onclick="showForgot()">Forgot password?</span>
+        </div>
+
+        <!-- Remember -->
+        <div class="check-row">
+          <input type="checkbox" id="remember" checked/>
+          <label for="remember">Keep me signed in on this device</label>
+        </div>
+
+        <button class="submit-btn" onclick="handleSignIn()">
+          🔒 Sign In to MarketNest
+        </button>
+
+        <div class="form-switch">Don't have an account? <a onclick="switchTab('register')">Create one free →</a></div>
+        <div class="secure-note">🔒 SSL encrypted · Your data is safe with us</div>
+      </div>
+
+      <!-- ── REGISTER FORM ── -->
+      <div id="register-form" class="form-body" style="display:none">
+
+        <!-- Role -->
+        <div class="role-toggle">
+          <button class="role-btn active" id="reg-buyer" onclick="setRegRole('buyer',this)">🛒 Buy Products</button>
+          <button class="role-btn" id="reg-seller" onclick="setRegRole('seller',this)">🏪 Sell Products</button>
+        </div>
+
+        <!-- Social -->
+        <div class="social-btns">
+          <button class="social-btn" onclick="socialLogin('Google')">
+            <span class="sicon">🌐</span> Sign up with Google
+          </button>
+        </div>
+
+        <div class="or-divider"><span>or create with email</span></div>
+
+        <!-- Name -->
+        <div class="form-row-2">
+          <div class="form-group">
+            <label>First Name</label>
+            <input class="form-control" id="reg-fname" type="text" placeholder="John" autocomplete="given-name"/>
+            <span class="error-msg" id="reg-fname-err">Required.</span>
+          </div>
+          <div class="form-group">
+            <label>Last Name</label>
+            <input class="form-control" id="reg-lname" type="text" placeholder="Smith" autocomplete="family-name"/>
+          </div>
+        </div>
+
+        <!-- Seller store name (conditional) -->
+        <div class="form-group" id="store-name-group" style="display:none">
+          <label>Store Name <span style="color:var(--red)">*</span></label>
+          <input class="form-control" id="reg-store" type="text" placeholder="e.g. TechZone Pro"/>
+          <span class="error-msg" id="reg-store-err">Store name is required for sellers.</span>
+        </div>
+
+        <!-- Email -->
+        <div class="form-group">
+          <label>Email Address</label>
+          <input class="form-control" id="reg-email" type="email" placeholder="you@example.com" autocomplete="email"/>
+          <span class="error-msg" id="reg-email-err">Please enter a valid email.</span>
+        </div>
+
+        <!-- Password -->
+        <div class="form-group">
+          <label>Password</label>
+          <input class="form-control" id="reg-password" type="password" placeholder="Min. 8 characters" oninput="checkStrength(this.value)" autocomplete="new-password"/>
+          <span class="field-icon" id="reg-pw-eye" onclick="togglePw('reg-password','reg-pw-eye')">👁</span>
+          <div class="strength-wrap">
+            <div class="strength-bars">
+              <div class="sbar" id="sb1"></div>
+              <div class="sbar" id="sb2"></div>
+              <div class="sbar" id="sb3"></div>
+              <div class="sbar" id="sb4"></div>
+            </div>
+            <div class="strength-label" id="strength-label">Enter a password</div>
+          </div>
+        </div>
+
+        <!-- Terms -->
+        <div class="check-row">
+          <input type="checkbox" id="terms"/>
+          <label for="terms">I agree to the <a href="#" onclick="toast('Opening Terms of Service...')">Terms of Service</a> and <a href="#" onclick="toast('Opening Privacy Policy...')">Privacy Policy</a></label>
+        </div>
+
+        <!-- Marketing opt-in -->
+        <div class="check-row" style="margin-top:-12px">
+          <input type="checkbox" id="marketing" checked/>
+          <label for="marketing">Send me deals, new arrivals & seller tips</label>
+        </div>
+
+        <button class="submit-btn" onclick="handleRegister()">
+          🚀 Create My Account
+        </button>
+
+        <div class="form-switch">Already have an account? <a onclick="switchTab('signin')">Sign in →</a></div>
+        <div class="secure-note">🔒 SSL encrypted · No spam, ever</div>
+      </div>
+
+      <!-- FORGOT PASSWORD PANEL -->
+      <div id="forgot-form" class="forgot-panel">
+        <div class="forgot-back" onclick="showSignin()">← Back to Sign In</div>
+        <div class="forgot-title">Reset Your Password</div>
+        <div class="forgot-desc">Enter the email address linked to your account and we'll send you a reset link within 2 minutes.</div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input class="form-control" id="fp-email" type="email" placeholder="you@example.com"/>
+        </div>
+        <button class="submit-btn" onclick="handleForgot()">📧 Send Reset Link</button>
+        <div class="secure-note" style="margin-top:12px">Check your spam folder if you don't see it within 5 mins.</div>
+      </div>
+
+      <!-- SUCCESS STATE -->
+      <div id="success-panel" class="success-panel">
+        <div class="success-icon" id="success-icon">🎉</div>
+        <div class="success-title" id="success-title">Welcome to MarketNest!</div>
+        <div class="success-desc" id="success-desc">Your account has been created successfully. You're all set to start shopping from 500+ verified vendors.</div>
+        <button class="success-btn" onclick="window.location.href='index.html'">🛍️ Start Shopping →</button>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- BOTTOM NAV -->
+<div class="page-nav">
+  <a href="index.html">Home</a>
+  <a href="shop.html">Shop</a>
+  <a href="vendor.html">Vendors</a>
+  <a href="#">Help Center</a>
+  <a href="#">Privacy Policy</a>
+  <a href="#">Terms of Service</a>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast-el">
+  <div class="toast-icon"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" width="12" height="12"><polyline points="20 6 9 17 4 12"/></svg></div>
+  <span id="toast-msg">Done!</span>
+</div>
+
+<script>
+// ── TOAST ────────────────────────────────────────────
+function toast(msg, type=''){
+  const el=document.getElementById('toast-el');
+  document.getElementById('toast-msg').textContent=msg;
+  el.style.borderColor = type==='error' ? '#EF4444' : 'var(--navy-3)';
+  el.querySelector('.toast-icon').style.background = type==='error' ? '#EF4444' : '#22C55E';
+  el.classList.add('show');
+  setTimeout(()=>el.classList.remove('show'),3000);
+}
+
+// ── TABS ─────────────────────────────────────────────
+function switchTab(tab){
+  document.getElementById('tab-signin').classList.toggle('active', tab==='signin');
+  document.getElementById('tab-register').classList.toggle('active', tab==='register');
+  document.getElementById('signin-form').style.display = tab==='signin' ? 'block' : 'none';
+  document.getElementById('register-form').style.display = tab==='register' ? 'block' : 'none';
+  document.getElementById('forgot-form').style.display = 'none';
+  document.getElementById('success-panel').style.display = 'none';
+  document.querySelector('.form-tabs').style.display = 'grid';
+}
+
+// ── ROLE TOGGLE ──────────────────────────────────────
+function setRole(role, btn){
+  document.querySelectorAll('#signin-form .role-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  toast(role==='seller' ? 'Signing in as Seller 🏪' : 'Signing in as Buyer 🛒');
+}
+function setRegRole(role, btn){
+  document.querySelectorAll('#register-form .role-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('store-name-group').style.display = role==='seller' ? 'block' : 'none';
+}
+
+// ── SOCIAL LOGIN ─────────────────────────────────────
+function socialLogin(provider){
+  const btn = event.currentTarget;
+  btn.textContent = 'Connecting…';
+  setTimeout(()=>{
+    btn.textContent = (provider==='Google' ? '🌐 Continue with Google' : '📘 Continue with Facebook');
+    showSuccess('buyer');
+  }, 1400);
+}
+
+// ── SHOW/HIDE PW ─────────────────────────────────────
+function togglePw(inputId, eyeId){
+  const inp=document.getElementById(inputId);
+  const eye=document.getElementById(eyeId);
+  if(inp.type==='password'){inp.type='text';eye.textContent='🙈';}
+  else{inp.type='password';eye.textContent='👁';}
+}
+
+// ── PASSWORD STRENGTH ────────────────────────────────
+function checkStrength(val){
+  const bars=[document.getElementById('sb1'),document.getElementById('sb2'),document.getElementById('sb3'),document.getElementById('sb4')];
+  const label=document.getElementById('strength-label');
+  bars.forEach(b=>b.style.background='var(--gray-200)');
+  if(!val){label.textContent='Enter a password';label.style.color='var(--gray-400)';return;}
+  let score=0;
+  if(val.length>=8)score++;
+  if(/[A-Z]/.test(val))score++;
+  if(/[0-9]/.test(val))score++;
+  if(/[^A-Za-z0-9]/.test(val))score++;
+  const colors=['','#EF4444','#F5A623','#3B6EF8','#22C55E'];
+  const labels=['','Weak','Fair','Good','Strong 💪'];
+  for(let i=0;i<score;i++)bars[i].style.background=colors[score];
+  label.textContent=labels[score];
+  label.style.color=colors[score];
+}
+
+// ── VALIDATE ─────────────────────────────────────────
+function validateEmail(val){ return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val); }
+function showErr(id, show){ document.getElementById(id).classList.toggle('show', show); document.getElementById(id).previousElementSibling && document.getElementById(id).previousElementSibling.tagName!=='SPAN' ? '' : ''; }
+function markField(id, error){
+  const el=document.getElementById(id);
+  if(el){el.classList.toggle('error', error);}
+}
+
+// ── SIGN IN ──────────────────────────────────────────
+function handleSignIn(){
+  const email=document.getElementById('si-email').value.trim();
+  const pw=document.getElementById('si-password').value;
+  let valid=true;
+  if(!validateEmail(email)){markField('si-email',true);document.getElementById('si-email-err').classList.add('show');valid=false;}
+  else{markField('si-email',false);document.getElementById('si-email-err').classList.remove('show');}
+  if(!pw){markField('si-password',true);document.getElementById('si-pw-err').classList.add('show');valid=false;}
+  else{markField('si-password',false);document.getElementById('si-pw-err').classList.remove('show');}
+  if(!valid)return;
+  const btn=event.currentTarget;
+  btn.classList.add('loading');
+  btn.textContent='Signing in…';
+  setTimeout(()=>{
+    btn.classList.remove('loading');
+    btn.innerHTML='🔒 Sign In to MarketNest';
+    showSuccess('signin');
+  }, 1600);
+}
+
+// ── REGISTER ─────────────────────────────────────────
+function handleRegister(){
+  const fname=document.getElementById('reg-fname').value.trim();
+  const email=document.getElementById('reg-email').value.trim();
+  const pw=document.getElementById('reg-password').value;
+  const terms=document.getElementById('terms').checked;
+  const isSeller=document.getElementById('reg-seller').classList.contains('active');
+  const store=document.getElementById('reg-store').value.trim();
+  let valid=true;
+  if(!fname){markField('reg-fname',true);document.getElementById('reg-fname-err').classList.add('show');valid=false;}
+  else{markField('reg-fname',false);document.getElementById('reg-fname-err').classList.remove('show');}
+  if(!validateEmail(email)){markField('reg-email',true);document.getElementById('reg-email-err').classList.add('show');valid=false;}
+  else{markField('reg-email',false);document.getElementById('reg-email-err').classList.remove('show');}
+  if(isSeller && !store){markField('reg-store',true);document.getElementById('reg-store-err').classList.add('show');valid=false;}
+  else{markField('reg-store',false);document.getElementById('reg-store-err') && document.getElementById('reg-store-err').classList.remove('show');}
+  if(!terms){toast('Please agree to the Terms of Service to continue','error');valid=false;}
+  if(!valid)return;
+  const btn=event.currentTarget;
+  btn.classList.add('loading');
+  btn.textContent='Creating account…';
+  setTimeout(()=>{
+    btn.classList.remove('loading');
+    btn.innerHTML='🚀 Create My Account';
+    showSuccess(isSeller ? 'seller' : 'buyer');
+  }, 1800);
+}
+
+// ── FORGOT PASSWORD ───────────────────────────────────
+function showForgot(){
+  document.getElementById('signin-form').style.display='none';
+  document.getElementById('forgot-form').style.display='block';
+  document.querySelector('.form-tabs').style.display='none';
+}
+function showSignin(){
+  document.getElementById('forgot-form').style.display='none';
+  document.getElementById('signin-form').style.display='block';
+  document.querySelector('.form-tabs').style.display='grid';
+}
+function handleForgot(){
+  const email=document.getElementById('fp-email').value.trim();
+  if(!validateEmail(email)){toast('Please enter a valid email address','error');return;}
+  const btn=event.currentTarget;
+  btn.classList.add('loading');
+  btn.textContent='Sending…';
+  setTimeout(()=>{
+    btn.classList.remove('loading');
+    btn.innerHTML='📧 Send Reset Link';
+    document.getElementById('forgot-form').style.display='none';
+    document.getElementById('success-panel').style.display='block';
+    document.getElementById('success-icon').textContent='📧';
+    document.getElementById('success-title').textContent='Check Your Email!';
+    document.getElementById('success-desc').textContent='We\'ve sent a password reset link to '+email+'. The link will expire in 30 minutes.';
+    document.querySelector('.success-btn').onclick=()=>showSignin();
+    document.querySelector('.success-btn').innerHTML='← Back to Sign In';
+  }, 1600);
+}
+
+// ── SUCCESS SCREEN ────────────────────────────────────
+function showSuccess(type){
+  document.getElementById('signin-form').style.display='none';
+  document.getElementById('register-form').style.display='none';
+  document.getElementById('forgot-form').style.display='none';
+  document.getElementById('success-panel').style.display='block';
+  document.querySelector('.form-tabs').style.display='none';
+  if(type==='signin'){
+    document.getElementById('success-icon').textContent='👋';
+    document.getElementById('success-title').textContent='Welcome back!';
+    document.getElementById('success-desc').textContent='You\'ve signed in successfully. Redirecting you to your account…';
+    document.querySelector('.success-btn').innerHTML='🛍️ Continue Shopping →';
+    document.querySelector('.success-btn').onclick=()=>window.location.href='index.html';
+  } else if(type==='seller'){
+    document.getElementById('success-icon').textContent='🏪';
+    document.getElementById('success-title').textContent='Seller Account Created!';
+    document.getElementById('success-desc').textContent='Welcome to MarketNest! Your seller account is ready. Set up your store and start listing products today.';
+    document.querySelector('.success-btn').innerHTML='📊 Go to Dashboard →';
+    document.querySelector('.success-btn').onclick=()=>window.location.href='seller-dashboard.html';
+  } else {
+    document.getElementById('success-icon').textContent='🎉';
+    document.getElementById('success-title').textContent='Account Created!';
+    document.getElementById('success-desc').textContent='Welcome to MarketNest! You\'re all set to discover amazing products from 500+ verified vendors with full buyer protection.';
+    document.querySelector('.success-btn').innerHTML='🛍️ Start Shopping →';
+    document.querySelector('.success-btn').onclick=()=>window.location.href='index.html';
+  }
+}
+
+// ── ANIMATED BG DOTS ─────────────────────────────────
+function spawnDot(){
+  const wrap=document.getElementById('bg-dots');
+  const dot=document.createElement('div');
+  dot.className='dot';
+  const size=Math.random()*60+20;
+  dot.style.cssText=`width:${size}px;height:${size}px;left:${Math.random()*100}%;animation-duration:${Math.random()*12+8}s;animation-delay:${Math.random()*4}s`;
+  wrap.appendChild(dot);
+  setTimeout(()=>dot.remove(), 22000);
+}
+for(let i=0;i<10;i++) setTimeout(spawnDot, i*1200);
+setInterval(spawnDot, 2500);
+</script>
+</body>
+</html>
